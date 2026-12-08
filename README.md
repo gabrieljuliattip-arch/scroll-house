@@ -1,16 +1,19 @@
-# Scroll House — Portfólio
+# Scroll-House — site holográfico
 
-Sites com animação 3D guiada pelo scroll, feitos com **HTML, CSS e JavaScript** (Three.js + GSAP).
+Site de apresentação da Scroll-House com interface de holograma.
 
-| Projeto | Pasta | Descrição |
-|---|---|---|
-| RAIO Energy | [`energetico/`](energetico) | Energético fictício: lata 3D que gira e troca de sabor conforme o scroll · [ver site](https://scroll-house-eight.vercel.app) |
-| Navalha Barbearia | [`barbearia/`](barbearia) | Barbearia fictícia: poste de barbeiro 3D que acompanha o scroll · [ver site](https://scroll-house-barbearia.vercel.app) |
-| Dikebras (proposta) | [`dikebras/`](dikebras) | Modelo de site para barbearia real: tesoura e navalha, sinuca e copão em 3D, agenda online · [ver site](https://scroll-house-dikebras.vercel.app) |
-| Espelhado | [`estetica/`](estetica) | Estética automotiva fictícia: peça pintada que é polida no scroll, água escorrendo na vitrificação · [ver site](https://scroll-house-estetica.vercel.app) |
-| VH Studio Auto (proposta) | [`vhstudio/`](vhstudio) | Modelo para estética automotiva real, em vermelho, agendamento pelo WhatsApp |
+## Como abrir
+Abra `index.html` no navegador (duplo clique) ou, no Antigravity, use uma extensão como Live Server.
 
-Cada pasta é um site independente. Veja o README de cada uma para rodar localmente e publicar na Vercel.
+## Estrutura
+- `index.html` — esqueleto da página
+- `css/style.css` — visual (cores no topo, em `:root`)
+- `js/data.js` — **todo o conteúdo**: falas da inicialização, opções do menu, projetos e textos das seções
+- `js/globe.js` — globo em wireframe girando (canvas)
+- `js/panel.js` — painel que se monta em tempo real (moldura, wireframe, texto digitado)
+- `js/app.js` — fluxo: inicialização → globo com menu → painéis (rotas `#portfolio`, `#servicos`...)
 
----
-Desenvolvido por **Gabriel Juliatti Pedroso** · Scroll House
+## Partes
+1. ✅ Inicialização, globo com menu e portfólio montando em tempo real
+2. ⏳ Serviços, Como trabalho, Sobre e Contato (hoje com conteúdo provisório)
+3. ⏳ Prints reais dos projetos, WhatsApp e domínio
