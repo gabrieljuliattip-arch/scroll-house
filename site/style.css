@@ -139,6 +139,9 @@ p{margin:0}
 .pg-txt{color:var(--mut);margin:10px 0 22px;flex:1}
 @media (max-width:1000px){.pv-head{flex-direction:column;align-items:flex-start;gap:16px}.v-grade{grid-template-columns:1fr}}
 
+.pvid{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.shot .pvid,.pv-img .pvid,.pg-img .pvid{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+
 /* como funciona */
 .como{background:linear-gradient(var(--bg),var(--bg2) 30%,var(--bg2) 70%,var(--bg))}
 .steps{--k:0;position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;list-style:none;padding:44px 0 0;margin:0}
