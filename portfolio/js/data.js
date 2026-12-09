@@ -1,12 +1,21 @@
 // Conteúdo do site. Edite aqui textos, projetos e seções sem mexer no resto do código.
 window.SH = {
+  // Linhas do log de inicialização: [texto, rótulo curto no centro]
   boot: [
-    'SCROLL-HOUSE OS v1.0',
-    'Carregando núcleo de sistemas...',
-    'Módulos encontrados: portfólio, serviços, processo, contato',
-    'Calibrando holograma...',
-    'Sistema online. Bem-vindo.'
+    ['SCROLL-HOUSE OS v1.0 :: kernel holográfico', 'kernel'],
+    ['Verificando integridade dos módulos...', 'integridade'],
+    ['Carregando banco de projetos (7 registros)', 'projetos'],
+    ['Compilando sistemas sob medida', 'compilando'],
+    ['Sincronizando interface de agendamento', 'sincronia'],
+    ['Estabelecendo canal seguro (TLS 1.3)', 'segurança'],
+    ['Renderizando núcleo holográfico', 'renderização'],
+    ['Calibrando órbitas e partículas', 'calibragem'],
+    ['Sistema online. Bem-vindo.', 'online']
   ],
+
+  // Módulos que aparecem no painel de diagnóstico
+  modules: ['Núcleo holográfico', 'Renderizador 3D', 'Banco de projetos', 'Módulo de portfólio',
+    'Módulo de serviços', 'Agenda inteligente', 'Interface de contato', 'Criptografia', 'Motor de layout'],
 
   // Opções em volta do globo. "id" é usado na URL (#portfolio etc.).
   menu: [

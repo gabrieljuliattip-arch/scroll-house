@@ -18,22 +18,34 @@
     $('prog').style.strokeDasharray = `${v} 100`;
   }
 
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const stamp = t => '[' + ((performance.now() - t) / 1000).toFixed(2).padStart(6, '0') + ']';
+
   async function boot() {
     const log = $('log');
     const total = D.boot.length;
+    const t = performance.now();
+    window.BootFX.start(total * 700);
     for (let i = 0; i < total && !online; i++) {
+      const [msg, label] = D.boot[i];
+      $('bstage').textContent = label;
       const line = document.createElement('div');
       log.append(line);
-      const text = '> ' + D.boot[i];
-      for (let c = 1; c <= text.length && !online; c++) {
-        line.textContent = text.slice(0, c);
-        await new Promise(r => setTimeout(r, 16));
+      if (log.children.length > 7) log.firstElementChild.remove();
+      const text = stamp(t) + ' ' + msg;
+      for (let c = 1; c <= text.length && !online; c += 2) {
+        line.textContent = text.slice(0, c + 1);
+        await sleep(12);
       }
       if (i < total - 1) { const ok = document.createElement('span'); ok.className = 'ok'; ok.textContent = '  [ok]'; line.append(ok); }
       // progresso anda até o próximo marco
       const from = (i / total) * 100, to = ((i + 1) / total) * 100;
-      for (let s = 1; s <= 12 && !online; s++) { setPct(from + (to - from) * s / 12); await new Promise(r => setTimeout(r, 22)); }
-      await new Promise(r => setTimeout(r, 120));
+      for (let s = 1; s <= 8 && !online; s++) { setPct(from + (to - from) * s / 8); await sleep(24); }
+      await sleep(140);
+    }
+    if (!online) {
+      body.classList.add('access');
+      await sleep(reduce ? 0 : 900);
     }
     goOnline();
   }
@@ -46,7 +58,7 @@
     body.classList.add('online');
     $('status').textContent = 'sistema online';
     globe.start();
-    setTimeout(() => { $('boot').hidden = true; route(); }, reduce ? 0 : 900);
+    setTimeout(() => { $('boot').hidden = true; window.BootFX.stop(); route(); }, reduce ? 0 : 900);
   }
 
   $('skip').addEventListener('click', goOnline);
