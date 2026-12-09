@@ -52,24 +52,54 @@ window.SH = {
       list: ['Produto em 3D', 'Sabores e compra'] }
   ],
 
-  // Seções que ainda serão desenvolvidas nas próximas partes.
-  sections: {
-    servicos: [
-      { name: 'Site profissional', kind: 'Para ser encontrado', text: 'Site rápido, bonito no celular, com botão direto para o seu WhatsApp.', list: ['Aparece no Google', 'Mapa e horários'] },
-      { name: 'Site com agendamento', kind: 'Mais procurado', text: 'Seu cliente marca horário sozinho e recebe lembrete automático.', list: ['Painel da agenda', 'Lembretes'] },
-      { name: 'Sistema sob medida', kind: 'Para organizar a empresa', text: 'Clientes, vendas, estoque e financeiro do jeito que o seu negócio funciona.', list: ['Funções do seu ramo', 'Relatórios'] }
-    ],
-    como: [
-      { name: '1. Conversa', kind: 'Etapa', text: 'Entendo como funciona o seu negócio e o que hoje dá mais trabalho.' },
-      { name: '2. Proposta', kind: 'Etapa', text: 'Você recebe o que será feito, prazo e valor, sem surpresas.' },
-      { name: '3. Desenvolvimento', kind: 'Etapa', text: 'Mostro o andamento e você pede ajustes de cores e funções.' },
-      { name: '4. Entrega e suporte', kind: 'Etapa', text: 'Coloco no ar, ensino a usar e mantenho tudo funcionando.' }
-    ],
-    sobre: [
-      { name: 'Scroll-House', kind: 'Módulo em construção', text: 'Aqui vai a sua apresentação: quem você é, sua história e por que criou a Scroll-House.' }
-    ],
-    contato: [
-      { name: 'WhatsApp', kind: 'Módulo em construção', text: 'Aqui vai o formulário de orçamento que abre a conversa no seu WhatsApp.' }
+  // Serviços: pacotes e tabela comparativa
+  services: [
+    { name: 'Site profissional', kind: 'Para ser encontrado', text: 'Site rápido, bonito no celular, com botão direto para o seu WhatsApp.', list: ['Aparece no Google', 'Mapa e horários'] },
+    { name: 'Site com agendamento', kind: 'Mais procurado', text: 'Seu cliente marca horário sozinho e recebe lembrete automático.', list: ['Painel da agenda', 'Lembretes'] },
+    { name: 'Sistema sob medida', kind: 'Para organizar a empresa', text: 'Clientes, vendas, estoque e financeiro do jeito que o seu negócio funciona.', list: ['Funções do seu ramo', 'Relatórios'] }
+  ],
+  matrix: {
+    cols: ['Site', 'Agendamento', 'Sistema'],
+    rows: [
+      ['Site rápido e responsivo', 1, 1, 1],
+      ['Botão direto para o WhatsApp', 1, 1, 1],
+      ['Aparece no Google', 1, 1, 1],
+      ['Cliente marca horário sozinho', 0, 1, 1],
+      ['Lembretes automáticos', 0, 1, 1],
+      ['Painel com a agenda do dia', 0, 1, 1],
+      ['Cadastro e histórico de clientes', 0, 0, 1],
+      ['Vendas, estoque e financeiro', 0, 0, 1],
+      ['Relatórios do negócio', 0, 0, 1],
+      ['Funções criadas para o seu ramo', 0, 0, 1]
     ]
+  },
+
+  // Como trabalho: etapas do fluxo
+  steps: [
+    { name: 'Conversa', text: 'Entendo como funciona o seu negócio e o que hoje dá mais trabalho.', list: ['Reunião ou WhatsApp', 'Levantamento do que você precisa'] },
+    { name: 'Proposta', text: 'Você recebe o que será feito, prazo e valor, sem surpresas.', list: ['Escopo por escrito', 'Prazo e valor fechados'] },
+    { name: 'Desenvolvimento', text: 'Mostro o andamento e você pede ajustes de cores e funções.', list: ['Prévias durante o projeto', 'Ajustes incluídos'] },
+    { name: 'Entrega e suporte', text: 'Coloco no ar, ensino a usar e mantenho tudo funcionando.', list: ['Publicação e treinamento', 'Manutenção mensal opcional'] }
+  ],
+
+  // Sobre: dossiê. Troque o texto "bio" pela sua apresentação.
+  about: {
+    fields: [
+      ['Empresa', 'Scroll-House'],
+      ['Especialidade', 'Sistemas e sites sob medida'],
+      ['Foco', 'Pequenas e médias empresas'],
+      ['Atendimento', 'Direto com quem desenvolve'],
+      ['Projetos no portfólio', '7'],
+      ['Personalização', 'Cores, telas e funções do seu jeito']
+    ],
+    bio: 'A Scroll-House cria sistemas e sites sob medida para pequenas e médias empresas que precisam sair do caderno e do WhatsApp bagunçado. Cada projeto é feito para o cliente: se precisar trocar cores, adicionar ou tirar funções, a gente faz.',
+    stack: ['HTML, CSS e JavaScript', 'Three.js (3D)', 'GSAP (animações)', 'GitHub', 'Cloudflare']
+  },
+
+  // Contato: coloque o número com DDI e DDD, só números. Ex.: '5511999999999'
+  contact: {
+    whatsapp: '',
+    ramos: ['Barbearia ou salão', 'Estética e beleza', 'Clínica ou consultório', 'Ótica', 'Oficina ou estética automotiva', 'Comércio / loja', 'Outro'],
+    interesses: ['Site profissional', 'Site com agendamento', 'Sistema sob medida', 'Ainda não sei']
   }
 };

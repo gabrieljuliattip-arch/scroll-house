@@ -115,8 +115,7 @@
     body.classList.add('panel-open');
     $('panel').setAttribute('aria-hidden', 'false');
     $('status').textContent = 'módulo: ' + m.label.toLowerCase();
-    if (id === 'portfolio') window.Panel.open(m.label, D.projects, true);
-    else window.Panel.open(m.label, D.sections[id] || [], false);
+    window.Panel.open(m, D.menu.indexOf(m));
     setTimeout(() => $('back').focus(), 50);
   }
   function closePanel() {

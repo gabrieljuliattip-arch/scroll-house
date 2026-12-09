@@ -109,10 +109,14 @@
 <section id="panel" aria-hidden="true" aria-labelledby="ptitle">
   <header class="ph">
     <button id="back" class="ghost">← Voltar ao núcleo</button>
-    <h2 id="ptitle"></h2>
-    <span class="dim" id="pcount"></span>
+    <div class="pt"><span class="pcode" id="pcode"></span><h2 id="ptitle"></h2></div>
+    <div class="pmeta"><span id="pcount"></span><span id="ptimer">T+00.00</span></div>
+    <i class="pbar" aria-hidden="true"><b id="pbar"></b></i>
   </header>
-  <div id="pbody"><div id="pgrid"></div></div>
+  <div id="pbody">
+    <aside id="pside"></aside>
+    <div id="pmain"></div>
+  </div>
 </section>
 
 <script src="js/data.js"></script>
