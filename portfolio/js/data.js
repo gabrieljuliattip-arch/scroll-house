@@ -98,7 +98,7 @@ window.SH = {
 
   // Contato: coloque o número com DDI e DDD, só números. Ex.: '5511999999999'
   contact: {
-    whatsapp: '',
+    whatsapp: '5511994200693',
     ramos: ['Barbearia ou salão', 'Estética e beleza', 'Clínica ou consultório', 'Ótica', 'Oficina ou estética automotiva', 'Comércio / loja', 'Outro'],
     interesses: ['Site profissional', 'Site com agendamento', 'Sistema sob medida', 'Ainda não sei']
   }
