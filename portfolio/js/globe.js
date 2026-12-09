@@ -47,7 +47,7 @@ window.Globe = function (canvas) {
     canvas.width = W * dpr; canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     cx = W / 2; cy = H / 2 - (W < 640 ? 0 : H * .03);
-    R = Math.max(80, Math.min(W * (W < 640 ? .36 : .2), H * (W < 640 ? .34 : .3)));
+    R = W >= 1200 ? Math.min(W * .14, H * .25) : Math.max(80, Math.min(W * (W < 640 ? .36 : .2), H * (W < 640 ? .34 : .3)));
     document.documentElement.style.setProperty('--gr', R + 'px');
     document.documentElement.style.setProperty('--gy', cy + 'px');
   }
@@ -91,6 +91,27 @@ window.Globe = function (canvas) {
     }
   }
 
+  // anel de medição com graus
+  function hudRing(t, s) {
+    const r = s * 1.2, rot = t * .00005;
+    ctx.save(); ctx.translate(cx, cy);
+    ctx.strokeStyle = 'rgba(79,216,255,.35)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
+    ctx.font = '600 9px Orbitron, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (let d = 0; d < 360; d += 5) {
+      const a = d * Math.PI / 180 + rot, big = d % 30 === 0;
+      const r2 = r + (big ? 9 : 4);
+      ctx.strokeStyle = big ? 'rgba(79,216,255,.7)' : 'rgba(79,216,255,.3)';
+      ctx.beginPath(); ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r); ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2); ctx.stroke();
+      if (big) { ctx.fillStyle = 'rgba(143,233,255,.6)'; ctx.fillText(String(d).padStart(3, '0'), Math.cos(a) * (r + 20), Math.sin(a) * (r + 20)); }
+    }
+    // arco âmbar que percorre o anel
+    ctx.strokeStyle = 'rgba(255,179,71,.8)'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(0, 0, r - 5, -t * .0006, -t * .0006 + .7); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, r - 5, -t * .0006 + Math.PI, -t * .0006 + Math.PI + .3); ctx.stroke();
+    ctx.restore();
+  }
+
   function frame(t) {
     const dt = Math.min(50, t - (last || t)); last = t;
     if (!t0) t0 = t;
@@ -130,6 +151,7 @@ window.Globe = function (canvas) {
     ctx.beginPath(); ctx.arc(cx, cy, s, 0, Math.PI * 2); ctx.stroke();
 
     orbits.forEach(o => orbit(o, t, false));
+    if (W >= 640 && s > 20) hudRing(t, s);
     requestAnimationFrame(frame);
   }
 
@@ -140,6 +162,9 @@ window.Globe = function (canvas) {
     start() { requestAnimationFrame(frame); },
     get center() { return [cx, cy]; },
     get radius() { return R; },
+    get rotation() { return rot; },
+    points: N,
+    edges: edges.length,
     onResize: null
   };
   return api;

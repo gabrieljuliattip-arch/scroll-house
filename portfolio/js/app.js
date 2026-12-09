@@ -58,6 +58,7 @@
     body.classList.add('online');
     $('status').textContent = 'sistema online';
     globe.start();
+    window.HUD.start(globe);
     setTimeout(() => { $('boot').hidden = true; window.BootFX.stop(); route(); }, reduce ? 0 : 900);
   }
 
@@ -77,7 +78,9 @@
     if (innerWidth <= 640) { links.innerHTML = ''; menu.querySelectorAll('.node').forEach(n => { n.style.left = n.style.top = ''; }); return; }
     const [cx, cy] = globe.center, R = globe.radius;
     const W = innerWidth, H = innerHeight;
-    const rx = Math.min(R * 2.35, W / 2 - 110), ry = Math.min(R * 1.6, H / 2 - 80);
+    // com os painéis laterais visíveis (>= 1200px), as opções ficam entre eles e o globo
+    const rx = W >= 1200 ? Math.min(R * 2.35, (W / 2 - 320) / .95) : Math.min(R * 2.35, W / 2 - 110);
+    const ry = Math.min(R * 1.6, H / 2 - 90);
     const nodes = [...menu.querySelectorAll('.node')];
     let svg = '';
     nodes.forEach((n, i) => {
@@ -93,6 +96,12 @@
   }
   globe.onResize = layout;
   layout();
+
+  // detalhes do módulo no painel lateral
+  const nodeOf = e => { const b = e.target.closest('.node'); return b && D.menu.find(m => m.id === b.dataset.id); };
+  menu.addEventListener('mouseover', e => { const m = nodeOf(e); if (m) window.HUD.focus(m); });
+  menu.addEventListener('focusin', e => { const m = nodeOf(e); if (m) window.HUD.focus(m); });
+  menu.addEventListener('mouseleave', () => window.HUD.focus(null));
 
   menu.addEventListener('click', e => {
     const b = e.target.closest('.node');

@@ -71,6 +71,38 @@
     </div>
     <nav id="menu" aria-label="Seções do site"></nav>
   </div>
+
+  <!-- painéis de dados em volta do globo -->
+  <aside class="hp hp-l" aria-hidden="true">
+    <h4>Status do sistema</h4>
+    <dl class="hst">
+      <dt>Sessão ativa</dt><dd id="hup">00:00:00</dd>
+      <dt>Módulos online</dt><dd id="hmods">0/0</dd>
+      <dt>Projetos no banco</dt><dd id="hproj">0</dd>
+      <dt>Latência</dt><dd id="hlat">12 ms</dd>
+    </dl>
+    <h4>Telemetria <span class="dim">tempo real</span></h4>
+    <canvas id="hwave"></canvas>
+    <h4>Módulo em foco</h4>
+    <div class="hfocus" id="hfocus"><b id="hfname">Nenhum</b><span id="hfinfo"></span></div>
+  </aside>
+  <aside class="hp hp-r" aria-hidden="true">
+    <h4>Varredura <span class="dim">ativa</span></h4>
+    <canvas id="hradar"></canvas>
+    <h4>Fluxo de dados</h4>
+    <pre id="hstream"></pre>
+    <h4>Núcleo</h4>
+    <dl class="hst">
+      <dt>Rotação</dt><dd id="hrot">0.0°</dd>
+      <dt>Pontos</dt><dd id="hpts">0</dd>
+      <dt>Conexões</dt><dd id="hedges">0</dd>
+      <dt>Órbitas</dt><dd>3</dd>
+    </dl>
+  </aside>
+  <div class="ticker" aria-hidden="true"><div>
+    <span>Sistemas sob medida</span><span>Sites profissionais</span><span>Agendamento online</span><span>Gestão de clientes</span><span>Manutenção mensal</span><span>Atendimento direto</span>
+    <span>Sistemas sob medida</span><span>Sites profissionais</span><span>Agendamento online</span><span>Gestão de clientes</span><span>Manutenção mensal</span><span>Atendimento direto</span>
+  </div></div>
 </main>
 
 <!-- 3. Painel (portfólio e outras seções) -->
@@ -86,6 +118,7 @@
 <script src="js/data.js"></script>
 <script src="js/boot.js"></script>
 <script src="js/globe.js"></script>
+<script src="js/hud.js"></script>
 <script src="js/panel.js"></script>
 <script src="js/app.js"></script>
 </body>

@@ -19,11 +19,11 @@ window.SH = {
 
   // Opções em volta do globo. "id" é usado na URL (#portfolio etc.).
   menu: [
-    { id: 'portfolio', label: 'Portfólio',     sub: 'Projetos entregues', main: true },
-    { id: 'servicos',  label: 'Serviços',      sub: 'O que eu faço' },
-    { id: 'como',      label: 'Como trabalho', sub: 'Do papo à entrega' },
-    { id: 'sobre',     label: 'Sobre',         sub: 'Quem está por trás' },
-    { id: 'contato',   label: 'Contato',       sub: 'Pedir orçamento' }
+    { id: 'portfolio', label: 'Portfólio',     sub: 'Projetos entregues', main: true, info: '7 projetos entre sistemas de gestão e sites. Os cards se montam ao vivo.' },
+    { id: 'servicos',  label: 'Serviços',      sub: 'O que eu faço', info: 'Site profissional, site com agendamento e sistema sob medida.' },
+    { id: 'como',      label: 'Como trabalho', sub: 'Do papo à entrega', info: 'Conversa, proposta, desenvolvimento e suporte em 4 etapas.' },
+    { id: 'sobre',     label: 'Sobre',         sub: 'Quem está por trás', info: 'Atendimento direto com quem desenvolve o seu sistema.' },
+    { id: 'contato',   label: 'Contato',       sub: 'Pedir orçamento', info: 'Conte o que precisa e receba a resposta pelo WhatsApp.' }
   ],
 
   // Projetos do portfólio. "kind": sistema | cliente | demo
