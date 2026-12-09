@@ -7,27 +7,27 @@
   // ===== Projetos (edite aqui) =====
   // live: link "Ver ao vivo". Sem live, o botão vira "Pedir uma demonstração" no WhatsApp.
   const PROJECTS = [
-    { name: 'Scuba Flow', niche: 'Escola de mergulho', type: 'Sistema de gestão', img: 'img/scubaflow.jpg', url: 'app.scubaflow',
+    { name: 'Scuba Flow', short: 'Organiza alunos, turmas, viagens e financeiro da escola num lugar só.', niche: 'Escola de mergulho', type: 'Sistema de gestão', img: 'img/scubaflow.jpg', url: 'app.scubaflow',
       problem: 'Alunos, turmas, viagens e pagamentos espalhados entre caderno, planilha e conversa de WhatsApp.',
       solution: 'Um sistema só para a escola inteira: painel com metas do mês, turmas, viagens, venda rápida e financeiro.',
       chips: ['Painel de metas', 'Turmas e viagens', 'Financeiro'] },
-    { name: 'Lentix', niche: 'Ótica', type: 'Sistema de gestão', img: 'img/lentix.jpg', url: 'app.lentix',
+    { name: 'Lentix', short: 'Clientes, vendas, estoque e faturamento da ótica num painel só.', niche: 'Ótica', type: 'Sistema de gestão', img: 'img/lentix.jpg', url: 'app.lentix',
       problem: 'Receitas, vendas e estoque em lugares diferentes, e nenhuma visão clara do faturamento.',
       solution: 'Clientes, agenda, vendas, estoque e faturamento num painel só, com lista de aniversariantes pronta pro WhatsApp.',
       chips: ['Painel de vendas', 'Estoque', 'Aniversariantes'] },
-    { name: 'Dikebras', niche: 'Barbearia, bar e sinuca', type: 'Site com agendamento', img: 'img/dikebras.jpg', url: 'dikebras', live: '/demos/dikebras/',
+    { name: 'Dikebras', short: 'Agendamento online, plano mensal e área do cliente pra barbearia com bar e sinuca.', niche: 'Barbearia, bar e sinuca', type: 'Site com agendamento', img: 'img/dikebras.jpg', url: 'dikebras', live: '/demos/dikebras/',
       problem: 'Horário marcado por telefone e plano mensal controlado no papel.',
       solution: 'Site com agendamento online, plano de assinatura, cardápio do bar e área do cliente.',
       chips: ['Agendamento online', 'Assinatura mensal', 'Área do cliente'] },
-    { name: 'Navalha', niche: 'Barbearia', type: 'Site institucional', img: 'img/navalha.jpg', url: 'navalha', live: '/demos/barbearia/',
+    { name: 'Navalha', short: 'Site elegante com serviços, equipe e agendamento sempre à mão.', niche: 'Barbearia', type: 'Site institucional', img: 'img/navalha.jpg', url: 'navalha', live: '/demos/barbearia/',
       problem: 'Uma barbearia caprichada que, na internet, parecia igual a todas as outras.',
       solution: 'Site elegante com serviços e preços, equipe e um botão de agendar sempre à mão.',
       chips: ['Serviços e preços', 'Equipe', 'Agendar horário'] },
-    { name: 'Espelhado', niche: 'Estética automotiva', type: 'Site institucional', img: 'img/espelhado.jpg', url: 'espelhado', live: '/demos/estetica/',
+    { name: 'Espelhado', short: 'Antes e depois interativo e avaliação agendada pra estética automotiva.', niche: 'Estética automotiva', type: 'Site institucional', img: 'img/espelhado.jpg', url: 'espelhado', live: '/demos/estetica/',
       problem: 'Um serviço que precisa ser visto pra ser vendido.',
       solution: 'Site com antes e depois interativo, pacotes de polimento e vitrificação e avaliação agendada.',
       chips: ['Antes e depois', 'Pacotes', 'Agendar avaliação'] },
-    { name: 'Raio', niche: 'Lançamento de produto', type: 'Landing page', img: 'img/raio.jpg', url: 'raio', live: '/demos/energetico/',
+    { name: 'Raio', short: 'Página de lançamento com a lata em 3D, sabores e compra.', niche: 'Lançamento de produto', type: 'Landing page', img: 'img/raio.jpg', url: 'raio', live: '/demos/energetico/',
       problem: 'Lançar um energético novo e chamar atenção logo de cara.',
       solution: 'Página de lançamento com a lata em 3D, sabores e chamada para compra.',
       chips: ['Produto em 3D', 'Sabores', 'Compra'] }
@@ -35,15 +35,35 @@
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const box = document.getElementById('projs');
+  // Prévia de layouts: ?v=atual | vitrine | grade
+  const V = (new URLSearchParams(location.search).get('v') || 'atual').replace(/[^a-z]/g, '');
+  box.classList.add('v-' + V);
+  const action = p => p.live
+    ? `<a class="btn sm" href="${p.live}" target="_blank" rel="noopener">Ver ao vivo <span aria-hidden="true">↗</span></a>`
+    : `<a class="btn sm ghost" data-wa="Oi, Juliatti! Vi o ${esc(p.name)} no site e queria ver uma demonstração." href="#contato">Pedir uma demonstração</a>`;
+  const img = p => `<img src="${p.img}" alt="Tela do projeto ${esc(p.name)}" loading="lazy" width="1200" height="545">`;
   box.innerHTML = PROJECTS.map((p, i) => {
     const n = String(i + 1).padStart(2, '0');
-    const act = p.live
-      ? `<a class="btn sm" href="${p.live}" target="_blank" rel="noopener">Ver ao vivo <span aria-hidden="true">↗</span></a>`
-      : `<a class="btn sm ghost" data-wa="Oi, Juliatti! Vi o ${esc(p.name)} no site e queria ver uma demonstração." href="#contato">Pedir uma demonstração</a>`;
+    if (V === 'vitrine') return `<article class="pv rv">
+      <header class="pv-head">
+        <div><p class="pn"><span>${n}</span>${esc(p.niche)} · ${esc(p.type)}</p><h3>${esc(p.name)}</h3></div>
+        <div class="pv-side"><p>${esc(p.short)}</p>${action(p)}</div>
+      </header>
+      <div class="pv-img">${img(p)}</div>
+    </article>`;
+    if (V === 'grade') return `<article class="pg rv">
+      <div class="pg-img">${img(p)}</div>
+      <div class="pg-info">
+        <p class="pn"><span>${n}</span>${esc(p.niche)}</p>
+        <h3>${esc(p.name)}</h3>
+        <p class="pg-txt">${esc(p.short)}</p>
+        ${action(p)}
+      </div>
+    </article>`;
     return `<article class="proj rv">
       <div class="shot">
         <div class="bar"><i></i><i></i><i></i><span>${esc(p.url)}</span></div>
-        <img src="${p.img}" alt="Tela do projeto ${esc(p.name)}" loading="lazy" width="1200" height="630">
+        ${img(p)}
       </div>
       <div class="info">
         <p class="pn"><span>${n}</span>${esc(p.niche)}</p>
@@ -54,7 +74,7 @@
           <dt>O que eu fiz</dt><dd>${esc(p.solution)}</dd>
         </dl>
         <ul class="chips">${p.chips.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
-        ${act}
+        ${action(p)}
       </div>
     </article>`;
   }).join('');
