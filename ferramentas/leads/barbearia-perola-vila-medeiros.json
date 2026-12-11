@@ -1,0 +1,42 @@
+{
+  "pasta": "barbearia-perola-vila-medeiros",
+  "nicho": "barbearia",
+  "nome": "Barbearia Perola",
+  "bairro": "Vila Medeiros",
+  "cidade": "São Paulo",
+  "endereco": "Av. Nossa Sra. do Loreto, 444",
+  "whatsapp": "5511986114676",
+  "telefone": "(11) 2738-3558",
+  "instagram": "@_gustavobarber_",
+  "avaliacoes": {
+    "nota": "4,9",
+    "total": "199",
+    "url": "https://www.google.com/maps/search/?api=1&query=Barbearia%20Perola%2C%20Av.%20Nossa%20Sra.%20do%20Loreto%2C%20444%2C%20S%C3%A3o%20Paulo"
+  },
+  "servicos": [
+    {
+      "nome": "Corte masculino",
+      "desc": "Tesoura e máquina, finalizado com navalha."
+    },
+    {
+      "nome": "Barba",
+      "desc": "Toalha quente, desenho e hidratação."
+    },
+    {
+      "nome": "Corte + barba",
+      "desc": "O combo completo pra sair renovado."
+    },
+    {
+      "nome": "Degradê / fade",
+      "desc": "Transição limpa, do zero ao comprimento."
+    },
+    {
+      "nome": "Pezinho e sobrancelha",
+      "desc": "Acabamento rápido entre um corte e outro."
+    },
+    {
+      "nome": "Cursos e workshops",
+      "desc": "Aprenda barbearia com quem faz todo dia."
+    }
+  ]
+}
