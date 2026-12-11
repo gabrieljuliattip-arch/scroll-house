@@ -1,0 +1,16 @@
+{
+  "pasta": "barbearia-rico-ogawa-santa-terezinha",
+  "nicho": "barbearia",
+  "nome": "Barbearia Rico Ogawa",
+  "bairro": "Santa Terezinha",
+  "cidade": "São Bernardo do Campo",
+  "endereco": "R. Tiradentes, 504",
+  "whatsapp": "5511988282840",
+  "instagram": "@barbeariaricoogawaa",
+  "sobre": "Ricardo, Rodrigo e Anderson na cadeira. Mais de 500 clientes já deixaram avaliação no Google e no Booksy.",
+  "avaliacoes": {
+    "nota": "4,7",
+    "total": "52",
+    "url": "https://www.google.com/maps/search/?api=1&query=Barbearia%20Rico%20Ogawa%2C%20R.%20Tiradentes%2C%20504%2C%20S%C3%A3o%20Bernardo%20do%20Campo"
+  }
+}

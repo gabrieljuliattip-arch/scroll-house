@@ -1,0 +1,22 @@
+{
+  "pasta": "exemplo-barbearia-mooca",
+  "nicho": "barbearia",
+  "nome": "Barbearia Exemplo",
+  "bairro": "Mooca",
+  "cidade": "São Paulo",
+  "endereco": "Rua da Mooca, 1000",
+  "whatsapp": "5511994200693",
+  "telefone": "(11) 2222-3333",
+  "instagram": "@barbeariaexemplo",
+  "horarios": [["Terça a sexta", "9h às 20h"], ["Sábado", "8h às 18h"]],
+  "chamada": "Frase opcional. Se ficar de fora, usa a do nicho.",
+  "sobre": "Texto opcional sobre a casa, só com fatos que o próprio negócio publicou.",
+  "servicos": [
+    { "nome": "Corte", "desc": "Tesoura e máquina.", "preco": "40" },
+    { "nome": "Barba", "desc": "Toalha quente.", "preco": "30" },
+    { "nome": "Corte + barba", "desc": "O combo.", "preco": "65" }
+  ],
+  "fotos": [],
+  "avaliacoes": { "nota": "4,9", "total": "120", "url": "https://maps.google.com" },
+  "cores": { "acc": "#c8963e" }
+}

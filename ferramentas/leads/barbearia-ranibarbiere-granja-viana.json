@@ -1,0 +1,21 @@
+{
+  "pasta": "barbearia-ranibarbiere-granja-viana",
+  "nicho": "barbearia",
+  "nome": "Barbearia RaniBarbiere",
+  "bairro": "Granja Viana",
+  "cidade": "Cotia",
+  "endereco": "Av. Denne, 289 - Parque São George",
+  "whatsapp": "5511983236103",
+  "instagram": "@ranibarbierebarbearia",
+  "horarios": [
+    [
+      "Segunda a sábado",
+      "até 21h"
+    ]
+  ],
+  "avaliacoes": {
+    "nota": "5,0",
+    "total": "56",
+    "url": "https://www.google.com/maps/search/?api=1&query=Barbearia%20RaniBarbiere%2C%20Av.%20Denne%2C%20289%20-%20Parque%20S%C3%A3o%20George%2C%20Cotia"
+  }
+}

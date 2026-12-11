@@ -1,0 +1,43 @@
+{
+  "pasta": "kratif-barbearia-mirandopolis",
+  "nicho": "barbearia",
+  "nome": "Kratif Barbearia",
+  "bairro": "Mirandópolis",
+  "cidade": "São Paulo",
+  "endereco": "R. Luís Góis, 1497",
+  "whatsapp": "5511972728832",
+  "instagram": "@kratifbarbearia",
+  "avaliacoes": {
+    "nota": "5,0",
+    "total": "69",
+    "url": "https://www.google.com/maps/search/?api=1&query=Kratif%20Barbearia%2C%20R.%20Lu%C3%ADs%20G%C3%B3is%2C%201497%2C%20S%C3%A3o%20Paulo"
+  },
+  "servicos": [
+    {
+      "nome": "Corte",
+      "desc": "Tesoura e máquina, finalizado com navalha.",
+      "preco": "70"
+    },
+    {
+      "nome": "Corte + barba",
+      "desc": "O combo completo pra sair renovado.",
+      "preco": "110"
+    },
+    {
+      "nome": "Barba",
+      "desc": "Toalha quente, desenho e hidratação."
+    },
+    {
+      "nome": "Degradê / fade",
+      "desc": "Transição limpa, do zero ao comprimento."
+    },
+    {
+      "nome": "Pezinho e sobrancelha",
+      "desc": "Acabamento rápido entre um corte e outro."
+    },
+    {
+      "nome": "Pigmentação",
+      "desc": "Preenche falhas na barba e no cabelo."
+    }
+  ]
+}
