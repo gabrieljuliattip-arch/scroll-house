@@ -3,14 +3,14 @@
    Uso:
      node ferramentas/nova-demo.cjs ferramentas/leads/<pasta>.json   (uma demo de lead)
      node ferramentas/nova-demo.cjs --modelos                          (refaz as vitrines de nicho)
-   O JSON tem os campos do LEAD (ver demos/_kit/kit.js) + "pasta".
+   O JSON tem os campos do LEAD (ver site/demos/_kit/kit.js) + "pasta".
    Gera index.html (com título e prévia pro WhatsApp) e og.jpg (imagem do link). */
 const fs = require('fs');
 const path = require('path');
 const http = require('http');
 
 const RAIZ = path.resolve(__dirname, '..');
-const DEMOS = path.join(RAIZ, 'demos');
+const DEMOS = path.join(RAIZ, 'site', 'demos');
 const SITE = 'https://scroll-house.pages.dev';
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
