@@ -1,4 +1,4 @@
-/* Scroll-House · recursos interativos por nicho
+/* Scroll House · recursos interativos por nicho
    Cada recurso tem html(D, h) (vai pré-renderizado no HTML) e init(raiz, D, h) (comportamento).
    h = { esc, ico, zap, linkZap }. Nada aqui grava dados: tudo termina numa mensagem pronta no WhatsApp do negócio. */
 window.SH_WIDGETS = (function () {

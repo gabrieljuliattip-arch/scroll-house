@@ -1,4 +1,4 @@
-/* Scroll-House · Kit de prévia rápida
+/* Scroll House · Kit de prévia rápida
    Um preset por nicho: cores, fontes, ícone, textos e formulário.
    O lead (window.LEAD) sobrescreve qualquer campo. Nada aqui inventa fato do negócio:
    preço, horário, anos de casa e avaliações só aparecem se vierem do lead. */

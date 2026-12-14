@@ -2,7 +2,7 @@
 window.SH = {
   // Linhas do log de inicialização: [texto, rótulo curto no centro]
   boot: [
-    ['SCROLL-HOUSE OS v1.0 :: kernel holográfico', 'kernel'],
+    ['SCROLL HOUSE OS v1.0 :: kernel holográfico', 'kernel'],
     ['Verificando integridade dos módulos...', 'integridade'],
     ['Carregando banco de projetos (7 registros)', 'projetos'],
     ['Compilando sistemas sob medida', 'compilando'],
@@ -85,14 +85,14 @@ window.SH = {
   // Sobre: dossiê. Troque o texto "bio" pela sua apresentação.
   about: {
     fields: [
-      ['Empresa', 'Scroll-House'],
+      ['Empresa', 'Scroll House'],
       ['Especialidade', 'Sistemas e sites sob medida'],
       ['Foco', 'Pequenas e médias empresas'],
       ['Atendimento', 'Direto com quem desenvolve'],
       ['Projetos no portfólio', '7'],
       ['Personalização', 'Cores, telas e funções do seu jeito']
     ],
-    bio: 'A Scroll-House cria sistemas e sites sob medida para pequenas e médias empresas que precisam sair do caderno e do WhatsApp bagunçado. Cada projeto é feito para o cliente: se precisar trocar cores, adicionar ou tirar funções, a gente faz.',
+    bio: 'A Scroll House cria sistemas e sites sob medida para pequenas e médias empresas que precisam sair do caderno e do WhatsApp bagunçado. Cada projeto é feito para o cliente: se precisar trocar cores, adicionar ou tirar funções, a gente faz.',
     stack: ['HTML, CSS e JavaScript', 'Three.js (3D)', 'GSAP (animações)', 'GitHub', 'Cloudflare']
   },
 

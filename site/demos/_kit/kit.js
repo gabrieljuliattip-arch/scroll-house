@@ -1,4 +1,4 @@
-/* Scroll-House · Kit de prévia rápida
+/* Scroll House · Kit de prévia rápida
    Monta a página inteira a partir de window.LEAD + o preset do nicho (nichos.js).
    Campos do LEAD (só nome, nicho e whatsapp são obrigatórios):
      nome, nicho, bairro, cidade, endereco, whatsapp ('5511999999999'), telefone,
@@ -209,14 +209,14 @@
     <div class="wrap rod-in">
       <span class="brand">${marca}<span>${esc(D.nome)}</span></span>
       <small>© ${new Date().getFullYear()} ${esc(D.nome)}${onde ? ' · ' + esc(onde) : ''}</small>
-      <small class="feito">Site por <a href="https://scroll-house.pages.dev" target="_blank" rel="noopener">Scroll-House</a></small>
+      <small class="feito">Site por <a href="https://scroll-house.pages.dev" target="_blank" rel="noopener">Scroll House</a></small>
     </div>
   </footer>
   <a class="zap-flut" href="${linkZap()}" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">${window.ZAP}</a>`;
 
   const previa = L.previa === false ? '' : `
   <aside class="selo" role="note">
-    <p><b>Modelo demonstrativo</b> <span>— Scroll House</span></p>
+    <svg class="selo-mk" viewBox="30 20 780 925" aria-hidden="true"><clipPath id="selo-c"><rect width="320" height="960"/><rect x="520" width="320" height="960"/><rect width="840" height="380"/><rect y="700" width="840" height="260"/></clipPath><g fill="none" stroke="#fff" stroke-width="52" stroke-miterlimit="4" clip-path="url(#selo-c)"><path d="M370 625.7 62 450V262L420 52 602 158V88H707V219L778 260V522L657 452V340L420 202 178 342 370 453"/><path d="M470 471 778 650V726M62 729V548L178 615V768L420 908 657 770V700L470 591"/></g><rect x="356" y="362" width="128" height="376" rx="64" fill="none" stroke="#10B981" stroke-width="40"/></svg><p><b>Modelo demonstrativo</b> <span>— Scroll House</span></p>
     <a href="${zap(SH_ZAP, L.modelo ? `Oi, Juliatti! Vi o modelo de site de ${D.rotulo.toLowerCase()} e quero um assim pro meu negócio.` : `Oi, Juliatti! Vi o modelo de site da ${D.nome} e quero um assim pro meu negócio.`)}" target="_blank" rel="noopener">Quero um site assim para o meu negócio</a>
   </aside>`;
 

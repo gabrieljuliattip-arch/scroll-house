@@ -1,6 +1,6 @@
-# Scroll-House — site holográfico
+# Scroll House — site holográfico
 
-Site de apresentação da Scroll-House com interface de holograma.
+Site de apresentação da Scroll House com interface de holograma.
 
 ## Como abrir
 Abra `index.html` no navegador (duplo clique) ou, no Antigravity, use uma extensão como Live Server.

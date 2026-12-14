@@ -204,7 +204,7 @@ window.Panel = (function () {
       const dos = el('div', 'dossie card on');
       dos.innerHTML = `<svg class="frame" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" pathLength="1"/></svg>
         <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
-        <div class="tag">Dossiê</div><h3>Scroll-House</h3>
+        <div class="tag">Dossiê</div><h3>Scroll House</h3>
         <div class="dgrid"><div class="dpic" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="40"/><path d="M30 60h60M60 30v60"/><rect x="42" y="42" width="36" height="36" rx="4"/></svg><i class="scan"></i></div>
         <dl class="dfields"></dl></div><p class="dbio"></p>`;
       $('pmain').append(dos);
