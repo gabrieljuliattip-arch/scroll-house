@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Scroll-House · gera uma prévia de site em demos/<pasta>/
+/* Scroll House · gera uma prévia de site em demos/<pasta>/
    Uso:
      node ferramentas/nova-demo.cjs ferramentas/leads/<pasta>.json   (uma demo de lead)
      node ferramentas/nova-demo.cjs --modelos                          (refaz as vitrines de nicho)

@@ -39,7 +39,7 @@
   box.innerHTML = `
     <svg class="iw" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${svg}</svg>
     <div class="ihud">
-      <div class="itop"><span>SCROLL-HOUSE <em>// montando</em></span><span><b id="ipct">0</b>%</span></div>
+      <div class="itop"><span>SCROLL HOUSE <em>// montando</em></span><span><b id="ipct">0</b>%</span></div>
       <i class="ibar"><b id="ibar"></b></i>
       <pre class="ilog" id="ilog"></pre>
     </div>

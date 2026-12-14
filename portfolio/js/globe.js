@@ -62,7 +62,7 @@ window.Globe = function (canvas) {
   function orbit(o, t, back) {
     const [rx, ry, ang, sp, n] = o, s = R * scale;
     ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
-    ctx.strokeStyle = `rgba(120,220,255,${back ? .18 : .45})`; ctx.lineWidth = 1;
+    ctx.strokeStyle = `rgba(110,231,183,${back ? .18 : .45})`; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.ellipse(0, 0, rx * s, ry * s, 0, back ? Math.PI : 0, back ? Math.PI * 2 : Math.PI); ctx.stroke();
     for (let k = 0; k < n; k++) {
       const a = t * sp + k * Math.PI;
@@ -70,7 +70,7 @@ window.Globe = function (canvas) {
       if (isBack !== back) continue;
       const x = Math.cos(a) * rx * s, y = Math.sin(a) * ry * s;
       glow(x, y, 16, back ? .25 : .7, '160,235,255');
-      ctx.fillStyle = back ? 'rgba(220,250,255,.5)' : '#fff';
+      ctx.fillStyle = back ? 'rgba(220,255,240,.5)' : '#fff';
       ctx.beginPath(); ctx.arc(x, y, back ? 2 : 3, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
@@ -79,10 +79,10 @@ window.Globe = function (canvas) {
   // base pontilhada embaixo do globo
   function platform(t) {
     const s = R * scale, py = cy + s * 1.12;
-    glow(cx, py, s * .9, .16, '79,216,255');
+    glow(cx, py, s * .9, .16, '52,211,153');
     for (let ring = 1; ring <= 9; ring++) {
       const rx = s * (.25 + ring * .15), ry = rx * .16, count = 40 + ring * 14;
-      ctx.fillStyle = `rgba(110,215,255,${.75 - ring * .07})`;
+      ctx.fillStyle = `rgba(110,231,183,${.75 - ring * .07})`;
       const off = t * .00008 * (ring % 2 ? 1 : -1);
       for (let i = 0; i < count; i++) {
         const a = off + (i / count) * Math.PI * 2;
@@ -95,15 +95,15 @@ window.Globe = function (canvas) {
   function hudRing(t, s) {
     const r = s * 1.2, rot = t * .00005;
     ctx.save(); ctx.translate(cx, cy);
-    ctx.strokeStyle = 'rgba(79,216,255,.35)'; ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(52,211,153,.35)'; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
     ctx.font = '600 9px Orbitron, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     for (let d = 0; d < 360; d += 5) {
       const a = d * Math.PI / 180 + rot, big = d % 30 === 0;
       const r2 = r + (big ? 9 : 4);
-      ctx.strokeStyle = big ? 'rgba(79,216,255,.7)' : 'rgba(79,216,255,.3)';
+      ctx.strokeStyle = big ? 'rgba(52,211,153,.7)' : 'rgba(52,211,153,.3)';
       ctx.beginPath(); ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r); ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2); ctx.stroke();
-      if (big) { ctx.fillStyle = 'rgba(143,233,255,.6)'; ctx.fillText(String(d).padStart(3, '0'), Math.cos(a) * (r + 20), Math.sin(a) * (r + 20)); }
+      if (big) { ctx.fillStyle = 'rgba(110,231,183,.6)'; ctx.fillText(String(d).padStart(3, '0'), Math.cos(a) * (r + 20), Math.sin(a) * (r + 20)); }
     }
     // arco âmbar que percorre o anel
     ctx.strokeStyle = 'rgba(255,179,71,.8)'; ctx.lineWidth = 2.5;
@@ -125,16 +125,16 @@ window.Globe = function (canvas) {
 
     // corpo do globo: brilho interno e borda
     const body = ctx.createRadialGradient(cx - s * .2, cy - s * .25, s * .1, cx, cy, s);
-    body.addColorStop(0, 'rgba(40,120,190,.30)'); body.addColorStop(.75, 'rgba(10,50,100,.35)'); body.addColorStop(1, 'rgba(79,216,255,.28)');
+    body.addColorStop(0, 'rgba(16,130,95,.30)'); body.addColorStop(.75, 'rgba(8,48,36,.35)'); body.addColorStop(1, 'rgba(52,211,153,.28)');
     ctx.fillStyle = body; ctx.beginPath(); ctx.arc(cx, cy, s, 0, Math.PI * 2); ctx.fill();
-    glow(cx, cy, s * 1.25, .10, '79,216,255');
+    glow(cx, cy, s * 1.25, .10, '52,211,153');
 
     // rede: linhas e pontos, mais fortes na frente
     project();
     ctx.lineWidth = .8;
     for (const [i, j] of edges) {
       const a = proj[i], b = proj[j], z = (a[2] + b[2]) / 2;
-      ctx.strokeStyle = `rgba(120,215,255,${.06 + (z + 1) * .2})`;
+      ctx.strokeStyle = `rgba(110,231,183,${.06 + (z + 1) * .2})`;
       ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
     }
     for (let i = 0; i < N; i++) {
@@ -143,11 +143,11 @@ window.Globe = function (canvas) {
         const pulse = .5 + .5 * Math.sin(t * .003 + tw * 40);
         glow(p[0], p[1], 7 + pulse * 6, .5 * pulse + .2, '170,240,255');
       }
-      ctx.fillStyle = `rgba(200,245,255,${.15 + (z + 1) * .38})`;
+      ctx.fillStyle = `rgba(200,255,232,${.15 + (z + 1) * .38})`;
       ctx.beginPath(); ctx.arc(p[0], p[1], z > 0 ? 1.4 : .9, 0, Math.PI * 2); ctx.fill();
     }
     // borda luminosa
-    ctx.strokeStyle = 'rgba(130,225,255,.55)'; ctx.lineWidth = 1.5;
+    ctx.strokeStyle = 'rgba(110,231,183,.55)'; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.arc(cx, cy, s, 0, Math.PI * 2); ctx.stroke();
 
     orbits.forEach(o => orbit(o, t, false));

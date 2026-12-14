@@ -1,4 +1,4 @@
-// Scroll-House: site comercial
+// Scroll House: site comercial
 (function () {
   // ===== WhatsApp =====
   const WA = '5511994200693';

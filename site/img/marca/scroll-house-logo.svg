@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 20 780 925" width="780" height="925">
+  <title>Scroll House</title>
+  <defs>
+    <linearGradient id="sh-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE1E7"/></linearGradient>
+    <clipPath id="sh-c"><rect x="0" y="0" width="320" height="960"/><rect x="520" y="0" width="320" height="960"/><rect x="0" y="0" width="840" height="380"/><rect x="0" y="700" width="840" height="260"/></clipPath>
+    <filter id="sh-g" x="-80%" y="-40%" width="260%" height="180%"><feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <g fill="none" stroke="url(#sh-w)" stroke-width="42" stroke-linejoin="miter" stroke-miterlimit="4" clip-path="url(#sh-c)">
+    <path d="M370 625.7 62 450V262L420 52 602 158V88H707V219L778 260V522L657 452V340L420 202 178 342 370 453"/>
+    <path d="M470 471 778 650V726M62 729V548L178 615V768L420 908 657 770V700L470 591"/>
+  </g>
+  <rect x="356" y="362" width="128" height="376" rx="64" fill="none" stroke="#10B981" stroke-width="24" filter="url(#sh-g)"/>
+</svg>
