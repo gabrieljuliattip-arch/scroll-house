@@ -44,16 +44,32 @@ function html(lead) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="../_kit/kit.css">
-<script>window.LEAD = ${JSON.stringify(dados, null, 2)};</script>
-<script src="../_kit/icones.js"></script>
-<script src="../_kit/nichos.js"></script>
+<script>document.documentElement.classList.add('js');window.LEAD = ${JSON.stringify(dados)};</script>
+<script src="../_kit/icones.js" defer></script>
+<script src="../_kit/nichos.js" defer></script>
+<script src="../_kit/widgets.js" defer></script>
+<script src="../_kit/kit.js" defer></script>
 </head>
 <body>
-<noscript><p style="padding:40px;font:18px system-ui">${esc(lead.nome)}. Ative o JavaScript para ver o site.</p></noscript>
-<script src="../_kit/kit.js"></script>
 </body>
 </html>
 `;
+}
+
+/* Foto local (jpg/png na pasta da demo) → webp em 600 e 1200 px de largura, com srcset e tamanho fixo */
+function otimizarFoto(pasta, f) {
+  if (typeof f !== 'string' || /^https?:/.test(f) || !/\.(jpe?g|png)$/i.test(f)) return f;
+  const dir = path.join(DEMOS, pasta), base = f.replace(/\.\w+$/, '');
+  const out = require('child_process').execFileSync('python3', ['-c', `
+import sys
+from PIL import Image, ImageOps
+d, f, b = sys.argv[1:4]
+im = ImageOps.exif_transpose(Image.open(f"{d}/{f}")).convert('RGB')
+for w in (600, 1200):
+    r = im if im.width <= w else im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+    r.save(f"{d}/{b}-{w}.webp", 'WEBP', quality=78, method=4)
+w = min(1200, im.width); print(w, round(im.height * w / im.width))`, dir, f, base]).toString().trim().split(' ');
+  return { src: `${base}-1200.webp`, srcset: `${base}-600.webp 600w, ${base}-1200.webp 1200w`, w: +out[0], h: +out[1] };
 }
 
 function servidor() {
@@ -69,12 +85,28 @@ function servidor() {
   return new Promise(ok => s.listen(0, '127.0.0.1', () => ok(s)));
 }
 
+/* Abre a página, deixa o kit montar e grava o HTML pronto: o conteúdo aparece mesmo sem JavaScript
+   e o kit, no navegador, só liga o comportamento (body data-pronto="1"). */
+async function preRenderizar(pg, porta, pasta) {
+  await pg.goto(`http://127.0.0.1:${porta}/demos/${pasta}/`, { waitUntil: 'networkidle' });
+  const html = await pg.evaluate(() => {
+    document.querySelectorAll('.in').forEach(e => e.classList.remove('in'));
+    document.querySelectorAll('.rolou').forEach(e => e.classList.remove('rolou'));
+    document.querySelectorAll('.on,.pronto').forEach(e => { if (!e.matches('.opc,.tri-passo')) e.classList.remove('on', 'pronto'); });
+    document.querySelectorAll('.dias,.slots').forEach(e => { e.innerHTML = e.matches('.slots') ? '<p class="mut">Escolha o dia pra ver os horários.</p>' : ''; });
+    document.body.dataset.pronto = '1';
+    return '<!doctype html>\n' + document.documentElement.outerHTML;
+  });
+  fs.writeFileSync(path.join(DEMOS, pasta, 'index.html'), html.replace(/<html([^>]*) class="js"/, '<html$1'));
+}
+
 async function fotografar(pastas) {
   const { chromium } = require('playwright');
   const srv = await servidor();
   const porta = srv.address().port;
   const nav = await chromium.launch();
   const pg = await nav.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+  for (const pasta of pastas) await preRenderizar(pg, porta, pasta);
   for (const pasta of pastas) {
     await pg.goto(`http://127.0.0.1:${porta}/demos/${pasta}/`, { waitUntil: 'networkidle' });
     await pg.addStyleTag({ content: '.previa,.zap-flut{display:none!important}.r{opacity:1!important;transform:none!important;transition:none!important}*{animation-play-state:paused!important}.hero{min-height:630px!important;padding:90px 0 40px!important}' });
@@ -96,6 +128,7 @@ async function main() {
     if (!lead.pasta || !/^[a-z0-9-]+$/.test(lead.pasta)) throw new Error('"pasta" precisa ser minúsculas e hífens: ' + lead.pasta);
     if (!lead.nome || !lead.nicho) throw new Error('Faltou nome ou nicho em ' + lead.pasta);
     fs.mkdirSync(path.join(DEMOS, lead.pasta), { recursive: true });
+    lead.fotos = (lead.fotos || []).map(f => otimizarFoto(lead.pasta, f));
     fs.writeFileSync(path.join(DEMOS, lead.pasta, 'index.html'), html(lead));
   }
   await fotografar(leads.map(l => l.pasta));

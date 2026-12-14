@@ -6,6 +6,7 @@ window.NICHOS = {
 
   barbearia: {
     rotulo: 'Barbearia', tema: 'escuro', icone: 'tesoura',
+    widget: 'agenda',
     cores: { bg: '#0d0b09', bg2: '#15120e', card: '#1b1712', ink: '#f4ede3', mut: '#b3a796', acc: '#c8963e', acc2: '#8a2f22', line: '#2c251c' },
     fontes: { h: 'Fraunces', b: 'Inter' },
     chamada: 'Corte na régua, barba alinhada e hora marcada pra você não esperar.',
@@ -34,6 +35,7 @@ window.NICHOS = {
 
   beleza: {
     rotulo: 'Salão e estética', tema: 'claro', icone: 'flor',
+    widget: 'agenda',
     cores: { bg: '#fbf7f4', bg2: '#f3ebe5', card: '#ffffff', ink: '#2a1f1c', mut: '#7a6a64', acc: '#b4646e', acc2: '#d9a88f', line: '#eadfd8' },
     fontes: { h: 'Cormorant Garamond', b: 'Inter' },
     chamada: 'Seu momento de cuidado, com hora marcada e sem correria.',
@@ -62,6 +64,13 @@ window.NICHOS = {
 
   oficina: {
     rotulo: 'Oficina mecânica', tema: 'escuro', icone: 'chave', nav: 'Orçamento',
+    widget: 'triagem',
+    triagem: { titulo: 'O que o carro está fazendo?', pergunta: 'O que está acontecendo?', extra: 'carro', sub: 'Responde 3 perguntas e a gente já sabe por onde começar. Você chega com o diagnóstico encaminhado.', opcoes: [
+      { t: 'Barulho estranho', d: 'Batida, rangido ou chiado', s: 'Diagnóstico de suspensão e freios', r: 'Barulho quase sempre é suspensão ou freio. A gente testa e te mostra antes de trocar qualquer coisa.' },
+      { t: 'Luz acesa no painel', d: 'Injeção, óleo ou bateria', s: 'Scanner e injeção eletrônica', r: 'O scanner lê o código do erro e a gente explica o que significa.' },
+      { t: 'Freio diferente', d: 'Pedal mole, chiado ou trepidação', s: 'Freios', r: 'Freio não espera: pastilhas, discos e fluido revisados no mesmo dia, se der.' },
+      { t: 'Revisão ou óleo', d: 'Está na hora da manutenção', s: 'Revisão e troca de óleo', r: 'Óleo, filtros e checagem geral, com a lista do que vimos.' },
+      { t: 'Ar não gela', d: 'Ou está com cheiro ruim', s: 'Ar-condicionado', r: 'Higienização, carga de gás ou reparo, depois do teste de vazamento.' } ] },
     cores: { bg: '#0b0d10', bg2: '#11151a', card: '#161b21', ink: '#eef2f6', mut: '#99a4b1', acc: '#f2a516', acc2: '#e2531b', line: '#232b34' },
     fontes: { h: 'Archivo', b: 'Inter' },
     chamada: 'Seu carro na mão de quem explica antes de mexer.',
@@ -90,6 +99,7 @@ window.NICHOS = {
 
   'estetica-automotiva': {
     rotulo: 'Estética automotiva', tema: 'escuro', icone: 'gota',
+    widget: 'configurador',
     cores: { bg: '#07090c', bg2: '#0d1117', card: '#121821', ink: '#eef4fb', mut: '#93a2b5', acc: '#38bdf8', acc2: '#6366f1', line: '#1d2633' },
     fontes: { h: 'Sora', b: 'Inter' },
     chamada: 'Carro limpo por fora, cheiroso por dentro e brilhando de longe.',
@@ -174,6 +184,12 @@ window.NICHOS = {
 
   clinica: {
     rotulo: 'Clínica e consultório', tema: 'claro', icone: 'cruz',
+    widget: 'triagem',
+    triagem: { titulo: 'Qual é o seu objetivo?', opcoes: [
+      { t: 'Sinto algo novo', d: 'Dor, mal-estar ou um sintoma diferente', s: 'Consulta', r: 'Uma avaliação completa pra entender o que está acontecendo e já sair com um plano.' },
+      { t: 'Acompanhar um tratamento', d: 'Já faço e quero continuar', s: 'Retorno', r: 'Revisamos a evolução e ajustamos o que precisar.' },
+      { t: 'Prevenção', d: 'Quero ver se está tudo bem', s: 'Check-up', r: 'Exames e consulta pra cuidar antes de precisar.' },
+      { t: 'Mostrar exames', d: 'Tenho resultados em mãos', s: 'Consulta com análise de exames', r: 'Traga os resultados que a gente explica cada número.' } ] },
     cores: { bg: '#f6faf9', bg2: '#e8f2ef', card: '#ffffff', ink: '#0f2a26', mut: '#567069', acc: '#0f8b7a', acc2: '#5bb5a2', line: '#d6e6e1' },
     fontes: { h: 'Fraunces', b: 'Inter' },
     chamada: 'Atendimento que escuta, explica e acompanha você de verdade.',
@@ -200,6 +216,13 @@ window.NICHOS = {
 
   odonto: {
     rotulo: 'Clínica odontológica', tema: 'claro', icone: 'dente',
+    widget: 'triagem',
+    triagem: { titulo: 'O que você quer pro seu sorriso?', opcoes: [
+      { t: 'Dor ou sensibilidade', d: 'Incomoda pra comer ou beber', s: 'Avaliação', r: 'O dentista encontra a causa e já indica o tratamento, sem enrolação.', ico: 'dente' },
+      { t: 'Dentes mais brancos', d: 'Clarear com segurança', s: 'Clareamento', r: 'Primeiro uma avaliação rápida, depois o clareamento indicado pro seu caso.', ico: 'flor' },
+      { t: 'Alinhar os dentes', d: 'Aparelho ou alinhador', s: 'Ortodontia', r: 'Avaliamos a mordida e mostramos as opções de aparelho.', ico: 'check' },
+      { t: 'Repor um dente', d: 'Perdi ou vou perder um dente', s: 'Implantes e próteses', r: 'Uma avaliação define se é implante, prótese ou outra solução.', ico: 'dente' },
+      { t: 'Limpeza e check-up', d: 'Faz tempo que não vou', s: 'Avaliação e limpeza', r: 'Limpeza, check-up e orientação pra manter tudo em dia.', ico: 'relogio' } ] },
     cores: { bg: '#f7fafd', bg2: '#e9f1fa', card: '#ffffff', ink: '#0e2238', mut: '#566a80', acc: '#2b7de9', acc2: '#38c6d9', line: '#d8e4f0' },
     fontes: { h: 'Sora', b: 'Inter' },
     chamada: 'Sorriso cuidado sem medo de sentar na cadeira.',
@@ -228,6 +251,13 @@ window.NICHOS = {
 
   veterinaria: {
     rotulo: 'Clínica veterinária', tema: 'claro', icone: 'pata',
+    widget: 'triagem',
+    triagem: { titulo: 'Como podemos ajudar seu pet?', pergunta: 'O que seu pet precisa?', extra: 'pet', opcoes: [
+      { t: 'Está diferente', d: 'Não come, vomita, está quieto', s: 'Consulta clínica', r: 'Se for urgente, chame agora no WhatsApp. O veterinário avalia e orienta o próximo passo.' },
+      { t: 'Vacina', d: 'Primeira dose ou reforço', s: 'Vacinas', r: 'Traga a carteirinha, se tiver, que a gente confere o que está faltando.' },
+      { t: 'Filhote novo', d: 'Primeira consulta', s: 'Consulta + plano de vacinas', r: 'Check-up, vermífugo e o calendário de vacinas do filhote.' },
+      { t: 'Castração', d: 'Cirurgia programada', s: 'Castração', r: 'Começa com avaliação e exames, depois a gente marca a cirurgia.' },
+      { t: 'Exames', d: 'Sangue, ultrassom e outros', s: 'Exames', r: 'Pode trazer o pedido do seu veterinário ou fazer a consulta aqui.' } ] },
     cores: { bg: '#f8faf6', bg2: '#ecf2e6', card: '#ffffff', ink: '#1a2a17', mut: '#5f705a', acc: '#3f8f3a', acc2: '#e8a33d', line: '#dbe5d4' },
     fontes: { h: 'Fraunces', b: 'Inter' },
     chamada: 'Quem cuida do seu bicho como se fosse da família.',
@@ -256,6 +286,7 @@ window.NICHOS = {
 
   petshop: {
     rotulo: 'Pet shop', tema: 'claro', icone: 'pata',
+    widget: 'agenda',
     cores: { bg: '#fffaf3', bg2: '#fdefdc', card: '#ffffff', ink: '#2b1d0e', mut: '#7a6650', acc: '#e8742c', acc2: '#3aa6a0', line: '#f1e2cc' },
     fontes: { h: 'Baloo 2', b: 'Inter' },
     chamada: 'Banho caprichado, tosa bonita e pet voltando cheiroso pra casa.',

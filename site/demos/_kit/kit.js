@@ -15,6 +15,8 @@
     form: Object.assign({}, N.form, L.form || {})
   });
   const SH_ZAP = '5511994200693';
+  const W = D.widget && window.SH_WIDGETS && window.SH_WIDGETS[D.widget];
+  const PRONTO = document.body.dataset.pronto === '1';  /* HTML já pré-renderizado pelo gerador: só liga o comportamento */
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ico = (n, cls) => `<svg class="ico ${cls || ''}" viewBox="0 0 24 24" aria-hidden="true">${I[n] || ''}</svg>`;
@@ -25,6 +27,7 @@
   const temZap = !!String(D.whatsapp || '').replace(/\D/g, '');
   const linkZap = t => temZap ? zap(D.whatsapp, t || msgPadrao) : '#contato';
 
+  if (!PRONTO) {
   /* tema */
   const r = document.documentElement.style;
   const c = D.cores;
@@ -34,7 +37,7 @@
   r.setProperty('--h', `'${D.fontes.h}', Georgia, serif`);
   r.setProperty('--b', `'${D.fontes.b}', system-ui, sans-serif`);
   document.documentElement.dataset.tema = D.tema;
-  const fam = [...new Set([D.fontes.h, D.fontes.b])].map(f => 'family=' + f.replace(/ /g, '+') + ':wght@400;500;600;700').join('&');
+  const fam = [...new Set([D.fontes.h, D.fontes.b])].map((f, i) => 'family=' + f.replace(/ /g, '+') + (f === D.fontes.h && D.fontes.h !== D.fontes.b ? ':wght@500;600' : ':wght@400;500;600')).join('&');
   const lk = document.createElement('link'); lk.rel = 'stylesheet';
   lk.href = `https://fonts.googleapis.com/css2?${fam}&display=swap`; document.head.appendChild(lk);
   let mt = document.querySelector('meta[name=theme-color]');
@@ -43,7 +46,8 @@
   if (!document.title) document.title = `${D.nome}${onde ? ' | ' + onde : ''}`;
 
   /* blocos */
-  const fotos = (D.fotos || []).filter(Boolean);
+  const fotos = (D.fotos || []).filter(Boolean).map(f => typeof f === 'string' ? { src: f } : f);
+  const img = (f, attrs) => `<img src="${esc(f.src)}"${f.srcset ? ` srcset="${esc(f.srcset)}" sizes="${attrs.sizes || '100vw'}"` : ''}${f.w ? ` width="${f.w}" height="${f.h}"` : ''} alt="${esc(attrs.alt || '')}" ${attrs.lazy ? 'loading="lazy" decoding="async"' : 'fetchpriority="high"'}>`;
   const marca = D.logo
     ? `<img class="logo-img" src="${esc(D.logo)}" alt="">`
     : `<span class="mono" aria-hidden="true">${esc(iniciais)}</span>`;
@@ -64,7 +68,7 @@
   ].filter(Boolean).join('');
 
   const arte = fotos[0]
-    ? `<figure class="hero-foto"><img src="${esc(fotos[0])}" alt="${esc(D.nome)}" fetchpriority="high"></figure>`
+    ? `<figure class="hero-foto">${img(fotos[0], { alt: D.nome, sizes: '(max-width:900px) 100vw, 45vw' })}</figure>`
     : `<div class="hero-arte" aria-hidden="true">
         <div class="orb"></div>
         <div class="anel a1"></div><div class="anel a2"></div><div class="anel a3"></div>
@@ -77,15 +81,15 @@
     <div class="padrao" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <div class="hero-txt">
-        <p class="kicker r">${esc(D.rotulo)}${onde ? ' · ' + esc(D.bairro || D.cidade) : ''}</p>
+        <p class="kicker">${esc(D.rotulo)}${onde ? ' · ' + esc(D.bairro || D.cidade) : ''}</p>
         <h1 class="r">${esc(D.nome)}</h1>
-        <p class="chamada r">${esc(D.chamada)}</p>
-        <p class="sub r">${esc(D.sub)}</p>
-        <div class="acoes r">
+        <p class="chamada">${esc(D.chamada)}</p>
+        <p class="sub">${esc(D.sub)}</p>
+        <div class="acoes">
           <a class="btn" href="#agendar">${esc(D.cta)} ${ico('seta')}</a>
           <a class="btn ghost" href="${linkZap()}" target="_blank" rel="noopener">${window.ZAP}Chamar no WhatsApp</a>
         </div>
-        ${chips ? `<div class="chips r">${chips}</div>` : ''}
+        ${chips ? `<div class="chips">${chips}</div>` : ''}
       </div>
       <div class="hero-vis r">${arte}</div>
     </div>
@@ -121,7 +125,7 @@
   <section class="sec" id="fotos">
     <div class="wrap">
       <div class="cab r"><p class="kicker">Por dentro</p><h2>Um pouco do nosso dia a dia</h2></div>
-      <div class="gal">${fotos.slice(1, 7).map(f => `<figure class="r"><img src="${esc(f)}" alt="" loading="lazy"></figure>`).join('')}</div>
+      <div class="gal">${fotos.slice(1, 7).map(f => `<figure class="r">${img(f, { lazy: true, sizes: '(max-width:600px) 50vw, 33vw' })}</figure>`).join('')}</div>
     </div>
   </section>` : '';
 
@@ -148,7 +152,7 @@
     pet: () => `<label>Nome e porte do pet<input name="pet" placeholder="Ex.: Thor, porte médio"></label>`,
     relato: () => `<label class="cheio">Conta pra gente<textarea name="relato" rows="3" placeholder="Escreve aqui em poucas palavras"></textarea></label>`
   };
-  const form = `
+  const form = W ? W.html(D, { esc, ico, zap, linkZap }) : `
   <section class="sec agendar" id="agendar">
     <div class="wrap ag-in">
       <div class="ag-txt r">
@@ -211,15 +215,14 @@
   <a class="zap-flut" href="${linkZap()}" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">${window.ZAP}</a>`;
 
   const previa = L.previa === false ? '' : `
-  <aside class="previa" id="previa" role="note">
-    <p>${L.modelo
-      ? `<b>Modelo de site</b> para ${esc(D.rotulo.toLowerCase())}. Com o nome, as fotos e o WhatsApp do seu negócio.`
-      : `<b>Prévia</b> feita pela Scroll-House para ${esc(D.nome)}. Cores, textos e fotos a gente ajusta com você.`}</p>
-    <a href="${zap(SH_ZAP, L.modelo ? `Oi, Juliatti! Vi o modelo de site de ${D.rotulo.toLowerCase()} e quero um assim pro meu negócio.` : `Oi, Juliatti! Vi a prévia do site da ${D.nome} e quero conversar.`)}" target="_blank" rel="noopener">Quero esse site</a>
-    <button type="button" aria-label="Fechar aviso">×</button>
+  <aside class="selo" role="note">
+    <p><b>Modelo demonstrativo</b> <span>— Scroll House</span></p>
+    <a href="${zap(SH_ZAP, L.modelo ? `Oi, Juliatti! Vi o modelo de site de ${D.rotulo.toLowerCase()} e quero um assim pro meu negócio.` : `Oi, Juliatti! Vi o modelo de site da ${D.nome} e quero um assim pro meu negócio.`)}" target="_blank" rel="noopener">Quero um site assim para o meu negócio</a>
   </aside>`;
 
   document.body.innerHTML = nav + '<main>' + hero + faixa + difs + servicos + galeria + sobre + aval + form + faq + contato + '</main>' + rodape + previa;
+  if (previa) document.body.classList.add('com-selo');
+  } /* fim da montagem */
 
   /* comportamento */
   const navEl = document.querySelector('.nav');
@@ -229,7 +232,14 @@
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.r').forEach(el => io.observe(el));
 
+  if (W) document.querySelectorAll(`[data-w="${D.widget}"]`).forEach(el => { if (el.classList.contains('ag-box')) W.init(el, D, { esc, ico, zap, linkZap }); });
+  if (W) document.querySelectorAll('[data-servico]').forEach(a => a.addEventListener('click', () => {
+    const o = [...document.querySelectorAll('.opc[data-campo="serv"], .cfg-item')].find(x => x.textContent.trim().startsWith(a.dataset.servico));
+    if (!o) return;
+    if (o.matches('.cfg-item')) { const i = o.querySelector('input'); if (!i.checked) i.click(); } else o.click();
+  }));
   const f = document.getElementById('form');
+  if (f) {
   const hoje = new Date(); const di = f.querySelector('[name=dia]');
   if (di) di.min = hoje.toISOString().slice(0, 10);
   document.querySelectorAll('[data-servico]').forEach(a => a.addEventListener('click', () => {
@@ -252,12 +262,5 @@
     if (temZap) window.open(zap(D.whatsapp, linhas), '_blank', 'noopener');
   });
 
-  const pv = document.getElementById('previa');
-  if (pv) {
-    if (sessionStorage.getItem('sh-previa') === '0') pv.remove();
-    else {
-      document.body.classList.add('com-previa');
-      pv.querySelector('button').addEventListener('click', () => { pv.remove(); document.body.classList.remove('com-previa'); sessionStorage.setItem('sh-previa', '0'); });
-    }
   }
 })();
