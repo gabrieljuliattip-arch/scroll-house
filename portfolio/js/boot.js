@@ -72,11 +72,11 @@ window.BootFX = (function () {
     if (wave.clientWidth) {
       const [ctx, w, h] = sizeCanvas(wave);
       ctx.clearRect(0, 0, w, h);
-      ctx.strokeStyle = 'rgba(52,211,153,.15)'; ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(79,216,255,.15)'; ctx.lineWidth = 1;
       for (let x = 0; x < w; x += 20) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
       ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.stroke();
       const amp = Math.min(1, el / 2) * h * .36;
-      [['#34D399', 1, 0], ['rgba(255,179,71,.8)', .55, 1.7]].forEach(([col, k, ph]) => {
+      [['#4fd8ff', 1, 0], ['rgba(255,179,71,.8)', .55, 1.7]].forEach(([col, k, ph]) => {
         ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.beginPath();
         for (let x = 0; x <= w; x += 2) {
           const y = h / 2 + Math.sin(x * .045 + t * .006 + ph) * amp * k + Math.sin(x * .13 - t * .011) * amp * .25 * k;
@@ -92,12 +92,12 @@ window.BootFX = (function () {
       const [ctx, w, h] = sizeCanvas(radar);
       const cx = w / 2, cy = h / 2, r = Math.min(w, h) / 2 - 4, a = t * .0025;
       ctx.clearRect(0, 0, w, h);
-      ctx.strokeStyle = 'rgba(52,211,153,.3)'; ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(79,216,255,.3)'; ctx.lineWidth = 1;
       [1, .66, .33].forEach(k => { ctx.beginPath(); ctx.arc(cx, cy, r * k, 0, Math.PI * 2); ctx.stroke(); });
       ctx.beginPath(); ctx.moveTo(cx - r, cy); ctx.lineTo(cx + r, cy); ctx.moveTo(cx, cy - r); ctx.lineTo(cx, cy + r); ctx.stroke();
       const g = ctx.createConicGradient ? ctx.createConicGradient(a - .9, cx, cy) : null;
       if (g) {
-        g.addColorStop(0, 'rgba(52,211,153,0)'); g.addColorStop(.14, 'rgba(52,211,153,.45)'); g.addColorStop(.145, 'rgba(52,211,153,0)');
+        g.addColorStop(0, 'rgba(79,216,255,0)'); g.addColorStop(.14, 'rgba(79,216,255,.45)'); g.addColorStop(.145, 'rgba(79,216,255,0)');
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
       }
       let found = 0;

@@ -21,9 +21,9 @@ window.HUD = (function () {
       s.push(v); while (s.length > n) s.shift();
     });
     ctx.clearRect(0, 0, w, h);
-    ctx.strokeStyle = 'rgba(52,211,153,.12)'; ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(79,216,255,.12)'; ctx.lineWidth = 1;
     for (let y = h / 4; y < h; y += h / 4) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
-    ['#34D399', 'rgba(255,179,71,.85)', 'rgba(167,243,208,.45)'].forEach((col, k) => {
+    ['#4fd8ff', 'rgba(255,179,71,.85)', 'rgba(160,235,255,.45)'].forEach((col, k) => {
       const s = series[k]; ctx.strokeStyle = col; ctx.lineWidth = k === 0 ? 1.6 : 1.1; ctx.beginPath();
       s.forEach((v, i) => { const x = w - (s.length - i) * 3, y = h - v * h; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
       ctx.stroke();
@@ -37,12 +37,12 @@ window.HUD = (function () {
     const [ctx, w, h] = sizeCanvas(c);
     const cx = w / 2, cy = h / 2, r = Math.min(w, h) / 2 - 4, a = t * .002;
     ctx.clearRect(0, 0, w, h);
-    ctx.strokeStyle = 'rgba(52,211,153,.28)'; ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(79,216,255,.28)'; ctx.lineWidth = 1;
     [1, .66, .33].forEach(k => { ctx.beginPath(); ctx.arc(cx, cy, r * k, 0, Math.PI * 2); ctx.stroke(); });
     ctx.beginPath(); ctx.moveTo(cx - r, cy); ctx.lineTo(cx + r, cy); ctx.moveTo(cx, cy - r); ctx.lineTo(cx, cy + r); ctx.stroke();
     if (ctx.createConicGradient) {
       const g = ctx.createConicGradient(a - .9, cx, cy);
-      g.addColorStop(0, 'rgba(52,211,153,0)'); g.addColorStop(.14, 'rgba(52,211,153,.4)'); g.addColorStop(.145, 'rgba(52,211,153,0)');
+      g.addColorStop(0, 'rgba(79,216,255,0)'); g.addColorStop(.14, 'rgba(79,216,255,.4)'); g.addColorStop(.145, 'rgba(79,216,255,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
     }
     blips.forEach(b => {
