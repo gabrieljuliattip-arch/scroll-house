@@ -6,6 +6,19 @@
 <title>Scroll House | Sites e sistemas sob medida para o seu negócio</title>
 <meta name="description" content="Sites e sistemas de gestão feitos do zero para pequenas e médias empresas: escolas, clínicas, barbearias, óticas e mais. Você fala direto com quem desenvolve.">
 <meta name="theme-color" content="#0B0D10">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://scroll-house.pages.dev/">
+<meta property="og:url" content="https://scroll-house.pages.dev/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Scroll House">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Scroll House","alternateName":"Scroll House Sites e Software",
+"description":"Sites e sistemas de gestão feitos do zero para pequenas e médias empresas: escolas, clínicas, barbearias, óticas e mais.",
+"url":"https://scroll-house.pages.dev/","logo":"https://scroll-house.pages.dev/img/marca/scroll-house-logo-512.png","image":"https://scroll-house.pages.dev/img/og.jpg",
+"telephone":"+55-11-99420-0693","areaServed":{"@type":"Country","name":"Brasil"},"address":{"@type":"PostalAddress","addressRegion":"SP","addressCountry":"BR"},
+"founder":{"@type":"Person","name":"Juliatti"},"knowsAbout":["Criação de sites","Sistemas de gestão","Agendamento online","Landing pages"]}
+</script>
 <link rel="icon" href="img/marca/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="img/marca/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/marca/apple-touch-icon.png">
@@ -23,7 +36,8 @@
 <link rel="stylesheet" href="intro.css">
 <script>
 // Abertura holográfica: só na primeira visita da sessão
-try { if (!sessionStorage.getItem('sh-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro'); } catch (e) {}
+// No celular (tela estreita ou toque) ela não aparece: o site já abre direto no conteúdo.
+try { if (!sessionStorage.getItem('sh-intro') && innerWidth >= 900 && matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro'); } catch (e) {}
 </script>
 </head>
 <body>
