@@ -24,8 +24,11 @@
   else if (video) {
     stage.classList.add('girou');            // o vídeo cobre as fotos enquanto toca
     video.addEventListener('ended', function () { stage.classList.add('pronto'); });
-    video.addEventListener('error', function () { video.remove(); girarFotos(); });
-    var p = video.play(); if (p && p.catch) p.catch(function () { video.remove(); girarFotos(); });
+    var falhou = function () { if (video.parentNode) { video.remove(); girarFotos(); } };
+    video.addEventListener('error', falhou);
+    var fontes = video.querySelectorAll('source');
+    if (fontes.length) fontes[fontes.length - 1].addEventListener('error', falhou);
+    var p = video.play(); if (p && p.catch) p.catch(falhou);
   } else {
     var img = stage.querySelector('.g-34');
     if (img.complete) girarFotos(); else { img.addEventListener('load', girarFotos); img.addEventListener('error', pronto); }
