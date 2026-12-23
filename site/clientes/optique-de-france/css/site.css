@@ -129,7 +129,6 @@ p { margin: 0; }
 
 /* ---------- Abertura (lente) ---------- */
 .hero { min-height: 100svh; display: grid; place-items: center; overflow: hidden; padding: 96px 0 80px; isolation: isolate; }
-.hero-inner { gap: 22px !important; }
 .hero-bg { position: absolute; inset: 0; z-index: -2;
   background:
     radial-gradient(70% 55% at 50% 45%, rgba(212,175,55,.10), transparent 70%),
@@ -139,31 +138,36 @@ p { margin: 0; }
 .bokeh { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .bokeh i { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(233,207,122,.55), rgba(233,207,122,0) 70%); filter: blur(2px); opacity: .5; animation: drift 14s ease-in-out infinite alternate; }
 @keyframes drift { to { transform: translate3d(0, -40px, 0); opacity: .25; } }
-#hero3d { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; opacity: 0; transition: opacity 1s; }
-.has3d #hero3d.on { opacity: 1; }
-.hero-still { position: absolute; z-index: 3; pointer-events: none; width: min(560px, 92vw); left: 50%; top: 55%; transform: translate(-50%, -50%); opacity: .95; transition: opacity .6s; }
-.has3d .hero-still { opacity: 0; }
-.hero-inner { position: relative; z-index: 2; text-align: center; display: grid; justify-items: center; gap: 26px; }
-.hero-kicker { font: 600 12px/1 var(--sans); letter-spacing: .32em; text-transform: uppercase; color: var(--gold); }
-.hero-title { position: relative; display: grid; font-size: clamp(40px, 6.4vw, 92px); line-height: 1; max-width: 15ch; }
-.hero-title > span { grid-area: 1 / 1; }
-.hero-title .blur { filter: blur(var(--hero-blur, 0px)); color: rgba(243,239,230,.8); transition: filter .2s; }
-.hero-title .sharp {
-  --x1: -999px; --y1: -999px; --x2: -999px; --y2: -999px; --rx: 0px; --ry: 0px; --all: 1;
-  -webkit-mask-image:
-    radial-gradient(var(--rx) var(--ry) at var(--x1) var(--y1), #000 92%, transparent 100%),
-    radial-gradient(var(--rx) var(--ry) at var(--x2) var(--y2), #000 92%, transparent 100%),
-    linear-gradient(rgba(0,0,0,var(--all)), rgba(0,0,0,var(--all)));
-          mask-image:
-    radial-gradient(var(--rx) var(--ry) at var(--x1) var(--y1), #000 92%, transparent 100%),
-    radial-gradient(var(--rx) var(--ry) at var(--x2) var(--y2), #000 92%, transparent 100%),
-    linear-gradient(rgba(0,0,0,var(--all)), rgba(0,0,0,var(--all)));
+.hero-inner { position: relative; z-index: 2; text-align: center; display: grid; justify-items: center; gap: 22px; }
+.hero-kicker { font: 600 12px/1 var(--sans); letter-spacing: .32em; text-transform: uppercase; color: var(--gold); position: relative; z-index: 2; }
+.hero-sub, .hero-ctas { position: relative; z-index: 2; }
+/* palco do óculos: imagens (ou vídeo do giro) + título nítido só nas lentes */
+.stage {
+  position: relative; width: min(1180px, 100%); aspect-ratio: 16 / 9; container-type: inline-size;
+  margin: -2% 0 -3%;
+  -webkit-mask-image: radial-gradient(closest-side at 50% 52%, #000 76%, transparent 100%);
+          mask-image: radial-gradient(closest-side at 50% 52%, #000 76%, transparent 100%);
 }
-.hero-title .sharp em { text-shadow: 0 0 40px rgba(212,175,55,.35); }
+@media (max-width: 760px) { .stage { width: 140vw; justify-self: start; margin: -2% 0 -8% calc(50% - 70vw); } .t { font-size: 5cqw; } .t span { max-width: 68cqw; } }
+.stage .g { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 1.4s var(--ease), transform 1.8s var(--ease); }
+.stage .g-34 { opacity: 0; transform: scale(.97); }
+.stage .g-frente, .stage .g-video { opacity: 1; }
+.js .stage:not(.girou) .g-frente { opacity: 0; }
+.js .stage.inicio .g-34 { opacity: 1; transform: none; }
+.js .stage.girou .g-34 { opacity: 0; transform: scale(1.02) rotateY(25deg); }
+.t { position: absolute; inset: 0; margin: 0; padding-top: 9%; display: grid; place-items: center; text-align: center; pointer-events: none;
+  font: 500 4.5cqw/1.04 var(--serif); letter-spacing: -0.01em; }
+.t span { max-width: 64cqw; }
+.t em { font-style: italic; color: var(--gold-2); }
+.t-blur { color: rgba(243,239,230,.55); filter: blur(.55cqw); transition: opacity 1.2s var(--ease); }
+.t-sharp { --all: 0; color: var(--ink); text-shadow: 0 2px 18px rgba(0,0,0,.6);
+  -webkit-mask-image: url(../img/lentes-mascara.png), linear-gradient(rgba(0,0,0,var(--all)), rgba(0,0,0,var(--all)));
+          mask-image: url(../img/lentes-mascara.png), linear-gradient(rgba(0,0,0,var(--all)), rgba(0,0,0,var(--all)));
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  transition: opacity 1.2s var(--ease); }
+.js .stage:not(.pronto) .t { opacity: 0; }
 .hero-sub { color: var(--muted); max-width: 40ch; font-size: clamp(16px, 1.5vw, 19px); }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; position: relative; z-index: 4; }
-.hero-hint { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: rgba(179,173,162,.7); opacity: 0; transition: opacity .8s .6s; }
-.has3d .hero-hint.show { opacity: 1; }
 .scroll-cue { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); width: 1px; height: 54px; background: linear-gradient(var(--gold), transparent); z-index: 4; animation: cue 2.4s ease-in-out infinite; }
 @keyframes cue { 0% { transform: translateX(-50%) scaleY(0); transform-origin: top; } 50% { transform: translateX(-50%) scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: translateX(-50%) scaleY(0); transform-origin: bottom; } }
 
