@@ -1,0 +1,26 @@
+{
+  "pasta": "espaco-divas-conj-hab-instituto-adventista",
+  "nicho": "beleza",
+  "nome": "Espaço Divas",
+  "bairro": "Instituto Adventista",
+  "cidade": "São Paulo",
+  "endereco": "Travessa Cânhamo da Índia, 191",
+  "whatsapp": "5511948184228",
+  "horarios": [
+    [
+      "Terça a sábado",
+      "9h às 18h"
+    ]
+  ],
+  "fechado": [
+    0,
+    1
+  ],
+  "agendaHoras": [
+    9,
+    18
+  ],
+  "cores": {
+    "acc": "#c0577a"
+  }
+}

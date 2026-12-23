@@ -1,0 +1,47 @@
+{
+  "pasta": "espaco-bella-mara-centro",
+  "nicho": "beleza",
+  "nome": "Espaço Bella Mara",
+  "bairro": "Centro",
+  "cidade": "São Bernardo do Campo",
+  "endereco": "R. Frei Gaspar, 51",
+  "whatsapp": "5511992222217",
+  "instagram": "@espacobellamara",
+  "cores": {
+    "acc": "#9b5f4a"
+  },
+  "chamada": "Megahair que fica natural, do jeito que você sonhou.",
+  "sub": "Avaliação do seu cabelo, escolha do método e manutenção com hora marcada.",
+  "servicos": [
+    {
+      "nome": "Avaliação de megahair",
+      "desc": "Vemos seu fio e indicamos o melhor método.",
+      "dur": 30
+    },
+    {
+      "nome": "Aplicação de megahair",
+      "desc": "Comprimento e volume com acabamento natural.",
+      "dur": 240
+    },
+    {
+      "nome": "Manutenção",
+      "desc": "Reposicionamento pra durar mais.",
+      "dur": 150
+    },
+    {
+      "nome": "Remoção",
+      "desc": "Sem danificar o seu cabelo.",
+      "dur": 90
+    },
+    {
+      "nome": "Tratamentos capilares",
+      "desc": "Hidratação e nutrição pro fio natural e o mega.",
+      "dur": 60
+    },
+    {
+      "nome": "Corte e escova",
+      "desc": "Finalização pra deixar tudo alinhado.",
+      "dur": 60
+    }
+  ]
+}

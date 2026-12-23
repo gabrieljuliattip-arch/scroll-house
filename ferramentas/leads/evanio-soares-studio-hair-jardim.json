@@ -1,0 +1,50 @@
+{
+  "pasta": "evanio-soares-studio-hair-jardim",
+  "nicho": "beleza",
+  "nome": "Evânio Soares Studio Hair",
+  "bairro": "Jardim",
+  "cidade": "Santo André",
+  "endereco": "Av. Padre Anchieta, 645",
+  "whatsapp": "5511993552907",
+  "instagram": "@evaniostudiohair",
+  "equipe": [
+    "Evânio"
+  ],
+  "cores": {
+    "acc": "#8a6a3c"
+  },
+  "chamada": "Mechas e cortes femininos com assinatura de quem entende de cor.",
+  "servicos": [
+    {
+      "nome": "Mechas",
+      "desc": "Luzes, morena iluminada e balayage.",
+      "dur": 240
+    },
+    {
+      "nome": "Corte feminino",
+      "desc": "Corte pensado pro seu rosto e rotina.",
+      "dur": 60
+    },
+    {
+      "nome": "Coloração",
+      "desc": "Cor uniforme e brilhante.",
+      "dur": 120
+    },
+    {
+      "nome": "Tonalização",
+      "desc": "Ajuste de tom e brilho entre as mechas.",
+      "dur": 60
+    },
+    {
+      "nome": "Tratamentos capilares",
+      "desc": "Hidratação e reconstrução.",
+      "dur": 60
+    },
+    {
+      "nome": "Escova",
+      "desc": "Finalização com movimento.",
+      "dur": 45
+    }
+  ],
+  "sub": "Diagnóstico do fio antes de qualquer química, hora marcada e resultado que dura."
+}

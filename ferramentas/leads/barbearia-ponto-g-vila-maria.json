@@ -1,0 +1,26 @@
+{
+  "pasta": "barbearia-ponto-g-vila-maria",
+  "nicho": "barbearia",
+  "nome": "Barbearia Ponto G",
+  "bairro": "Vila Maria",
+  "cidade": "São Paulo",
+  "endereco": "Av. Conceição, 3650",
+  "whatsapp": "5511990100814",
+  "horarios": [
+    [
+      "Terça a sábado",
+      "10h às 20h"
+    ],
+    [
+      "Domingo",
+      "até 14h"
+    ]
+  ],
+  "fechado": [
+    1
+  ],
+  "agendaHoras": [
+    10,
+    20
+  ]
+}

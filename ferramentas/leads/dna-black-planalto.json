@@ -1,0 +1,60 @@
+{
+  "pasta": "dna-black-planalto",
+  "nicho": "beleza",
+  "nome": "DNA Black",
+  "bairro": "Planalto",
+  "cidade": "São Bernardo do Campo",
+  "endereco": "Av. Álvaro Guimarães, 958, sala 1",
+  "whatsapp": "5511945445777",
+  "instagram": "@dnablack_",
+  "avaliacoes": {
+    "nota": "5,0",
+    "total": "18",
+    "url": "https://www.google.com/maps/search/?api=1&query=DNA%20Black%2C%20Av.%20%C3%81lvaro%20Guimar%C3%A3es%2C%20958%2C%20sala%201%2C%20S%C3%A3o%20Bernardo%20do%20Campo"
+  },
+  "cores": {
+    "bg": "#120d0a",
+    "bg2": "#1a1310",
+    "card": "#211812",
+    "ink": "#f6ece2",
+    "mut": "#b8a493",
+    "acc": "#d4a24c",
+    "acc2": "#8c3b1f",
+    "line": "#33261d"
+  },
+  "tema": "escuro",
+  "chamada": "Tranças afro feitas com técnica, paciência e muito estilo.",
+  "sub": "Escolha o modelo, marque o horário e chegue sabendo quanto tempo vai levar.",
+  "servicos": [
+    {
+      "nome": "Box braids",
+      "desc": "Tranças soltas, do tamanho que você quiser.",
+      "dur": 240
+    },
+    {
+      "nome": "Nagô",
+      "desc": "Tranças rentes, desenhos no couro cabeludo.",
+      "dur": 120
+    },
+    {
+      "nome": "Fulani",
+      "desc": "Mistura de nagô com tranças soltas.",
+      "dur": 240
+    },
+    {
+      "nome": "Twist",
+      "desc": "Torção de duas mechas, leve e volumosa.",
+      "dur": 180
+    },
+    {
+      "nome": "Manutenção",
+      "desc": "Retoque da raiz pra durar mais.",
+      "dur": 120
+    },
+    {
+      "nome": "Remoção",
+      "desc": "Tirar as tranças com cuidado pro fio.",
+      "dur": 90
+    }
+  ]
+}

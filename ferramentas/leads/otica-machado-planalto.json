@@ -1,0 +1,17 @@
+{
+  "pasta": "otica-machado-planalto",
+  "nicho": "otica",
+  "nome": "Ótica Machado",
+  "bairro": "Planalto",
+  "cidade": "São Bernardo do Campo",
+  "endereco": "Av. Álvaro Guimarães, 630, loja 3",
+  "whatsapp": "5511960140687",
+  "avaliacoes": {
+    "nota": "4,9",
+    "total": "26",
+    "url": "https://www.google.com/maps/search/?api=1&query=%C3%93tica%20Machado%2C%20Av.%20%C3%81lvaro%20Guimar%C3%A3es%2C%20630%2C%20loja%203%2C%20S%C3%A3o%20Bernardo%20do%20Campo"
+  },
+  "cores": {
+    "acc": "#3b4fd8"
+  }
+}

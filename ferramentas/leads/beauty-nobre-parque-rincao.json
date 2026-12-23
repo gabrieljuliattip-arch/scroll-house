@@ -1,0 +1,40 @@
+{
+  "pasta": "beauty-nobre-parque-rincao",
+  "nicho": "beleza",
+  "nome": "Beauty Nobre",
+  "bairro": "Parque Rincão",
+  "cidade": "Cotia",
+  "endereco": "Estrada Fernando Nobre, 989, sala 8",
+  "whatsapp": "5511942379997",
+  "telefone": "(11) 4617-3778",
+  "cores": {
+    "acc": "#a0567a"
+  },
+  "chamada": "Cabelo, estética corporal e massagem no mesmo lugar, com hora marcada.",
+  "servicos": [
+    {
+      "nome": "Corte e escova",
+      "desc": "Corte pensado pro seu rosto e finalização."
+    },
+    {
+      "nome": "Coloração",
+      "desc": "Da raiz às luzes, com cuidado pro fio."
+    },
+    {
+      "nome": "Tratamentos capilares",
+      "desc": "Hidratação, nutrição e reconstrução."
+    },
+    {
+      "nome": "Estética corporal",
+      "desc": "Tratamentos pra cuidar do corpo."
+    },
+    {
+      "nome": "Massagem",
+      "desc": "Relaxante, pra desligar do dia."
+    },
+    {
+      "nome": "Manicure e pedicure",
+      "desc": "Unhas tratadas, esmaltação ou gel."
+    }
+  ]
+}

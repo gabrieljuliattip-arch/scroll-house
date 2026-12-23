@@ -1,0 +1,39 @@
+{
+  "pasta": "otica-fernandes-planalto",
+  "nicho": "otica",
+  "nome": "Ótica Fernandes",
+  "bairro": "Planalto",
+  "cidade": "São Bernardo do Campo",
+  "endereco": "R. Cabral da Câmara, 27",
+  "whatsapp": "5511966378096",
+  "instagram": "@oticafernandesss",
+  "cores": {
+    "acc": "#0f6e8c"
+  },
+  "servicos": [
+    {
+      "nome": "Exame de vista",
+      "desc": "Agende pelo WhatsApp e já saia com a receita."
+    },
+    {
+      "nome": "Óculos de grau",
+      "desc": "Armação e lentes sob medida pra sua receita."
+    },
+    {
+      "nome": "Óculos de sol",
+      "desc": "Proteção UV com estilo, com ou sem grau."
+    },
+    {
+      "nome": "Lentes multifocais",
+      "desc": "Perto e longe numa lente só."
+    },
+    {
+      "nome": "Lentes de contato",
+      "desc": "Diárias, mensais e coloridas."
+    },
+    {
+      "nome": "Ajustes e consertos",
+      "desc": "Plaquetas, parafusos e alinhamento."
+    }
+  ]
+}

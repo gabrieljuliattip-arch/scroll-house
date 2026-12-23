@@ -1,0 +1,26 @@
+{
+  "pasta": "trends-hair-jordanopolis",
+  "nicho": "beleza",
+  "nome": "Trends Hair",
+  "bairro": "Jordanópolis",
+  "cidade": "São Bernardo do Campo",
+  "endereco": "Av. Padre Anchieta, 636",
+  "whatsapp": "5511963588798",
+  "instagram": "@trends_hair_sallon",
+  "horarios": [
+    [
+      "Segunda a sábado",
+      "10h às 20h"
+    ]
+  ],
+  "fechado": [
+    0
+  ],
+  "agendaHoras": [
+    10,
+    20
+  ],
+  "cores": {
+    "acc": "#8f4f8a"
+  }
+}

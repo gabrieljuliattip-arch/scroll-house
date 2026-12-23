@@ -1,0 +1,59 @@
+{
+  "pasta": "urbe-hair-jardim-paulista",
+  "nicho": "beleza",
+  "nome": "Urbe Hair",
+  "bairro": "Jardim Paulista",
+  "cidade": "São Paulo",
+  "endereco": "R. Pamplona, 1358",
+  "whatsapp": "5511999031093",
+  "instagram": "@urbe_hair",
+  "avaliacoes": {
+    "nota": "4,6",
+    "total": "91",
+    "url": "https://www.google.com/maps/search/?api=1&query=Urbe%20Hair%2C%20R.%20Pamplona%2C%201358%2C%20S%C3%A3o%20Paulo"
+  },
+  "cores": {
+    "bg": "#f7f5f2",
+    "bg2": "#eeeae4",
+    "card": "#ffffff",
+    "ink": "#1c1a17",
+    "mut": "#6d675e",
+    "acc": "#2f2a25",
+    "acc2": "#b89466",
+    "line": "#e2ddd5"
+  },
+  "chamada": "Coloração e mechas com acabamento de salão de verdade, no coração do Jardim Paulista.",
+  "servicos": [
+    {
+      "nome": "Mechas",
+      "desc": "Balayage, luzes e morena iluminada.",
+      "dur": 240
+    },
+    {
+      "nome": "Coloração",
+      "desc": "Cor uniforme e brilhante.",
+      "dur": 120
+    },
+    {
+      "nome": "Correção de cor",
+      "desc": "Pra quando a cor não ficou como você queria.",
+      "dur": 240
+    },
+    {
+      "nome": "Tonalização",
+      "desc": "Ajuste de tom entre uma química e outra.",
+      "dur": 60
+    },
+    {
+      "nome": "Corte",
+      "desc": "Corte pensado pro seu rosto.",
+      "dur": 60
+    },
+    {
+      "nome": "Tratamentos capilares",
+      "desc": "Reconstrução e brilho.",
+      "dur": 60
+    }
+  ],
+  "sub": "Diagnóstico do fio antes de qualquer química, hora marcada e cor que dura."
+}

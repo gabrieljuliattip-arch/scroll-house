@@ -1,0 +1,47 @@
+{
+  "pasta": "studio-irebella-independencia",
+  "nicho": "beleza",
+  "nome": "Studio Irebella",
+  "bairro": "Independência",
+  "cidade": "São Bernardo do Campo",
+  "endereco": "Av. Moinho Fabrini, 40",
+  "whatsapp": "5511910391125",
+  "instagram": "@studioirebella",
+  "cores": {
+    "acc": "#a2703f"
+  },
+  "chamada": "Luzes e coloração pra você sair com a cor que sempre quis.",
+  "servicos": [
+    {
+      "nome": "Luzes",
+      "desc": "Clareamento por mechas, natural ou marcado.",
+      "dur": 240
+    },
+    {
+      "nome": "Coloração",
+      "desc": "Cobertura de brancos e cor nova.",
+      "dur": 120
+    },
+    {
+      "nome": "Morena iluminada",
+      "desc": "Luz suave que valoriza o castanho.",
+      "dur": 240
+    },
+    {
+      "nome": "Tonalização",
+      "desc": "Ajuste de tom e brilho.",
+      "dur": 60
+    },
+    {
+      "nome": "Tratamentos capilares",
+      "desc": "Cuidado pro fio depois da química.",
+      "dur": 60
+    },
+    {
+      "nome": "Corte e escova",
+      "desc": "Finalização completa.",
+      "dur": 60
+    }
+  ],
+  "sub": "Diagnóstico do fio antes de qualquer química, hora marcada e cor que dura."
+}
