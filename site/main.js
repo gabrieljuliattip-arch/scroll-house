@@ -2,9 +2,10 @@
 (function () {
   // ===== WhatsApp =====
   const WA = '5511994200693';
+  const ROOT = new URL('.', document.currentScript.src).href; // pasta do site, para funcionar também em /projetos/
   const waLink = msg => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
 
-  // ===== Projetos (edite aqui) =====
+  // ===== Projetos (edite aqui; aparecem em projetos/index.html) =====
   // live: link "Ver ao vivo". Sem live, o botão vira "Pedir uma demonstração" no WhatsApp.
   const PROJECTS = [
     { name: 'Scuba Flow', niche: 'Escola de mergulho', type: 'Sistema de gestão', img: 'img/scubaflow.jpg', url: 'app.scubaflow',
@@ -35,7 +36,7 @@
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const box = document.getElementById('projs');
-  box.innerHTML = PROJECTS.map((p, i) => {
+  if (box) box.innerHTML = PROJECTS.map((p, i) => {
     const n = String(i + 1).padStart(2, '0');
     const act = p.live
       ? `<a class="btn sm" href="${p.live}" target="_blank" rel="noopener">Ver ao vivo <span aria-hidden="true">↗</span></a>`
@@ -43,7 +44,7 @@
     return `<article class="proj rv">
       <div class="shot">
         <div class="bar"><i></i><i></i><i></i><span>${esc(p.url)}</span></div>
-        <img src="${p.img}" alt="Tela do projeto ${esc(p.name)}" loading="lazy" width="1200" height="630">
+        <img src="${ROOT}${p.img}" alt="Tela do projeto ${esc(p.name)}" loading="lazy" width="1200" height="630">
       </div>
       <div class="info">
         <p class="pn"><span>${n}</span>${esc(p.niche)}</p>
@@ -88,6 +89,7 @@
     const y = scrollY;
     nav.classList.toggle('scrolled', y > 20);
     fl.classList.toggle('show', y > innerHeight * .7);
+    if (!steps) return;
     const r = steps.getBoundingClientRect();
     const k = Math.min(1, Math.max(0, (innerHeight * .8 - r.top) / (r.height + innerHeight * .3)));
     steps.style.setProperty('--k', k.toFixed(3));
@@ -95,8 +97,16 @@
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
+  // ===== Menu no celular =====
+  const mb = document.querySelector('.menu-b');
+  const setMenu = open => { nav.classList.toggle('open', open); mb.setAttribute('aria-expanded', open); };
+  mb.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  document.getElementById('menu').addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); mb.focus(); } });
+
   // ===== Brilho que segue o mouse nos projetos =====
-  if (!reduce && matchMedia('(hover: hover)').matches) {
+  if (box && !reduce && matchMedia('(hover: hover)').matches) {
     box.addEventListener('pointermove', e => {
       const card = e.target.closest('.proj');
       if (!card) return;

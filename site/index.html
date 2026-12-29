@@ -55,19 +55,21 @@ try { if (!sessionStorage.getItem('sh-intro') && innerWidth >= 900 && matchMedia
   </symbol>
 </svg>
 
-<a class="skip" href="#projetos">Pular para os projetos</a>
+<a class="skip" href="#projetos">Pular para o conteúdo</a>
 
 <header class="nav" data-wf>
   <div class="wrap nav-in">
     <a class="logo" href="#topo" aria-label="Scroll House, voltar ao início">
       <svg class="mk" aria-hidden="true"><use href="#sh-mark"/></svg><span class="lw"><span><b>SCROLL</b> HOUSE</span><small>SITES &amp; SOFTWARE</small></span>
     </a>
-    <nav aria-label="Seções">
-      <a href="#projetos">Projetos</a>
+    <nav id="menu" aria-label="Principal">
+      <a href="projetos/">Projetos</a>
       <a href="#como">Como funciona</a>
       <a href="#sobre">Quem sou</a>
+      <a class="want" href="demos/">Quero um site</a>
     </nav>
     <a class="btn sm" data-wa="Oi, Juliatti! Vim pelo site da Scroll House." href="#contato"><span class="hs">Chamar no</span>WhatsApp</a>
+    <button class="menu-b" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
   </div>
 </header>
 
@@ -81,7 +83,7 @@ try { if (!sessionStorage.getItem('sh-intro') && innerWidth >= 900 && matchMedia
       <h1 data-wf="t">Sites e sistemas com a <em>cara do seu negócio</em>.</h1>
       <p class="lead" data-wf="t">Eu sou o Juliatti. Crio do zero sites e sistemas para escolas, clínicas, barbearias e outros negócios que querem sair da planilha e aparecer melhor na internet. Você fala direto comigo, do primeiro papo até a entrega.</p>
       <div class="ctas">
-        <a class="btn" href="#projetos" data-wf>Ver projetos <span aria-hidden="true">↓</span></a>
+        <a class="btn" href="projetos/" data-wf>Ver projetos <span aria-hidden="true">→</span></a>
         <a class="btn ghost" data-wa="Oi, Juliatti! Vim pelo site e quero conversar sobre um projeto." href="#contato" data-wf>Chamar no WhatsApp</a>
       </div>
     </div>
@@ -105,25 +107,23 @@ try { if (!sessionStorage.getItem('sh-intro') && innerWidth >= 900 && matchMedia
   </div>
 </section>
 
-<!-- 2. Projetos -->
+<!-- 2. Caminhos: projetos e modelos (cada um tem a sua página) -->
 <section class="sec" id="projetos" aria-labelledby="pt">
   <div class="wrap">
     <div class="sec-head rv">
-      <p class="label">[ 01 / projetos ]</p>
-      <h2 id="pt">Nada aqui saiu de template.</h2>
-      <p class="sub">Cada projeto começa num problema real do dia a dia. Dá uma olhada no que já saiu daqui.</p>
+      <p class="label">[ 01 / por onde começar ]</p>
+      <h2 id="pt">Veja o que já fiz ou escolha um ponto de partida.</h2>
     </div>
-
-    <div class="projs" id="projs"></div>
-
-    <article class="werec rv">
-      <div>
-        <p class="label">Cliente com manutenção mensal</p>
-        <h3>Werec</h3>
-        <p>O site da Werec fica no ar com a Scroll House: hospedagem, atualizações e suporte todo mês, sem ela precisar se preocupar com nada técnico.</p>
-      </div>
-      <a class="lnk" href="https://werec.com.br" target="_blank" rel="noopener">Ver o site <span aria-hidden="true">↗</span></a>
-    </article>
+    <div class="ways">
+      <a class="way rv" href="projetos/">
+        <img src="img/scubaflow.jpg" alt="" width="1200" height="630" loading="lazy">
+        <span class="way-t"><b>Projetos</b><span>Sistemas e sites que já saíram daqui, com o desafio e a solução de cada um.</span><em>Ver projetos <i aria-hidden="true">→</i></em></span>
+      </a>
+      <a class="way rv" href="demos/">
+        <img src="img/modelos.jpg" alt="" width="1200" height="630" loading="lazy">
+        <span class="way-t"><b>Quero um site</b><span>Um modelo para cada tipo de negócio. Abra o do seu ramo e veja como o seu pode ficar.</span><em>Ver modelos <i aria-hidden="true">→</i></em></span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -161,10 +161,6 @@ try { if (!sessionStorage.getItem('sh-intro') && innerWidth >= 900 && matchMedia
         <li><b>5+</b><span>sites publicados</span></li>
         <li><b>100%</b><span>sob medida</span></li>
       </ul>
-      <a class="vit rv" href="/vitrine/">
-        <img src="img/vitrine.jpg" alt="" width="1200" height="675" loading="lazy">
-        <span><small>Projeto paralelo</small>Conheça a minha vitrine holográfica <i aria-hidden="true">↗</i></span>
-      </a>
     </div>
   </div>
 </section>
@@ -196,7 +192,7 @@ try { if (!sessionStorage.getItem('sh-intro') && innerWidth >= 900 && matchMedia
       <p>Sites e sistemas sob medida.</p>
     </div>
     <nav aria-label="Rodapé">
-      <a href="#projetos">Projetos</a><a href="#como">Como funciona</a><a href="#sobre">Quem sou</a><a href="/vitrine/">Vitrine holográfica</a>
+      <a href="projetos/">Projetos</a><a href="demos/">Quero um site</a><a href="#como">Como funciona</a><a href="#sobre">Quem sou</a>
       <a data-wa="Oi, Juliatti! Vim pelo site da Scroll House." href="#contato">WhatsApp</a>
     </nav>
     <p class="copy">© 2026 Scroll House</p>
