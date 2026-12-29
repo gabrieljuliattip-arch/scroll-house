@@ -17,14 +17,18 @@
   }
   const mouse = (el, f) => addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); if (r.width) f((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, e); }, { passive: true });
 
-  /* ---------- barbearia: o poste girando ---------- */
-  const poste = () => svg(320, 560, `
-    <defs><clipPath id="ar-vidro"><rect x="78" y="108" width="164" height="344"/></clipPath>
-      <linearGradient id="ar-cil"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".28" stop-color="#fff" stop-opacity=".38"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient></defs>
-    <g clip-path="url(#ar-vidro)"><rect x="78" y="108" width="164" height="344" fill="#f6f1e8"/>
-      <g class="sobe">${vezes(6, i => `<path class="f1" d="M78 ${40 + i * 120}l164-96v40l-164 96z"/><path class="f2" d="M78 ${100 + i * 120}l164-96v40l-164 96z"/>`)}</g>
-      <rect x="78" y="108" width="164" height="344" fill="url(#ar-cil)"/></g>
-    ${[['M62 88h196v24H62z', 'M78 62q0-10 10-10h144q10 0 10 10v26H78z', 'M112 52q4-34 48-34t48 34z'], ['M62 448h196v24H62z', 'M78 472h164v26q0 10-10 10H88q-10 0-10-10z', 'M112 508q4 34 48 34t48-34z']].map(p => p.map(d => `<path class="metal" d="${d}"/><path d="${d}" fill="url(#ar-cil)" opacity=".8"/>`).join('')).join('')}`);
+  /* ---------- cenas 3D prontas em camadas (ferramentas/arte-*.py) ----------
+     cam = uma camada, menor no celular · .tinta = máscara das partes pintadas, que recebe a cor da marca e muda na hora com o painel */
+  const cam = (nicho, n, w, h) => `<picture><source media="(max-width:900px)" srcset="../_kit/${nicho}/${n}-p.webp"><img src="../_kit/${nicho}/${n}.webp" width="${w}" height="${h}" alt="" decoding="async"></picture>`;
+
+  /* ---------- barbearia: o poste girando; preto com globo aceso no fundo escuro, cromado no claro ---------- */
+  const poste = () => {
+    /* listras em hélice vistas de frente: x = R·sen(a), y sobe com a volta; subir a imagem é o mesmo que girar o poste */
+    const M = { e: 430, d: 574, topo: 340, base: 678, curva: 16 }, T = 168, xc = (M.e + M.d) / 2, R = (M.d - M.e) / 2 + 1, H = 190;
+    const lado = (y, vai) => vezes(13, i => { const a = (vai ? i : 12 - i) / 12 * Math.PI - Math.PI / 2; return `L${n1(xc + R * Math.sin(a))} ${n1(y - H * a / Math.PI + M.curva * Math.cos(a))}`; }).slice(1);
+    const faixa = (c, y, e) => `<path class="${c}" d="M${lado(y, 1)}L${lado(y + e, 0)}z"/>`;
+    return `<div class="gin cena-b"><i class="halo"></i><i class="foto cb-base"></i><i class="tinta t-cena"></i><div class="giro">${svg(1100, 1144, `<g class="sobe">${vezes(6, i => faixa('f1', M.topo - 130 + i * T, 46) + faixa('f2', M.topo - 130 + T / 2 + i * T, 46))}</g>`)}</div><i class="foto cb-ref"></i></div>`;
+  };
 
   /* ---------- salão: mechas de cabelo ---------- */
   const mechas = () => {
@@ -66,12 +70,9 @@
         ${g.map(o => gota(o)).join('')}${[[86, 0, 11], [212, 0, 14], [351, 0, 10]].map((o, i) => gota(o, 'escorre e' + i)).join('')}</g>`);
   };
 
-  /* ---------- academia: cena 3D pronta em camadas (ferramentas/arte-academia.py) ----------
-     .tinta = máscara das partes pintadas; recebe var(--acc), então a borracha muda de cor com o painel */
-  const barra = () => {
-    const P = '../_kit/academia/', img = n => `<img src="${P}${n}.webp" width="1100" height="1116" alt="" decoding="async">`;
-    return `<div class="gin">${img('suporte')}<i class="tinta t-sup"></i><div class="barra-sobe">${img('barra')}<i class="tinta t-bar"></i></div>${img('gancho')}</div>`;
-  };
+  /* ---------- academia: a barra sobe no suporte ---------- */
+  const barra = () => { const c = n => cam('academia', n, 1100, 1116);
+    return `<div class="gin">${c('suporte')}<i class="tinta t-sup"></i><div class="barra-sobe">${c('barra')}<i class="tinta t-bar"></i></div>${c('gancho')}</div>`; };
 
   /* ---------- ótica: a tabela só fica nítida atrás da lente ---------- */
   const tabela = () => {
