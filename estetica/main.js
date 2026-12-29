@@ -15,6 +15,23 @@ import { createWater } from './js/water.js';
 gsap.registerPlugin(ScrollTrigger);
 
 const isMobile = () => window.innerWidth < 768;
+
+/* ---------- Desempenho ----------
+   largura(): o painel "Personalizar" pode ocupar a lateral. A cena para enquanto a prévia do celular está aberta
+   e baixa a resolução aos poucos se o aparelho não acompanhar. */
+const largura = () => window.innerWidth - (window.ESTUDIO_DOCK || 0);
+let dpr = Math.min(window.devicePixelRatio, isMobile() ? 1.5 : 2);
+let pausada = false, soma = 0, quadros = 0, antes = 0, dprAntes = dpr, acertado = false;
+function ritmo(dt) {
+  soma += dt; quadros += 1;
+  if (quadros < 45) return;
+  const media = soma / quadros; soma = 0; quadros = 0;
+  if (acertado || media < 0.024) return;
+  if (antes && media > antes * 0.93) { dpr = dprAntes; acertado = true; }   // baixar não ajudou (tela de 30 Hz, economia de bateria): volta e para
+  else if (dpr > 0.8) { antes = media; dprAntes = dpr; dpr = Math.max(0.8, dpr * 0.8); }
+  else return;
+  renderer.setPixelRatio(dpr);
+}
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
@@ -22,22 +39,22 @@ const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 /* ---------- Renderer ---------- */
 const canvas = document.querySelector('#webgl');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile() ? 1.5 : 2));
-renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(dpr);
+renderer.setSize(largura(), window.innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
 
 const scene = new THREE.Scene();
 scene.environment = createDetailingStudio(renderer);
-const camera = new THREE.PerspectiveCamera(30, window.innerWidth / window.innerHeight, 0.1, 100);
+const camera = new THREE.PerspectiveCamera(30, largura() / window.innerHeight, 0.1, 100);
 camera.position.set(0, 0, 14);
 const key = new THREE.DirectionalLight(0xffffff, 1.4);
 key.position.set(-3, 6, 8);
 scene.add(key, new THREE.AmbientLight(0xffffff, 0.15));
 
 /* ---------- Objetos ---------- */
-const shape = createShape();
+const shape = createShape(isMobile());
 const polisher = createPolisher();
 polisher.group.scale.setScalar(0.62);
 shape.group.add(polisher.group);
@@ -52,10 +69,12 @@ const sx = () => Math.min(halfW() * 0.42, 3.1);
 const M = isMobile;
 
 const SECTIONS = [...document.querySelectorAll('main > section')];
+let proposta = '';
+const cabe = () => Math.min(1, camera.aspect / 1.55);   // tela mais estreita (painel aberto): peça menor, sem encostar no texto
 const POSES = [
-  () => ({ x: M() ? 0 : sx() * 0.92, y: M() ? 1.65 : -0.35, rx: 0.32, ry: -0.36, s: M() ? 0.5 : 0.9 }), // hero
-  () => ({ x: M() ? 0 : sx() * 0.95, y: M() ? 1.75 : -0.3, rx: M() ? 0.34 : 0.26, ry: M() ? -0.18 : -0.24, s: M() ? 0.52 : 0.92 }),     // polimento
-  () => ({ x: M() ? 0 : sx() * 0.95, y: M() ? 1.85 : -0.35, rx: M() ? 0.5 : 0.42, ry: -0.12, s: M() ? 0.52 : 0.92 }),   // vitrificação
+  () => proposta === 'premium' ? { x: 0, y: M() ? 1.2 : 0.95, rx: 0.3, ry: -0.22, s: M() ? 0.56 : Math.min(1.1, halfW() * 0.3) } : ({ x: M() ? 0 : sx() * 0.92, y: M() ? 1.65 : -0.35, rx: 0.32, ry: -0.36, s: M() ? 0.5 : 0.9 * cabe() }), // hero
+  () => ({ x: M() ? 0 : sx() * 0.95, y: M() ? 1.75 : -0.3, rx: M() ? 0.34 : 0.26, ry: M() ? -0.18 : -0.24, s: M() ? 0.52 : 0.92 * cabe() }),     // polimento
+  () => ({ x: M() ? 0 : sx() * 0.95, y: M() ? 1.85 : -0.35, rx: M() ? 0.5 : 0.42, ry: -0.12, s: M() ? 0.52 : 0.92 * cabe() }),   // vitrificação
   () => ({ x: M() ? 0 : -sx() * 0.8, y: M() ? 7 : 1.55, rx: 0.3, ry: 0.5, s: M() ? 0.45 : 0.48 }),     // serviços
   () => ({ x: M() ? 0 : -sx() * 0.75, y: 8, rx: 0.12, ry: 0.9, s: 0.5 }),                                 // contato
 ];
@@ -84,8 +103,11 @@ const live = { ...POSES[0](), y: -6, wipe: 0.35, pol: 0, wat: 0 };
 let started = false;
 const P = new THREE.Vector3(), N = new THREE.Vector3();
 
+let rodando = false;
 function tick() {
+  rodando = true;
   const dt = Math.min(clock.getDelta(), 0.1);
+  if (dt < 0.1) ritmo(dt);
   const t = clock.elapsedTime;
   const k = 1 - Math.exp(-dt * 5);
   const vh = window.innerHeight;
@@ -135,16 +157,17 @@ function tick() {
     $steps.forEach((li, i) => li.classList.toggle('is-on', live.pol >= i * 0.24 || (i === 0 && live.pol > 0.01)));
   }
 
-  water.update(live.wat);
+  water.mesh.visible = live.wat > 0.001;
+  if (water.mesh.visible) water.update(live.wat);
 
   renderer.render(scene, camera);
-  requestAnimationFrame(tick);
+  if (!pausada) requestAnimationFrame(tick);
 }
 
 window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.aspect = largura() / window.innerHeight;
   camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setSize(largura(), window.innerHeight);
   ScrollTrigger.refresh();
 });
 
@@ -198,3 +221,25 @@ function setupScroll() {
 document.body.classList.add('is-loading');
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 window.scrollTo(0, 0);
+
+/* A pintura, os flocos metálicos e os detalhes da politriz seguem a cor da marca */
+function tinge({ cores: c, prop }) {
+  const E = window.ESTUDIO, k = c && E.paraOklch(c.tom);
+  shape.mesh.material.color.set(c ? E.deOklch(Math.min(0.46, Math.max(0.36, k.l * 0.72)), Math.min(k.c, 0.2), k.h) : 0x0d3d8c);
+  if (c) shape.uniforms.uFloco.value.set(E.deOklch(0.8, k.c * 0.6, k.h)); else shape.uniforms.uFloco.value.setRGB(0.5, 0.62, 0.9);
+  polisher.tinge(c ? c.tom : 0x4cc3ff);
+  proposta = prop;
+}
+
+/* ---------- Personalização ao vivo (painel do Estúdio) ---------- */
+window.addEventListener('estudio:pausa', (e) => {
+  if (pausada === e.detail) return;
+  pausada = e.detail;
+  if (!pausada && rodando) { clock.getDelta(); requestAnimationFrame(tick); }
+});
+let refaz = 0;
+window.addEventListener('estudio:muda', (e) => {
+  tinge(e.detail);
+  clearTimeout(refaz); refaz = setTimeout(() => ScrollTrigger.refresh(), 60);  // letra e texto novos mudam as alturas
+});
+if (window.ESTUDIO) tinge(window.ESTUDIO.estado);

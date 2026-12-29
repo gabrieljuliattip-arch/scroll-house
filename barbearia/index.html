@@ -7,18 +7,26 @@
   <meta name="description" content="Navalha Barbearia: corte, barba e navalhado em Pinheiros, São Paulo. Site conceito por Scroll House." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,800;1,9..144,400;1,9..144,600&family=Archivo:wght@400;500;600&family=Archivo+Narrow:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
         "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
         "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
         "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js"
       }
     }
   </script>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/gsap@3.12.5/gsap-core.js" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/gsap@3.12.5/CSSPlugin.js" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/gsap@3.12.5/Observer.js" crossorigin />
+  <link rel="modulepreload" href="main.js" />
 </head>
 <body>
   <div class="loader" id="loader">
@@ -125,6 +133,10 @@
     <p>Navalha Barbearia é uma marca fictícia. Site conceito desenvolvido por <a href="https://github.com/gabrieljuliattip-arch/scroll-house" target="_blank" rel="noopener">Scroll House</a>.</p>
   </footer>
 
+  <!-- painel "Personalizar" (sem ele, o site funciona igual) -->
+  <script src="../_kit/estudio-cena.js" defer></script>
+  <script src="personaliza.js" defer></script>
+  <script src="../_kit/estudio.js" defer></script>
   <script type="module" src="main.js"></script>
 </body>
 </html>

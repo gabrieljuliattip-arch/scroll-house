@@ -23,6 +23,19 @@ sem mexer na configuração do Cloudflare. (Não use os nomes barbearia, dikebra
 ## Como a página é montada
 - O gerador abre a página no Chromium, deixa o kit montar e grava o HTML pronto (abre sem JavaScript, rápido no 4G, prévia certa no WhatsApp).
   No navegador, o kit só liga o comportamento (`body data-pronto="1"`). Mudou o kit? Rode o gerador de novo em todas as demos.
+- Abertura sem foto: cada nicho tem a sua ilustração em `_kit/artes.js` (poste, mechas, quadro de ferramentas, piano que toca...), que acompanha a cor escolhida. Com `"fotos"`, entra a foto do negócio.
 - Recursos interativos (`_kit/widgets.js`, campo `widget` do nicho): `agenda` (barbearia, beleza, pet shop; use `"equipe": [...]` e `"fechado": [0,1]`),
   `configurador` com antes/depois no scroll (estética automotiva), `triagem` (clínica, odonto, oficina, veterinária). Os outros nichos usam o formulário simples.
 - Selo fixo "Modelo demonstrativo — Scroll House" em todas (desliga com `"previa": false`).
+
+## Painel "Personalizar este site" (todas as demos)
+O cliente troca cor, fundo, cantos, letra, proposta e tela (computador, tablet, celular) e a página muda na hora, sem recarregar.
+As escolhas ficam no link (`?v=...`, botão de copiar) e na mensagem do WhatsApp do botão "Quero o meu assim".
+
+- `site/demos/_kit/estudio.js`: o motor (paletas, fontes, painel, prévia do celular, link). Lê `window.ESTUDIO_SITE`.
+- `site/demos/_kit/estudio-kit.js` + `propostas.js`: ligam o painel nas prévias e modelos; as 3 propostas extras de cada nicho são textos em `propostas.js`.
+- `site/demos/_kit/estudio-cena.js` + `<site 3D>/personaliza.js`: ligam o painel em barbearia, dikebras, energetico, estetica e vhstudio.
+- Cor nova: uma linha em `CORES`; fonte nova: uma linha em `FONTES` (as duas em `estudio.js`). O contraste do texto é calculado sozinho.
+- O nome só é editável nos modelos fictícios; prévia de lead real mantém o nome do negócio.
+- Mudou o HTML gerado pelo kit? `node ferramentas/nova-demo.cjs --tudo --sem-og` refaz todas as páginas sem mexer nas imagens de compartilhamento.
+- Os sites 3D pedem o painel em `../_kit/`, que só existe no endereço publicado (`/demos/<site>/`). Abertos sozinhos no Live Server, funcionam sem o painel.

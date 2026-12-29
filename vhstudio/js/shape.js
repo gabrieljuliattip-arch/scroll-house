@@ -20,8 +20,8 @@ export function deform(p, out = new THREE.Vector3()) {
   return out.set(X, Y, Z);
 }
 
-function speedShapeGeometry() {
-  const g = new THREE.SphereGeometry(1, 420, 210);
+function speedShapeGeometry(leve) {
+  const g = leve ? new THREE.SphereGeometry(1, 260, 130) : new THREE.SphereGeometry(1, 420, 210);
   const pos = g.attributes.position;
   const v = new THREE.Vector3(), o = new THREE.Vector3();
   for (let i = 0; i < pos.count; i++) {
@@ -63,9 +63,10 @@ function buildSurfaceMap(geo, NX = 160, NY = 80) {
   };
 }
 
-export function createShape() {
-  const geo = speedShapeGeometry();
-  const uniforms = { uWipe: { value: 0 }, uTime: { value: 0 } };
+/** leve: malha menor no celular */
+export function createShape(leve = false) {
+  const geo = speedShapeGeometry(leve);
+  const uniforms = { uWipe: { value: 0 }, uTime: { value: 0 }, uFloco: { value: new THREE.Color().setRGB(1.0, 0.55, 0.45) } };
 
   const paint = new THREE.MeshPhysicalMaterial({
     color: 0xa30d18,          // vermelho metálico
@@ -79,6 +80,7 @@ export function createShape() {
   paint.onBeforeCompile = (shader) => {
     shader.uniforms.uWipe = uniforms.uWipe;
     shader.uniforms.uTime = uniforms.uTime;
+    shader.uniforms.uFloco = uniforms.uFloco;
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vLocal;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLocal = position;');
@@ -87,6 +89,7 @@ export function createShape() {
         varying vec3 vLocal;
         uniform float uWipe;
         uniform float uTime;
+        uniform vec3 uFloco;
         float hash3(vec3 p) { return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
         float noise2(vec2 p) {
           vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -118,7 +121,7 @@ export function createShape() {
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>
         float flake = step(0.9975, hash3(floor(vLocal * 520.0)));
         float view = pow(saturate(dot(normalize(normal), normalize(vViewPosition))), 8.0);
-        gl_FragColor.rgb += flake * view * vec3(1.0, 0.55, 0.45) * 0.22 * clean;`);
+        gl_FragColor.rgb += flake * view * uFloco * 0.22 * clean;`);
   };
   paint.customProgramCacheKey = () => 'speed-shape-paint';
 
