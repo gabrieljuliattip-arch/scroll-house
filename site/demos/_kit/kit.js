@@ -15,6 +15,7 @@
     form: Object.assign({}, N.form, L.form || {})
   });
   const SH_ZAP = '5511994200693';
+  const A = window.ARTES[L.nicho] || window.ARTES.barbearia;   /* ilustração da abertura: uma por nicho (artes.js) */
   const W = D.widget && window.SH_WIDGETS && window.SH_WIDGETS[D.widget];
   const PRONTO = document.body.dataset.pronto === '1';  /* HTML já pré-renderizado pelo gerador: só liga o comportamento */
 
@@ -70,12 +71,7 @@
 
   const arte = fotos[0]
     ? `<figure class="hero-foto">${img(fotos[0], { alt: D.nome, sizes: '(max-width:900px) 100vw, 45vw' })}</figure>`
-    : `<div class="hero-arte" aria-hidden="true">
-        <div class="orb"></div>
-        <div class="anel a1"></div><div class="anel a2"></div><div class="anel a3"></div>
-        ${ico(D.icone, 'grande')}
-        <span class="sat s1">${ico(D.icone)}</span><span class="sat s2">${ico('check')}</span><span class="sat s3">${ico('relogio')}</span>
-      </div>`;
+    : `<div class="hero-arte ${A.cls}" aria-hidden="true">${A.html()}</div>`;
 
   const hero = `
   <section class="hero" id="inicio">
@@ -234,6 +230,9 @@
 
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.r').forEach(el => io.observe(el));
+
+  const arteEl = document.querySelector('.hero-arte');
+  if (arteEl && A.liga) A.liga(arteEl);
 
   if (W) document.querySelectorAll(`[data-w="${D.widget}"]`).forEach(el => { if (el.classList.contains('ag-box')) W.init(el, D, { esc, ico, zap, linkZap }); });
   if (W) document.querySelectorAll('[data-servico]').forEach(a => a.addEventListener('click', () => {

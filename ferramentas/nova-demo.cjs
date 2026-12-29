@@ -50,6 +50,7 @@ function html(lead) {
 <script src="../_kit/icones.js" defer></script>
 <script src="../_kit/nichos.js" defer></script>
 <script src="../_kit/widgets.js" defer></script>
+<script src="../_kit/artes.js" defer></script>
 <script src="../_kit/kit.js" defer></script>
 <script src="../_kit/propostas.js" defer></script>
 <script src="../_kit/estudio-kit.js" defer></script>
@@ -115,7 +116,7 @@ async function fotografar(pastas) {
   for (const pasta of pastas) await preRenderizar(pg, porta, pasta);
   for (const pasta of SEM_OG ? [] : pastas) {
     await pg.goto(`http://127.0.0.1:${porta}/demos/${pasta}/`, { waitUntil: 'networkidle' });
-    await pg.addStyleTag({ content: '.selo,.zap-flut{display:none!important}.r{opacity:1!important;transform:none!important;transition:none!important}*{animation-play-state:paused!important}.hero{min-height:630px!important;padding:90px 0 40px!important}' });
+    await pg.addStyleTag({ content: '.selo,.zap-flut{display:none!important}.r{opacity:1!important;transform:none!important;transition:none!important}*{animation:none!important}.hero{min-height:630px!important;padding:90px 0 40px!important}' });
     await pg.evaluate(() => document.fonts.ready);
     await pg.waitForTimeout(300);
     await pg.screenshot({ path: path.join(DEMOS, pasta, 'og.jpg'), type: 'jpeg', quality: 82 });

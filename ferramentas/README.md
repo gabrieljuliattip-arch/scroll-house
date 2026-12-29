@@ -23,6 +23,7 @@ sem mexer na configuração do Cloudflare. (Não use os nomes barbearia, dikebra
 ## Como a página é montada
 - O gerador abre a página no Chromium, deixa o kit montar e grava o HTML pronto (abre sem JavaScript, rápido no 4G, prévia certa no WhatsApp).
   No navegador, o kit só liga o comportamento (`body data-pronto="1"`). Mudou o kit? Rode o gerador de novo em todas as demos.
+- Abertura sem foto: cada nicho tem a sua ilustração em `_kit/artes.js` (poste, mechas, quadro de ferramentas, piano que toca...), que acompanha a cor escolhida. Com `"fotos"`, entra a foto do negócio.
 - Recursos interativos (`_kit/widgets.js`, campo `widget` do nicho): `agenda` (barbearia, beleza, pet shop; use `"equipe": [...]` e `"fechado": [0,1]`),
   `configurador` com antes/depois no scroll (estética automotiva), `triagem` (clínica, odonto, oficina, veterinária). Os outros nichos usam o formulário simples.
 - Selo fixo "Modelo demonstrativo — Scroll House" em todas (desliga com `"previa": false`).
