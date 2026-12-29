@@ -75,11 +75,20 @@ html[data-tema=claro] .hero-arte{--ferro:color-mix(in srgb,var(--ink) 38%,var(--
 .hero-arte .metal{fill:var(--ferro)}
 .hero-arte .papel{fill:color-mix(in srgb,var(--ink) 5%,var(--card))}
 .hero-arte .lingua{fill:color-mix(in srgb,#e8697d 80%,var(--acc))}
-/* barbearia */
-.poste svg{filter:drop-shadow(0 40px 60px color-mix(in srgb,var(--acc) 26%,transparent))}
-.poste .metal{fill:color-mix(in srgb,var(--acc) 62%,var(--ferro))}
+/* cenas 3D em camadas: a cor entra por cima das peças em preto, em modo screen */
+.gin{--ar:.9857;position:relative;isolation:isolate;width:min(108%,calc(min(76svh,640px)*var(--ar)));aspect-ratio:var(--ar)}
+.gin img,.gin .tinta,.hero-arte .gin svg,.giro,.barra-sobe{position:absolute;inset:0;width:100%;height:100%;max-height:none;max-width:none}
+.gin .tinta{background:var(--acc);mix-blend-mode:screen;-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat}
+/* barbearia: dois postes, um para cada fundo (o navegador só baixa o que está em uso) */
+.cena-b{--ar:.9615;width:min(118%,calc(min(84svh,700px)*var(--ar)));margin:-3% 0;--cb:url(barbearia/escuro.webp);--cr:url(barbearia/escuro-reflexo.webp)}
+html[data-tema=claro] .cena-b{--cb:url(barbearia/claro.webp);--cr:url(barbearia/claro-reflexo.webp)}
+.gin .foto{position:absolute;inset:0;background:0 0/100% 100% no-repeat}.cb-base{background-image:var(--cb)!important}.cb-ref{background-image:var(--cr)!important}
+.t-cena{--m:url(barbearia/cor.webp)}
+.halo{position:absolute;left:4%;top:-22%;width:82%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,247,232,.30),rgba(255,247,232,.10) 42%,transparent);pointer-events:none}
+html[data-tema=claro] .halo{display:none}
+.giro{overflow:hidden;mix-blend-mode:multiply;-webkit-mask:url(barbearia/vidro-p.webp) 0 0/100% 100% no-repeat;mask:url(barbearia/vidro-p.webp) 0 0/100% 100% no-repeat}
 .sobe{animation:sobe 5s linear infinite}
-@keyframes sobe{to{transform:translateY(-120px)}}
+@keyframes sobe{to{transform:translateY(-168px)}}
 /* salão */
 .mechas .fundo{fill:color-mix(in srgb,var(--acc) 46%,#2a1512)}
 .fio{fill:none;stroke-linecap:round;stroke:color-mix(in oklch,var(--acc) var(--m),var(--acc2));animation:balanca 9s ease-in-out var(--d) infinite alternate}
@@ -101,10 +110,7 @@ html[data-tema=claro] .quadro .sobre-acc{fill:#fff}
 @keyframes reflexo{0%,35%{transform:skewX(-18deg)}85%,100%{transform:skewX(-18deg) translateX(980px)}}
 .escorre{animation:escorre 7s cubic-bezier(.6,0,.8,.6) infinite}.e1{animation-duration:9s;animation-delay:-3s}.e2{animation-duration:11s;animation-delay:-6s}
 @keyframes escorre{0%{transform:translateY(-30px)}30%{transform:translateY(120px)}42%{transform:translateY(135px)}100%{transform:translateY(580px)}}
-/* academia: camadas da cena 3D; a cor entra por cima da borracha em preto, em modo screen */
-.gin{position:relative;isolation:isolate;width:min(108%,calc(min(76svh,640px)*.9857));aspect-ratio:1100/1116}
-.gin img,.gin .tinta,.barra-sobe{position:absolute;inset:0;width:100%;height:100%}
-.gin .tinta{background:var(--acc);mix-blend-mode:screen;-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat}
+/* academia */
 .t-sup{--m:url(academia/suporte-cor.webp)}.t-bar{--m:url(academia/barra-cor.webp)}
 .barra-sobe{animation:levanta 5.2s cubic-bezier(.5,0,.3,1) infinite;will-change:transform}
 @keyframes levanta{0%,22%,100%{transform:none}50%,62%{transform:translateY(-11%)}}
@@ -163,7 +169,9 @@ html[data-tema=claro] .quadro .sobre-acc{fill:#fff}
   .hero-in{grid-template-columns:1fr;gap:36px}
   .hero-vis{width:100%;margin:0 auto;order:-1}
   .hero-arte svg{width:auto;max-width:100%;height:min(40svh,320px)}
-  .gin{width:min(100%,calc(min(40svh,330px)*.9857))}
+  .gin{width:min(100%,calc(min(40svh,330px)*var(--ar)))}
+  .t-sup{--m:url(academia/suporte-cor-p.webp)}.t-bar{--m:url(academia/barra-cor-p.webp)}.t-cena{--m:url(barbearia/cor-p.webp)}
+  .cena-b{width:min(116%,calc(min(44svh,370px)*var(--ar)));margin:-14px 0 -10px;--cb:url(barbearia/escuro-p.webp);--cr:url(barbearia/escuro-reflexo-p.webp)}html[data-tema=claro] .cena-b{--cb:url(barbearia/claro-p.webp);--cr:url(barbearia/claro-reflexo-p.webp)}
   .hero-foto{aspect-ratio:4/3}
   .hero-vis:has(.hero-foto){max-width:none;width:100%;order:0}
 }
