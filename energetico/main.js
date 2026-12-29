@@ -19,13 +19,30 @@ const FLAVORS = [
 ];
 
 const isMobile = () => window.innerWidth < 768;
+
+/* ---------- Desempenho ----------
+   largura(): o painel "Personalizar" pode ocupar a lateral. A cena para enquanto a prévia do celular está aberta
+   e baixa a resolução aos poucos se o aparelho não acompanhar. */
+const largura = () => window.innerWidth - (window.ESTUDIO_DOCK || 0);
+let dpr = Math.min(window.devicePixelRatio, isMobile() ? 1.5 : 2);
+let pausada = false, soma = 0, quadros = 0, antes = 0, dprAntes = dpr, acertado = false;
+function ritmo(dt) {
+  soma += dt; quadros += 1;
+  if (quadros < 45) return;
+  const media = soma / quadros; soma = 0; quadros = 0;
+  if (acertado || media < 0.024) return;
+  if (antes && media > antes * 0.93) { dpr = dprAntes; acertado = true; }   // baixar não ajudou (tela de 30 Hz, economia de bateria): volta e para
+  else if (dpr > 0.8) { antes = media; dprAntes = dpr; dpr = Math.max(0.8, dpr * 0.8); }
+  else return;
+  renderer.setPixelRatio(dpr);
+}
 const TAU = Math.PI * 2;
 
 /* ---------- Renderer, cena, câmera ---------- */
 const canvas = document.querySelector('#webgl');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(dpr);
+renderer.setSize(largura(), window.innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
@@ -34,7 +51,7 @@ const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
-const camera = new THREE.PerspectiveCamera(30, window.innerWidth / window.innerHeight, 0.1, 100);
+const camera = new THREE.PerspectiveCamera(30, largura() / window.innerHeight, 0.1, 100);
 camera.position.set(0, 0, 14);
 
 // Luzes: principal branca + contraluz na cor do sabor
@@ -50,11 +67,15 @@ scene.add(rim2);
 scene.add(new THREE.AmbientLight(0xffffff, 0.25));
 
 /* ---------- Rótulo (desenhado em canvas) ---------- */
-function makeLabel(f) {
-  const W = 2048, H = 1024;
-  const c = document.createElement('canvas');
-  c.width = W; c.height = H;
+/* Desenhado em 2048×1024; no celular a textura sai pela metade (4x menos memória, sem diferença visível).
+   Passando uma textura pronta, só repinta nela. */
+let marca = 'RAIO';
+function makeLabel(f, pronta) {
+  const W = 2048, H = 1024, k = isMobile() ? 0.5 : 1;
+  const c = pronta ? pronta.image : document.createElement('canvas');
+  c.width = W * k; c.height = H * k;
   const ctx = c.getContext('2d');
+  ctx.scale(k, k);
 
   // Fundo em degradê
   const g = ctx.createLinearGradient(0, 0, 0, H);
@@ -99,7 +120,9 @@ function makeLabel(f) {
   ctx.textBaseline = 'middle';
   ctx.fillStyle = f.ink;
   ctx.font = '400 330px Anton, Impact, sans-serif';
-  ctx.fillText('RAIO', 0, 0);
+  const corpo = Math.min(330, (330 * 720) / ctx.measureText(marca).width);   // nome comprido encolhe pra caber na lata
+  ctx.font = `400 ${corpo}px Anton, Impact, sans-serif`;
+  ctx.fillText(marca, 0, 0);
   ctx.restore();
   bolt(cx, 130, 6.5, f.ink);
 
@@ -131,6 +154,7 @@ function makeLabel(f) {
   });
   ctx.globalAlpha = 1;
 
+  if (pronta) { pronta.needsUpdate = true; return pronta; }
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
@@ -217,8 +241,12 @@ const sx = () => {
 const sc = () => (isMobile() ? 0.62 : 1);
 const my = () => (isMobile() ? 1.3 : 0); // no celular a lata sobe para dar espaço ao texto
 
+let proposta = '';
+// com o cartão de pedido (420px) na direita, a lata vai para o meio do espaço que sobra
+const cartaoX = () => Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z * camera.aspect * 420 / largura();
 const POSES = {
-  hero:    () => ({ x: 0,          y: -0.1,         z: 0,   rx: 0.12, ry: -0.5,         rz: 0.18,  s: sc() }),
+  hero:    () => proposta === 'loja' ? { x: isMobile() ? 0 : -cartaoX(), y: isMobile() ? 1.35 : 0, z: 0, rx: 0.1, ry: -0.35, rz: 0.1, s: isMobile() ? 0.5 : 0.85 }
+    : proposta === 'limpo' ? { x: 0, y: isMobile() ? 0.9 : 0.75, z: 0, rx: 0.06, ry: 0, rz: 0, s: isMobile() ? 0.55 : 0.8 } : ({ x: 0,          y: -0.1,         z: 0,   rx: 0.12, ry: -0.5,         rz: 0.18,  s: sc() }),
   intro:   () => ({ x: sx(),       y: my(),         z: 0,   rx: 0.05, ry: TAU - 0.3,    rz: -0.14, s: sc() }),
   flavors: () => ({ x: sx() * 1.05, y: my(),        z: 0,   rx: 0,    ry: TAU * 2 - 0.2, rz: 0.06, s: sc() }),
   specs:   () => ({ x: -sx(),      y: isMobile() ? -2.2 : 0, z: 0, rx: 0.5, ry: TAU * 2 + 0.6, rz: -0.25, s: isMobile() ? 0.48 : 1 }),
@@ -254,6 +282,8 @@ function segment(trigger, from, to) {
 
 /* ---------- Troca de sabor ---------- */
 const textures = [];
+const rotulo = (i) => (textures[i] ||= makeLabel(FLAVORS[i]));   // cada rótulo só é desenhado quando precisa
+let tema = null;   // paleta escolhida no painel Personalizar
 let flavorIdx = 0;
 const root = document.documentElement;
 const $name = document.getElementById('flavorName');
@@ -262,6 +292,7 @@ const $idx = document.getElementById('flavorIndex');
 const $list = [...document.querySelectorAll('#flavorList li')];
 
 function setColors(f, instant = false) {
+  if (tema && f !== FLAVORS[0]) f = { ...f, bg: tema.bg, accent: window.ESTUDIO.paleta(f.base, tema.modo).acc };
   const d = instant ? 0 : 0.8;
   gsap.to(root, { '--bg': f.bg, '--base': f.base, '--accent': f.accent, duration: d, ease: 'power2.out' });
   gsap.to(rim.color, { ...hex(f.accent), duration: d });
@@ -285,7 +316,7 @@ function setFlavor(i) {
     y: base + TAU * dir, duration: 1.1, ease: 'power3.inOut',
     onComplete: () => { spinning = false; },
     onUpdate() {
-      if (this.progress() > 0.35 && bodyMat.map !== textures[i]) { bodyMat.map = textures[i]; bodyMat.needsUpdate = true; }
+      if (this.progress() > 0.35 && bodyMat.map !== rotulo(i)) { bodyMat.map = rotulo(i); }
     },
   });
   gsap.fromTo(can.position, { y: 0 }, { y: 0.35, duration: 0.55, yoyo: true, repeat: 1, ease: 'power2.out' });
@@ -319,8 +350,11 @@ const live = { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, s: 1 };
 let introDone = false;
 let spinning = false;
 
+let rodando = false;
 function tick() {
+  rodando = true;
   const dt = Math.min(clock.getDelta(), 0.1);
+  if (dt < 0.1) ritmo(dt);
   const t = clock.elapsedTime;
 
   // Suaviza o caminho até a pose alvo
@@ -351,14 +385,14 @@ function tick() {
   particles.rotation.y = window.scrollY * 0.0004;
 
   renderer.render(scene, camera);
-  requestAnimationFrame(tick);
+  if (!pausada) requestAnimationFrame(tick);
 }
 
 /* ---------- Resize ---------- */
 window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.aspect = largura() / window.innerHeight;
   camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setSize(largura(), window.innerHeight);
   ScrollTrigger.refresh();
 });
 
@@ -366,8 +400,6 @@ window.addEventListener('resize', () => {
 function setupScroll() {
   segment('.intro', 'hero', 'intro');
   segment('.flavors', 'intro', 'flavors');
-  segment('.specs', 'flavors', 'specs');
-  segment('.cta', 'specs', 'cta');
 
   // Seção de sabores fica fixa enquanto troca 4 sabores
   ScrollTrigger.create({
@@ -381,6 +413,9 @@ function setupScroll() {
       document.getElementById('flavorProgress').style.width = `${self.progress * 100}%`;
     },
   });
+  // criados depois da seção fixa, para contar a rolagem extra dela
+  segment('.specs', 'flavors', 'specs');
+  segment('.cta', 'specs', 'cta');
 
   // Palavra gigante do hero se afasta
   gsap.to('.hero__word', {
@@ -420,10 +455,12 @@ async function init() {
   } catch (_) { /* segue com fonte reserva */ }
   bar.style.width = '70%';
 
-  FLAVORS.forEach((f) => textures.push(makeLabel(f)));
-  bodyMat.map = textures[0];
+  bodyMat.map = rotulo(0);
+  // os outros rótulos ficam prontos na folga, antes da pessoa chegar nos sabores
+  const folga = window.requestIdleCallback || ((fn) => setTimeout(fn, 600));
+  [1, 2, 3].forEach((i) => folga(() => renderer.initTexture(rotulo(i)), { timeout: 4000 + i * 800 }));
   bodyMat.needsUpdate = true;
-  setColors(FLAVORS[0], true);
+  setColors(FLAVORS[flavorIdx], true);
 
   renderer.compile(scene, camera);
   tick();
@@ -452,3 +489,41 @@ async function init() {
 document.body.classList.add('is-loading');
 window.scrollTo(0, 0);
 init();
+
+/* A cor da marca vira o sabor Original: rótulo, luzes, faíscas e página. Os outros sabores continuam com a cor deles. */
+const ORIGINAL = { ...FLAVORS[0] };
+let repinta = 0;
+function refazRotulos(todos) {
+  clearTimeout(repinta);
+  repinta = setTimeout(() => textures.forEach((t, i) => { if (t && (todos || i === 0)) makeLabel(FLAVORS[i], t); }), 60);
+}
+function tinge({ cores: c, prop }) {
+  tema = c;
+  const E = window.ESTUDIO;
+  if (c) {
+    const k = E.paraOklch(c.tom);
+    Object.assign(FLAVORS[0], { base: c.tom, dark: E.deOklch(0.22, k.c * 0.6, k.h), accent: c.acc, bg: c.bg, ink: k.l > 0.72 ? '#14100a' : '#ffffff' });
+  } else Object.assign(FLAVORS[0], ORIGINAL);
+  const claro = !!c && c.modo === 'claro';
+  pMat.blending = claro ? THREE.NormalBlending : THREE.AdditiveBlending;
+  pMat.needsUpdate = true;
+  setColors(FLAVORS[flavorIdx], true);
+  refazRotulos(false);
+  proposta = prop;
+  updateTarget();
+}
+window.addEventListener('raio:sabor', (e) => setFlavor(e.detail));
+window.addEventListener('raio:marca', (e) => { marca = e.detail; refazRotulos(true); });
+
+/* ---------- Personalização ao vivo (painel do Estúdio) ---------- */
+window.addEventListener('estudio:pausa', (e) => {
+  if (pausada === e.detail) return;
+  pausada = e.detail;
+  if (!pausada && rodando) { clock.getDelta(); requestAnimationFrame(tick); }
+});
+let refaz = 0;
+window.addEventListener('estudio:muda', (e) => {
+  tinge(e.detail);
+  clearTimeout(refaz); refaz = setTimeout(() => ScrollTrigger.refresh(), 60);  // letra e texto novos mudam as alturas
+});
+if (window.ESTUDIO) tinge(window.ESTUDIO.estado);

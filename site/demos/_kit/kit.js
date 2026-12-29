@@ -22,10 +22,11 @@
   const ico = (n, cls) => `<svg class="ico ${cls || ''}" viewBox="0 0 24 24" aria-hidden="true">${I[n] || ''}</svg>`;
   const zap = (num, txt) => `https://wa.me/${String(num || '').replace(/\D/g, '')}${txt ? '?text=' + encodeURIComponent(txt) : ''}`;
   const onde = [D.bairro, D.cidade].filter(Boolean).join(', ');
-  const iniciais = D.nome.replace(/[^\p{L}\p{N} ]/gu, '').split(/\s+/).filter(w => w.length > 2 || /^\p{Lu}/u.test(w)).slice(0, 2).map(w => w[0]).join('').toUpperCase() || D.nome[0];
-  const msgPadrao = `Olá, ${D.nome}! Vi o site de vocês e queria mais informações.`;
+  const siglas = n => n.replace(/[^\p{L}\p{N} ]/gu, '').split(/\s+/).filter(w => w.length > 2 || /^\p{Lu}/u.test(w)).slice(0, 2).map(w => w[0]).join('').toUpperCase() || n[0];
+  const iniciais = siglas(D.nome);
+  const msgPadrao = () => `Olá, ${D.nome}! Vi o site de vocês e queria mais informações.`;
   const temZap = !!String(D.whatsapp || '').replace(/\D/g, '');
-  const linkZap = t => temZap ? zap(D.whatsapp, t || msgPadrao) : '#contato';
+  const linkZap = t => temZap ? zap(D.whatsapp, t || msgPadrao()) : '#contato';
 
   if (!PRONTO) {
   /* tema */
@@ -223,6 +224,8 @@
   document.body.innerHTML = nav + '<main>' + hero + faixa + difs + servicos + galeria + sobre + aval + form + faq + contato + '</main>' + rodape + previa;
   if (previa) document.body.classList.add('com-selo');
   } /* fim da montagem */
+
+  window.KIT = { D, L, esc, ico, linkZap, iniciais: siglas };
 
   /* comportamento */
   const navEl = document.querySelector('.nav');

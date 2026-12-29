@@ -3,6 +3,7 @@
    Uso:
      node ferramentas/nova-demo.cjs ferramentas/leads/<pasta>.json   (uma demo de lead)
      node ferramentas/nova-demo.cjs --modelos                          (refaz as vitrines de nicho)
+     node ferramentas/nova-demo.cjs --tudo --sem-og                    (mudou o kit: refaz o HTML de todas)
    O JSON tem os campos do LEAD (ver site/demos/_kit/kit.js) + "pasta".
    Gera index.html (com título e prévia pro WhatsApp) e og.jpg (imagem do link). */
 const fs = require('fs');
@@ -12,6 +13,7 @@ const http = require('http');
 const RAIZ = path.resolve(__dirname, '..');
 const DEMOS = path.join(RAIZ, 'site', 'demos');
 const SITE = 'https://scroll-house.pages.dev';
+const SEM_OG = process.argv.includes('--sem-og');   // mudou só o kit: refaz o HTML e mantém a imagem do link
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -49,6 +51,9 @@ function html(lead) {
 <script src="../_kit/nichos.js" defer></script>
 <script src="../_kit/widgets.js" defer></script>
 <script src="../_kit/kit.js" defer></script>
+<script src="../_kit/propostas.js" defer></script>
+<script src="../_kit/estudio-kit.js" defer></script>
+<script src="../_kit/estudio.js" defer></script>
 </head>
 <body>
 </body>
@@ -106,8 +111,9 @@ async function fotografar(pastas) {
   const porta = srv.address().port;
   const nav = await chromium.launch();
   const pg = await nav.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+  await pg.addInitScript(() => { window.SEM_ESTUDIO = true; });   // a página é gravada sem o painel; ele se monta no navegador
   for (const pasta of pastas) await preRenderizar(pg, porta, pasta);
-  for (const pasta of pastas) {
+  for (const pasta of SEM_OG ? [] : pastas) {
     await pg.goto(`http://127.0.0.1:${porta}/demos/${pasta}/`, { waitUntil: 'networkidle' });
     await pg.addStyleTag({ content: '.selo,.zap-flut{display:none!important}.r{opacity:1!important;transform:none!important;transition:none!important}*{animation-play-state:paused!important}.hero{min-height:630px!important;padding:90px 0 40px!important}' });
     await pg.evaluate(() => document.fonts.ready);
@@ -119,11 +125,13 @@ async function fotografar(pastas) {
 }
 
 async function main() {
-  const arg = process.argv[2];
-  if (!arg) { console.log('Uso: node ferramentas/nova-demo.cjs <lead.json> | --modelos'); process.exit(1); }
-  const leads = arg === '--modelos'
-    ? JSON.parse(fs.readFileSync(path.join(__dirname, 'modelos.json'), 'utf8'))
-    : [JSON.parse(fs.readFileSync(arg, 'utf8'))];
+  const arg = process.argv.slice(2).find(a => a !== '--sem-og');
+  if (!arg) { console.log('Uso: node ferramentas/nova-demo.cjs <lead.json> | --modelos | --tudo [--sem-og]'); process.exit(1); }
+  const ler = f => JSON.parse(fs.readFileSync(f, 'utf8'));
+  const modelos = () => ler(path.join(__dirname, 'modelos.json'));
+  /* --tudo: só refaz demos que já existem no site (o _exemplo.json fica de fora) */
+  const dosLeads = () => fs.readdirSync(path.join(__dirname, 'leads')).filter(f => /^[^_].*\.json$/.test(f)).map(f => ler(path.join(__dirname, 'leads', f)));
+  const leads = arg === '--modelos' ? modelos() : arg === '--tudo' ? [...modelos(), ...dosLeads()] : [ler(arg)];
   for (const lead of leads) {
     if (!lead.pasta || !/^[a-z0-9-]+$/.test(lead.pasta)) throw new Error('"pasta" precisa ser minúsculas e hífens: ' + lead.pasta);
     if (!lead.nome || !lead.nicho) throw new Error('Faltou nome ou nicho em ' + lead.pasta);

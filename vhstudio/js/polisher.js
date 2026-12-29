@@ -96,5 +96,6 @@ export function createPolisher() {
     // movimento orbital (excêntrico) da boina
     pad.position.set(Math.cos(t * 40) * 0.012, Math.sin(t * 40) * 0.012, 0);
   }
-  return { group, place };
+  const tinge = (cor) => accent.color.set(cor);
+  return { group, place, tinge };
 }
