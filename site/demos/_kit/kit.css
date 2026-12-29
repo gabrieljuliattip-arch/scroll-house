@@ -101,11 +101,13 @@ html[data-tema=claro] .quadro .sobre-acc{fill:#fff}
 @keyframes reflexo{0%,35%{transform:skewX(-18deg)}85%,100%{transform:skewX(-18deg) translateX(980px)}}
 .escorre{animation:escorre 7s cubic-bezier(.6,0,.8,.6) infinite}.e1{animation-duration:9s;animation-delay:-3s}.e2{animation-duration:11s;animation-delay:-6s}
 @keyframes escorre{0%{transform:translateY(-30px)}30%{transform:translateY(120px)}42%{transform:translateY(135px)}100%{transform:translateY(580px)}}
-/* academia */
-.barra-a .aco{fill:var(--escuro)}.barra-a .aco2{fill:color-mix(in srgb,var(--ink) 38%,var(--bg))}.barra-a .oco{fill:var(--bg)}
-.barra-a .barra-f{fill:var(--ferro)}.barra-a .escura{fill:color-mix(in srgb,var(--ink) 16%,#141518)}.barra-a .hexa{fill:none;stroke:var(--acc);stroke-width:3}
-.barra-sobe{animation:levanta 4.6s cubic-bezier(.5,0,.3,1) infinite}
-@keyframes levanta{0%,18%,100%{transform:none}48%,62%{transform:translateY(-62px)}}
+/* academia: camadas da cena 3D; a cor entra por cima da borracha em preto, em modo screen */
+.gin{position:relative;isolation:isolate;width:min(108%,calc(min(76svh,640px)*.9857));aspect-ratio:1100/1116}
+.gin img,.gin .tinta,.barra-sobe{position:absolute;inset:0;width:100%;height:100%}
+.gin .tinta{background:var(--acc);mix-blend-mode:screen;-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat}
+.t-sup{--m:url(academia/suporte-cor.webp)}.t-bar{--m:url(academia/barra-cor.webp)}
+.barra-sobe{animation:levanta 5.2s cubic-bezier(.5,0,.3,1) infinite;will-change:transform}
+@keyframes levanta{0%,22%,100%{transform:none}50%,62%{transform:translateY(-11%)}}
 /* ótica */
 .tabela text{text-anchor:middle;font-family:'Archivo',Arial,sans-serif;font-weight:700;fill:var(--ink)}
 .tabela .marca{stroke:var(--acc);stroke-width:7}
@@ -161,6 +163,7 @@ html[data-tema=claro] .quadro .sobre-acc{fill:#fff}
   .hero-in{grid-template-columns:1fr;gap:36px}
   .hero-vis{width:100%;margin:0 auto;order:-1}
   .hero-arte svg{width:auto;max-width:100%;height:min(40svh,320px)}
+  .gin{width:min(100%,calc(min(40svh,330px)*.9857))}
   .hero-foto{aspect-ratio:4/3}
   .hero-vis:has(.hero-foto){max-width:none;width:100%;order:0}
 }

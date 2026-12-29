@@ -66,13 +66,11 @@
         ${g.map(o => gota(o)).join('')}${[[86, 0, 11], [212, 0, 14], [351, 0, 10]].map((o, i) => gota(o, 'escorre e' + i)).join('')}</g>`);
   };
 
-  /* ---------- academia: barra no suporte ---------- */
+  /* ---------- academia: cena 3D pronta em camadas (ferramentas/arte-academia.py) ----------
+     .tinta = máscara das partes pintadas; recebe var(--acc), então a borracha muda de cor com o painel */
   const barra = () => {
-    const anilhas = (x, s) => [[0, 210, 34, 'f1'], [38, 176, 30, 'escura'], [72, 132, 24, 'f1']].map(([d, h, w, c]) => `<rect class="${c}" x="${s > 0 ? x + d : x - d - w}" y="${190 - h / 2}" width="${w}" height="${h}" rx="7"/><rect x="${s > 0 ? x + d + 5 : x - d - w + 5}" y="${190 - h / 2 + 10}" width="4" height="${h - 20}" rx="2" fill="#fff" opacity=".26"/>`).join('');
-    return svg(480, 500, `${[118, 338].map(x => `<rect class="aco" x="${x}" y="70" width="24" height="396" rx="4"/>${vezes(11, i => `<circle class="oco" cx="${x + 12}" cy="${96 + i * 32}" r="4.5"/>`)}<path class="aco2" d="M${x - 8} 212h40v16h-40z"/>`).join('')}
-      <path class="aco" d="M118 70h244v20H118zM70 462h340v16H70z"/>
-      <g class="barra-sobe"><rect class="barra-f" x="6" y="184" width="468" height="12" rx="6"/>${anilhas(98, -1)}${anilhas(382, 1)}</g>
-      <path class="aco2" d="M96 408h288v12H96z"/>${[[142, 30], [208, 34], [280, 38]].map(([x, t]) => { const y = 408 - t * .86, hex = k => `M${x - t * k} ${n1(y)}l${n1(t * k / 2)} ${n1(-t * .86 * k)}h${n1(t * k)}l${n1(t * k / 2)} ${n1(t * .86 * k)}l${n1(-t * k / 2)} ${n1(t * .86 * k)}h${n1(-t * k)}z`; return `<path class="escura" d="${hex(1)}"/><path class="hexa" d="${hex(.62)}"/>`; }).join('')}`);
+    const P = '../_kit/academia/', img = n => `<img src="${P}${n}.webp" width="1100" height="1116" alt="" decoding="async">`;
+    return `<div class="gin">${img('suporte')}<i class="tinta t-sup"></i><div class="barra-sobe">${img('barra')}<i class="tinta t-bar"></i></div>${img('gancho')}</div>`;
   };
 
   /* ---------- ótica: a tabela só fica nítida atrás da lente ---------- */
