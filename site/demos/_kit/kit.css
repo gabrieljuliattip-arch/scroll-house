@@ -104,12 +104,15 @@ html[data-tema=claro] .quadro .sobre-acc{fill:#fff}
 .chave{animation:pendura 7s ease-in-out infinite}.c1{animation-delay:-2s}.c3{animation-delay:-4s}.c4{animation-delay:-5.5s}
 @keyframes pendura{0%,60%,100%{transform:rotate(0)}66%{transform:rotate(2.6deg)}74%{transform:rotate(-1.8deg)}82%{transform:rotate(1deg)}90%{transform:rotate(-.4deg)}}
 /* estética automotiva */
-.gotas .p1{stop-color:color-mix(in srgb,var(--acc) 82%,#fff)}.gotas .p2{stop-color:color-mix(in srgb,var(--acc) 62%,#04070c)}.gotas .p3{stop-color:color-mix(in srgb,var(--acc) 24%,#04070c)}
-.gotas svg{filter:drop-shadow(0 40px 60px rgba(0,0,0,.35))}
+.cena-e{--ar:.8871;--x:-30;container-type:inline-size;overflow:hidden;border-radius:26px;background:#0b0c0e;box-shadow:0 40px 70px -30px rgba(0,0,0,.55);width:min(100%,calc(min(72svh,620px)*var(--ar)))}
+.t-car,.luz-e{--m:url(estetica/cor.webp)}
+.luz-e{position:absolute;inset:0;mix-blend-mode:screen;overflow:hidden;-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat}
+.luz-e::before{content:"";position:absolute;top:-10%;bottom:-10%;left:-19cqw;width:38cqw;background:linear-gradient(90deg,transparent,rgba(255,255,255,.62) 48%,rgba(255,255,255,.62) 52%,transparent);transform:translateX(calc(var(--x)*1cqw)) skewX(-16deg);will-change:transform}
+.gota-e{position:absolute;left:5.2%;top:14%;width:2.9cqw;height:3.9cqw;border-radius:50% 50% 50% 50%/62% 62% 40% 40%;background:radial-gradient(20% 11% at 36% 22%,rgba(255,255,255,.95) 50%,transparent),radial-gradient(75% 48% at 50% 98%,color-mix(in srgb,var(--acc) 70%,#fff),transparent 80%),linear-gradient(rgba(0,0,0,.40),rgba(0,0,0,.06) 70%);box-shadow:inset 0 0 0 .12cqw rgba(255,255,255,.16),0 .35cqw .5cqw rgba(0,0,0,.30);opacity:0;animation:escorre-e 7s cubic-bezier(.6,0,.8,.6) infinite}
+.g2{left:94.6%;animation-duration:9s;animation-delay:-3s}.g3{left:9.4%;width:2.2cqw;height:3.1cqw;animation-duration:11s;animation-delay:-6s}
+@keyframes escorre-e{0%{transform:none;opacity:0}8%{opacity:1}34%{transform:translateY(15cqw)}46%{transform:translateY(17cqw)}92%{opacity:1}100%{transform:translateY(62cqw);opacity:0}}
 .reflexo{transform:skewX(-18deg);animation:reflexo 8s ease-in-out infinite}
 @keyframes reflexo{0%,35%{transform:skewX(-18deg)}85%,100%{transform:skewX(-18deg) translateX(980px)}}
-.escorre{animation:escorre 7s cubic-bezier(.6,0,.8,.6) infinite}.e1{animation-duration:9s;animation-delay:-3s}.e2{animation-duration:11s;animation-delay:-6s}
-@keyframes escorre{0%{transform:translateY(-30px)}30%{transform:translateY(120px)}42%{transform:translateY(135px)}100%{transform:translateY(580px)}}
 /* academia */
 .t-sup{--m:url(academia/suporte-cor.webp)}.t-bar{--m:url(academia/barra-cor.webp)}
 .barra-sobe{animation:levanta 5.2s cubic-bezier(.5,0,.3,1) infinite;will-change:transform}
@@ -179,6 +182,7 @@ html[data-tema=claro] .quadro .sobre-acc{fill:#fff}
   .hero-arte svg{width:auto;max-width:100%;height:min(40svh,320px)}
   .gin{width:min(100%,calc(min(40svh,330px)*var(--ar)))}
   .t-sup{--m:url(academia/suporte-cor-p.webp)}.t-bar{--m:url(academia/barra-cor-p.webp)}.t-cena{--m:url(barbearia/cor-p.webp)}
+  .cena-e{width:min(100%,calc(min(44svh,370px)*var(--ar)))}.t-car,.luz-e{--m:url(estetica/cor-p.webp)}
   .cena-o{width:min(108%,calc(min(46svh,390px)*var(--ar)))}.t-ocu{--m:url(otica/cor-p.webp)}
   .cena-b{width:min(116%,calc(min(44svh,370px)*var(--ar)));margin:-14px 0 -10px;--cb:url(barbearia/escuro-p.webp);--cr:url(barbearia/escuro-reflexo-p.webp)}html[data-tema=claro] .cena-b{--cb:url(barbearia/claro-p.webp);--cr:url(barbearia/claro-reflexo-p.webp)}
   .hero-foto{aspect-ratio:4/3}

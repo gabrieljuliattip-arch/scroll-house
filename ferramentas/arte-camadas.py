@@ -3,11 +3,11 @@ Cada camada sai em 1100 px e em 640 px (-p, para o celular)."""
 from PIL import Image; import numpy as np, sys, os, glob
 E, S, N = sys.argv[1:4]; os.makedirs(S, exist_ok=True)
 L = lambda n: np.asarray(Image.open(f'{E}/{n}.png').convert('RGBA')).astype(np.float32) / 255
-def salva(a, n, q, corte=None, w=1100):
+def salva(a, n, q, corte=None, w=1100, qa=88):
     im = Image.fromarray((a.clip(0, 1) * 255 + .5).astype(np.uint8), 'RGBA')
     if corte: im = im.crop(corte)
     for s, t in (('', w), ('-p', 640)):
-        i = im.resize((t, round(im.height * t / im.width)), Image.LANCZOS); f = f'{S}/{n}{s}.webp'; i.save(f, quality=q, alpha_quality=88, method=6); print(n + s, i.size, os.path.getsize(f) // 1024, 'KB')
+        i = im.resize((t, round(im.height * t / im.width)), Image.LANCZOS); f = f'{S}/{n}{s}.webp'; i.save(f, quality=q, alpha_quality=qa, method=6); print(n + s, i.size, os.path.getsize(f) // 1024, 'KB')
 def sombra(a, forma, x0=0, x1=1, y1=1, some=.10, topo=0, forca=.85):
     """a sombra do chão some antes da beirada"""
     h, w = forma.shape; yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); yy /= h; xx /= w
@@ -44,3 +44,5 @@ if __name__ == '__main__' and N == 'otica':
         im = Image.fromarray((a.clip(0, 1) * 255 + .5).astype(np.uint8), 'RGBA')
         for z, g in (('', 640), ('-p', 340)): i = im.resize((g, round(im.height * g / im.width)), Image.LANCZOS); i.save(f'{S}/{n}{z}.webp', quality=q, alpha_quality=88, method=6); print(n + z, i.size, os.path.getsize(f'{S}/{n}{z}.webp') // 1024, 'KB')
     par(k, 'oculos', 84); par(c, 'cor', 60); par(m, 'lente', 60); par(s, 'sombra', 50)
+if __name__ == '__main__' and N == 'estetica':
+    k, w = L('carro0'), L('carro1'); c = (0, 0, k.shape[1], round(k.shape[1] * 1240 / 1100)); salva(k, 'carro', 80, c); salva(tinta(k, w, None, 1.15), 'cor', 50, c, 900, 80)

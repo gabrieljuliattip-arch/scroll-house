@@ -56,19 +56,13 @@
   };
 
   /* ---------- estética automotiva: água na pintura vitrificada ---------- */
-  const gotas = () => {
-    const r = sorte(29), g = [];
-    for (let i = 0; i < 900 && g.length < 92; i++) { const t = r() < .16 ? 13 + r() * 12 : 3 + r() * 7, x = r() * 440, y = r() * 520; if (g.every(o => Math.hypot(o[0] - x, o[1] - y) > o[2] + t + 3)) g.push([x, y, t]); }
-    const gota = ([x, y, t], c) => `<g class="${c || ''}"><ellipse cx="${n1(x)}" cy="${n1(y + t * .35)}" rx="${n1(t * .98)}" ry="${n1(t * 1.08)}" fill="#000" opacity=".28"/><ellipse cx="${n1(x)}" cy="${n1(y)}" rx="${n1(t)}" ry="${n1(t * 1.08)}" fill="url(#ar-gota)"/><ellipse cx="${n1(x - t * .3)}" cy="${n1(y - t * .42)}" rx="${n1(t * .26)}" ry="${n1(t * .17)}" fill="#fff" opacity=".95"/></g>`;
-    return svg(440, 520, `<defs><clipPath id="ar-capo"><rect width="440" height="520" rx="26"/></clipPath>
-        <linearGradient id="ar-pint" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" class="p1"/><stop offset=".45" class="p2"/><stop offset="1" class="p3"/></linearGradient>
-        <linearGradient id="ar-gota" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".6" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".72"/></linearGradient>
-        <linearGradient id="ar-luz"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-      <g clip-path="url(#ar-capo)"><rect width="440" height="520" fill="url(#ar-pint)"/>
-        <path d="M-10 330C120 250 300 210 460 220V-10H-10z" fill="#fff" opacity=".09"/><path d="M-10 332C120 252 300 212 460 222" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/>
-        <rect class="reflexo" x="-240" y="-40" width="170" height="620" fill="url(#ar-luz)"/>
-        ${g.map(o => gota(o)).join('')}${[[86, 0, 11], [212, 0, 14], [351, 0, 10]].map((o, i) => gota(o, 'escorre e' + i)).join('')}</g>`);
-  };
+  const gotas = () => `<div class="gin cena-e">${cam('estetica', 'carro', 1100, 1240)}<i class="tinta t-car"></i><i class="luz-e"></i><i class="gota-e"></i><i class="gota-e g2"></i><i class="gota-e g3"></i></div>`;
+  function ligaGotas(el) {
+    const g = el.querySelector('.gin'); let x = -30, ax = 0, ate = 0;      /* a faixa de luz acompanha o mouse; sozinha, passeia pela lataria */
+    if (calmo()) return;
+    mouse(g, (px, py) => { if (px > -.15 && px < 1.15 && py > -.1 && py < 1.1) { ax = px * 100; ate = performance.now() / 1000 + 2.5; } });
+    roda(g, t => { x += ((t > ate ? 50 - Math.cos(t * .55) * 90 : ax) - x) * .06; g.style.setProperty('--x', x.toFixed(2)); });
+  }
 
   /* ---------- academia: a barra sobe no suporte ---------- */
   const barra = () => { const c = n => cam('academia', n, 1100, 1116);
@@ -158,7 +152,7 @@
 
   window.ARTES = {
     barbearia: { cls: 'poste', html: poste }, beleza: { cls: 'mechas', html: mechas }, oficina: { cls: 'quadro', html: quadro },
-    'estetica-automotiva': { cls: 'gotas', html: gotas }, academia: { cls: 'barra-a', html: barra }, otica: { cls: 'tabela', html: tabela, liga: ligaTabela },
+    'estetica-automotiva': { cls: 'gotas', html: gotas, liga: ligaGotas }, academia: { cls: 'barra-a', html: barra }, otica: { cls: 'tabela', html: tabela, liga: ligaTabela },
     clinica: { cls: 'pulso', html: pulso }, odonto: { cls: 'sorriso', html: sorriso }, veterinaria: { cls: 'bichos', html: bichos, liga: ligaBichos },
     petshop: { cls: 'bichos banho', html: banho, liga: ligaBichos }, autoescola: { cls: 'percurso', html: percurso }, tatuagem: { cls: 'flash', html: flash }, escola: { cls: 'teclado', html: teclado, liga: ligaTeclado }
   };
