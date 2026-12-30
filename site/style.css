@@ -214,11 +214,10 @@ p{margin:0}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 .steps li.rv:nth-child(2){transition-delay:.1s}.steps li.rv:nth-child(3){transition-delay:.2s}.steps li.rv:nth-child(4){transition-delay:.3s}
-/* entrada da abertura */
-.hero-txt>*,.hero-img{animation:up 1s cubic-bezier(.2,.7,.2,1) both}
-.hero-txt>:nth-child(2){animation-delay:.08s}.hero-txt>:nth-child(3){animation-delay:.16s}.hero-txt>:nth-child(4){animation-delay:.24s}.hero-img{animation-delay:.1s}
-html.intro .hero-txt>*,html.intro .hero-img{animation-play-state:paused}
-@keyframes up{from{opacity:0;transform:translateY(24px)}}
+/* só a foto da abertura entra aos poucos, a partir de quando termina de carregar */
+.hero-img img{opacity:0}
+.hero-img img.ok{opacity:1;animation:foto 2.6s ease-in-out both}
+@keyframes foto{from{opacity:0}}
 
 /* responsivo */
 @media (max-width:1180px){

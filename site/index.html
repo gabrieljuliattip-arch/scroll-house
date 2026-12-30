@@ -33,12 +33,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Montserrat:wght@300;400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/juliatti.jpg">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="intro.css">
-<script>
-// Abertura holográfica: só na primeira visita da sessão
-// No celular (tela estreita ou toque) ela não aparece: o site já abre direto no conteúdo.
-try { if (!sessionStorage.getItem('sh-intro') && innerWidth >= 900 && matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro'); } catch (e) {}
-</script>
+<noscript><style>.hero-img img{opacity:1}</style></noscript>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -57,7 +52,7 @@ try { if (!sessionStorage.getItem('sh-intro') && innerWidth >= 900 && matchMedia
 
 <a class="skip" href="#projetos">Pular para o conteúdo</a>
 
-<header class="nav" data-wf>
+<header class="nav">
   <div class="wrap nav-in">
     <a class="logo" href="#topo" aria-label="Scroll House, voltar ao início">
       <svg class="mk" aria-hidden="true"><use href="#sh-mark"/></svg><span class="lw"><span><b>SCROLL</b> HOUSE</span><small>SITES &amp; SOFTWARE</small></span>
@@ -80,21 +75,21 @@ try { if (!sessionStorage.getItem('sh-intro') && innerWidth >= 900 && matchMedia
 <section class="hero">
   <div class="wrap hero-in">
     <div class="hero-txt">
-      <p class="eyebrow" data-wf><span class="live"></span> Disponível para novos projetos</p>
-      <h1 data-wf="t">Sites e sistemas com a <em>cara do seu negócio</em>.</h1>
-      <p class="lead" data-wf="t">Eu sou o Juliatti. Crio do zero sites e sistemas para escolas, clínicas, barbearias e outros negócios que querem sair da planilha e aparecer melhor na internet. Você fala direto comigo, do primeiro papo até a entrega.</p>
+      <p class="eyebrow"><span class="live"></span> Disponível para novos projetos</p>
+      <h1>Sites e sistemas com a <em>cara do seu negócio</em>.</h1>
+      <p class="lead">Eu sou o Juliatti. Crio do zero sites e sistemas para escolas, clínicas, barbearias e outros negócios que querem sair da planilha e aparecer melhor na internet. Você fala direto comigo, do primeiro papo até a entrega.</p>
       <div class="ctas">
-        <a class="btn" href="demos/" data-wf>Ver prévias <span aria-hidden="true">→</span></a>
-        <a class="btn ghost" href="#contato" data-wf>Quero um site</a>
+        <a class="btn" href="demos/">Ver prévias <span aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#contato">Quero um site</a>
       </div>
     </div>
-    <figure class="hero-img" data-wf>
+    <figure class="hero-img">
       <svg class="ring" viewBox="0 0 400 400" aria-hidden="true">
         <circle cx="200" cy="200" r="190" class="r1"/>
         <circle cx="200" cy="200" r="168" class="r2"/>
         <path d="M200 10a190 190 0 0 1 164 95" class="arc"/>
       </svg>
-      <img src="img/juliatti.jpg" alt="Juliatti, fundador da Scroll House, de camiseta preta e braços cruzados" width="900" height="1200" fetchpriority="high">
+      <img src="img/juliatti.jpg" alt="Juliatti, fundador da Scroll House, de camiseta preta e braços cruzados" width="900" height="1200" fetchpriority="high" onload="this.classList.add('ok')">
       <span class="tag t1"><i></i>Atendimento direto</span>
       <span class="tag t2"><i></i>Feito do zero</span>
       <span class="tag t3"><i></i>Manutenção mensal</span>
@@ -214,6 +209,5 @@ try { if (!sessionStorage.getItem('sh-intro') && innerWidth >= 900 && matchMedia
 </a>
 
 <script src="main.js"></script>
-<script src="intro.js"></script>
 </body>
 </html>
