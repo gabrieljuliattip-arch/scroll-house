@@ -125,17 +125,100 @@
       <g class="carrinho" style="offset-path:path('${CAMINHO}')"><rect x="-33" y="-15" width="68" height="36" rx="11" fill="#000" opacity=".28"/><rect class="f1" x="-34" y="-18" width="68" height="36" rx="11"/><path d="M8-14q10 14 0 28l-9-3v-22zM-24-12q-4 12 0 24l8-3v-18z" fill="#101820"/><rect x="-13" y="-8" width="11" height="16" rx="2" fill="#fff"/><path d="M31-14v7M31 7v7" stroke="#ffe9a8" stroke-width="4" stroke-linecap="round"/></g>
       ${[[58, 226], [372, 312]].map(([x, y], i) => i ? `<path d="M${x} ${y}v52" class="haste"/><path class="f2" d="M${x} ${y - 32}l32 32-32 32-32-32z"/><path d="M${x - 6} ${y + 14}v-18q0-8 8-8h6m-6-7 8 7-8 7" fill="none" stroke="#101820" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>` : `<path d="M${x} ${y}v58" class="haste"/><path fill="#d92d2d" stroke="#fff" stroke-width="3" d="M${x - 13} ${y - 32}h26l19 19v26l-19 19h-26l-19-19v-26z"/><text x="${x}" y="${y + 6}" fill="#fff" font-size="17" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">PARE</text>`).join('')}</g>`);
 
-  /* ---------- tatuagem: folha de desenhos sendo riscada ---------- */
-  const flash = () => {
-    const t = d => `<path pathLength="1" d="${d}"/>`;
-    const adaga = ['M100 14l9 9-9 9-9-9zM94 32h12v44H94zM94 42h12M94 52h12M94 62h12', 'M62 78q38-10 76 0v12q-38-10-76 0zM62 84q-12-2-12 8M138 84q12-2 12 8', 'M86 88l14 146 14-146M100 92v122', 'M100 128q38 0 40 26t-40 24q-36 4-34 24t34 16'];
-    const lua = ['M128 44a62 62 0 1 0 22 92 50 50 0 1 1-22-92z', 'M146 62v26M133 75h26M168 104v14M161 111h14M120 82v10M115 87h10', 'M72 66q-12 20-8 44M84 60q-16 26-10 58M60 82q-4 12-2 22', 'M100 172v44M76 166l-14 34M124 166l14 34M100 224l5 7-5 7-5-7z'];
-    const ramo = ['M100 236C96 170 108 100 100 22', ...[[212, 1], [184, -1], [156, 1], [128, -1], [100, 1], [72, -1]].map(([y, s]) => `M101 ${y}q${14 * s}-38 ${50 * s}-42q${-4 * s} 36 ${-50 * s} 42q${20 * s}-18 ${38 * s}-34`), 'M100 22q-14-10 0-20q14 10 0 20z'];
-    const olhoT = ['M24 124q76-72 152 0q-76 72-152 0z', 'M100 92a32 32 0 1 0 .1 0zM100 110a14 14 0 1 0 .1 0z', 'M100 74V34M66 82L48 48M134 82l18-34M40 96L18 74M160 96l22-22', 'M100 170v30M78 166l-8 22M122 166l8 22M100 208q-10 14 0 20q10-6 0-20z'];
-    const q = [[adaga, 0, 0], [lua, 208, 0], [olhoT, 0, 262], [ramo, 208, 262]];
-    return svg(440, 550, `<rect class="papel borda" x="1" y="1" width="438" height="548" rx="6"/><path class="risco" d="M220 26v498M26 275h388"/>
-      ${q.map(([d, x, y], i) => `<g class="desenho" style="--i:${i}" transform="translate(${x + 14} ${y + 16})">${d.map(t).join('')}</g>`).join('')}`);
+  /* ---------- tatuagem: a máquina cobre o decalque com tinta; com o mouse, o visitante pega a máquina e desenha ---------- */
+  /* papel de 160 × 226 (mm). Traço = [classe, d]: '' contorno · 'fino' · 'cor' cor da marca · 'pt' pontilhismo. O preenchimento branco esconde o que está atrás (o papel multiplica) */
+  const TATUS = () => {
+    const f = n1, P = p => `${f(p[0])} ${f(p[1])}`;
+    const curva = (p, fecha) => { const n = p.length, g = k => fecha ? p[(k + n) % n] : p[Math.max(0, Math.min(n - 1, k))]; let s = 'M' + P(p[0]);
+      for (let i = 0; i < (fecha ? n : n - 1); i++) { const a = g(i - 1), b = g(i), c = g(i + 1), d = g(i + 2); s += `C${P([b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6])} ${P([c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6])} ${P(c)}`; } return s + (fecha ? 'z' : ''); };
+    const reta = (...p) => 'M' + p.map(P).join('L'), bola = (x, y, r) => `M${f(x + r)} ${f(y)}a${r} ${r} 0 1 1 0-.1z`;
+    const pontos = l => l.map(p => `M${P(p)}h0`).join('');
+    const gira = (x, y, a, k = 1) => ([u, v]) => [x + k * (u * Math.cos(a) - v * Math.sin(a)), y + k * (u * Math.sin(a) + v * Math.cos(a))];
+
+    const folha = (x, y, a, k) => { const g = gira(x, y, a, k), r = sorte(7 + Math.round(x)), t = [['', curva([[0, 0], [8, -7], [19, -9], [30, -5], [40, 1], [29, 7], [17, 9], [7, 6]].map(g), 1)], ['fino', curva([[0, 0], [14, -.6], [27, .6], [36, 1]].map(g))]];
+      t.push(['fino', [8, 14, 20, 26].map(u => reta(g([u, -.4]), g([u + 5, -5.6 + u * .06])) + reta(g([u, -.2]), g([u + 5, 5.4 - u * .06]))).join('')]); t.push(['pt', pontos(vezesL(34, () => { const u = 3 + r() ** 1.5 * 28; return g([u, r() * 5 * (1 - u / 44)]); }))]); return t; };
+    const vezesL = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
+    const rosa = (cx, cy, k) => { const r = sorte(23), t = [];
+      [[33, 6, .1, 1], [24.5, 5, .55, 1], [17, 5, .1, 1.05], [10.5, 4, .5, 1.1]].forEach(([R, n, o, w], q) => {
+        const pt = [];
+        for (let i = 0; i < n; i++) { const a = o + i / n * Math.PI * 2, l = Math.PI / n * 1.22 * w, z = R * (.95 + r() * .1), g = (e, m) => [cx + k * m * z * Math.cos(a + e * l), cy + k * m * z * Math.sin(a + e * l)];
+          t.push([q === 1 || q === 3 ? 'cor cheia' : '', curva([g(-.55, .35), g(-.98, .72), g(-.72, .97), g(-.25, 1.02), g(.06, .96), g(.4, 1.03), g(.82, .95), g(1, .7), g(.55, .35)], 1)]);
+          t.push(['fino', curva([g(-.8, .78), g(-.52, .89), g(-.1, .9), g(.1, .87), g(.42, .91), g(.7, .85), g(.84, .72)])]);
+          for (let j = 0; j < 26 - q * 5; j++) pt.push(g((r() - .5) * 1.5, .62 + (r() ** 1.8) * .26)); }
+        t.push(['pt', pontos(pt)]); });
+      t.push(['', curva(vezesL(17, i => { const a = i * .72, m = 5.6 * k * (1 - i / 18); return [cx + m * Math.cos(a), cy + m * Math.sin(a)]; }))]); return t; };
+
+    /* rosa e adaga */
+    const X = 80, m = l => l.concat(l.slice().reverse().map(([x, y]) => [-x, y])).map(([x, y]) => [X + x, y]);
+    const adaga = [['', reta(...m([[7, 128], [6.4, 176], [0, 202]])) + 'z'], ['fino', reta([X, 130], [X, 194])], ['pt', pontos((r => vezesL(90, () => [X + 1 + r() ** 1.4 * 4.4, 130 + r() * 52]))(sorte(5)))],
+      ['', curva(m([[4.6, 34], [5.6, 44], [4.6, 54], [4.8, 63]]), 1)], ['cor', [38, 43, 48, 53, 58].map(y => reta([X - 5, y + 2.4], [X + 5, y - 1.4])).join('')], ['cor cheia', bola(X, 28, 5.4)], ['fino', bola(X, 28, 2.6)],
+      ['', curva([[-27, 62], [-22, 66], [-10, 64.6], [0, 65.4], [10, 64.6], [22, 66], [27, 62], [26, 70], [13, 72], [0, 73.4], [-13, 72], [-26, 70]].map(([x, y]) => [X + x, y]), 1)], ['fino', bola(X, 69, 2)], ['', bola(X - 28.6, 63.4, 2.9)], ['', bola(X + 28.6, 63.4, 2.9)]];
+    const d1 = [...adaga, ...folha(62, 126, 2.62, 1.02), ...folha(98, 126, .5, 1.02), ...folha(58, 92, 3.55, .86), ...folha(102, 92, -.42, .86), ...rosa(X, 106, .98)];
+
+    /* mariposa */
+    const lado = (l, s) => l.map(([x, y]) => [X + s * x, y + 14]), dois = (c, l, z) => [1, -1].map(s => [c, curva(lado(l, s), z)]), r2 = sorte(41);
+    const d2 = [...dois('', [[6, 96], [20, 100], [40, 102], [50, 112], [52, 126], [45, 139], [39, 156], [33, 146], [25, 134], [14, 122], [7, 110]], 1), ...dois('fino', [[44, 110], [46, 124], [38, 138], [28, 128], [18, 116]]),
+      ...[1, -1].map(s => ['pt', pontos(vezesL(110, () => { const u = r2(), v = r2() ** 1.6; return lado([[8 + u * 30 * (1 - v * .3), 101 + u * 8 + v * 24 * u]], s)[0]; }))]), ...[1, -1].map(s => ['cor cheia', bola(X + s * 34, 131, 5)]),
+      ...dois('', [[5, 82], [18, 66], [38, 52], [58, 46], [66, 49], [62, 62], [59, 78], [52, 93], [40, 101], [22, 102], [6, 97]], 1), ...dois('fino', [[59, 52], [55, 66], [51, 80], [44, 91], [30, 96]]), ...dois('fino', [[52, 53], [48, 66], [44, 78], [36, 88], [24, 92]]),
+      ...[1, -1].map(s => ['fino', [[40, 56], [47, 68], [43, 82], [30, 91]].map(p => curva(lado([[6, 88], [20, 82 + (p[1] - 82) * .3], p], s))).join('')]),
+      ...[1, -1].flatMap(s => [['pt', pontos(vezesL(150, () => { const u = r2() ** 1.5, v = r2(); return lado([[7 + u * 38, 86 - u * 22 + v * (8 + u * 22)]], s)[0]; }))], ['cor cheia', bola(X + s * 35, 86, 7.4)], ['', bola(X + s * 35, 86, 3.6)], ['pt', pontos(vezesL(26, i => { const a = i / 26 * 6.283; return [X + s * 35 + 9.8 * Math.cos(a), 86 + 9.8 * Math.sin(a)]; }))]]),
+      ['', curva([[0, 72], [5, 75], [6, 83], [7.4, 92], [6.6, 102], [7, 114], [4.6, 128], [0, 138], [-4.6, 128], [-7, 114], [-6.6, 102], [-7.4, 92], [-6, 83], [-5, 75]].map(([x, y]) => [X + x, y + 14]), 1)],
+      ['cor', [103, 109, 115, 121, 127].map(y => curva(lado([[-6.2 + (y - 103) * .09, y], [0, y + 2.6], [6.2 - (y - 103) * .09, y]], 1))).join('')], ['fino', vezesL(11, i => reta([X - 6 + i * 1.2, 104 + Math.abs(i - 5) * -.5], [X - 7 + i * 1.4, 110 - Math.abs(i - 5) * .8])).join('')],
+      ...dois('', [[2, 73], [8, 62], [18, 53], [29, 50]]), ...[1, -1].map(s => ['fino', vezesL(9, i => { const u = i / 8, x = 6 + u * 21, y = 65 - u * 15 + u * u * 1.5; return curva(lado([[x, y], [x + 2.4, y - 4.6 + u]], s)) + curva(lado([[x, y], [x + 4, y + 2.6]], s)); }).join('')]),
+      ['', 'M85.8 32.4a11 11 0 1 0 0 18.8 12.6 12.6 0 0 1 0-18.8z'], ['pt', pontos(vezesL(40, () => { const a = 1.9 + r2() * 2.5, q = 8 + r2() * 2.4; return [80 + q * Math.cos(a), 41.8 + q * Math.sin(a)]; }))],
+      ['fino', reta([X, 160], [X, 178]) + reta([X - 9, 164], [X - 9, 172]) + reta([X + 9, 164], [X + 9, 172])], ['cor cheia', `M${X} 180l5 8-5 9-5-9z`], ['', bola(X - 9, 175, 1.8)], ['', bola(X + 9, 175, 1.8)]];
+
+    /* serpente */
+    const eixo = [[40, 186], [56, 197], [84, 199], [108, 188], [110, 169], [90, 158], [64, 150], [48, 134], [56, 114], [82, 106], [106, 94], [108, 72], [90, 60], [74, 60]], C = [];
+    for (let i = 0; i < eixo.length - 1; i++) for (let j = 0; j < 14; j++) { const g = k => eixo[Math.max(0, Math.min(eixo.length - 1, k))], [a, b, c, d] = [g(i - 1), g(i), g(i + 1), g(i + 2)], u = j / 14; C.push([0, 1].map(q => .5 * (2 * b[q] + (c[q] - a[q]) * u + (2 * a[q] - 5 * b[q] + 4 * c[q] - d[q]) * u * u + (3 * b[q] - a[q] - 3 * c[q] + d[q]) * u ** 3))); }
+    const N = C.length, larg = i => { const u = i / (N - 1); return Math.min(1, u * 3.2) ** .8 * 9.4 * (u > .82 ? 1 - (u - .82) * 1.9 : 1) + .2; };
+    const no = (i, e) => { const a = C[Math.max(0, Math.floor(i) - 1)], b = C[Math.min(N - 1, Math.floor(i) + 1)], c = C[Math.min(N - 1, Math.floor(i))], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, w = larg(i) * e; return [c[0] - (b[1] - a[1]) / l * w, c[1] + (b[0] - a[0]) / l * w]; };
+    const passo = vezesL(Math.floor(N / 7) + 1, i => Math.min(N - 1, i * 7)), corpo = curva([...passo.map(i => no(i, 1)), ...passo.slice().reverse().map(i => no(i, -1))], 1), r3 = sorte(77), cab = gira(75, 60, Math.PI - .1, .92);
+    const flor = (x, y, k, a) => [...vezesL(5, i => ['', curva([[2, 0], [7, -4.6], [12, -3.4], [12.6, 0], [12, 3.4], [7, 4.6]].map(gira(x, y, a + i * 1.2566, k)), 1)]), ['fino', vezesL(5, i => { const g = gira(x, y, a + i * 1.2566, k); return reta(g([3, 0]), g([8, 0])); }).join('')], ['cor cheia', bola(x, y, f(2.9 * k))]];
+    const d3 = [...folha(124, 132, -1.0, .62), ...folha(121, 138, .55, .56), ...flor(118, 136, 1.12, .3), ...folha(33, 100, 3.5, .56), ...folha(36, 92, -2.0, .6), ...flor(37, 104, 1.15, 0), ...flor(56, 173, .74, .5),
+      ['', corpo], ['fino', curva(passo.slice(2).map(i => no(i, .42)))], ['fino', vezesL(56, i => { const k = 12 + i * 3; return k < N - 4 ? curva([no(k, .42), no(k + .9, .74), no(k, .97)]) : ''; }).join('')],
+      ['cor cheia', vezesL(19, i => { const k = 24 + i * 8; return k < N - 12 ? reta(no(k - 3, -.3), no(k, -.86), no(k + 3, -.3), no(k, .24)) + 'z' : ''; }).join('')], ['pt', pontos(vezesL(330, () => no(8 + r3() * (N - 12), -.96 + r3() ** 2 * .6)))],
+      ['', curva([[-3, -6.4], [5, -9.6], [14, -9], [23, -5], [28, -.6], [27, 3], [20, 6.6], [11, 8.8], [3, 8.4], [-3, 6.4]].map(cab), 1)], ['fino', curva([[27.4, 1.6], [20, 2.4], [12, 4.8], [6, 4.4]].map(cab))], ['cor cheia', curva([[11, -4.6], [15, -5.4], [18.4, -3], [15, -1.8]].map(cab), 1)], ['fino', reta(...[[14.6, -5], [15.2, -2]].map(cab)) + reta(...[[24.4, -2.2], [25.2, -1.6]].map(cab))],
+      ['pt', pontos(vezesL(46, () => cab([-1 + r3() * 13, -8 + r3() ** 1.6 * 7])))], ['cor', curva([[28, 1], [34, 2.6], [38, .4], [43, 2]].map(cab)) + curva([[38, .4], [42, -3.4]].map(cab))],
+      ['fino', [[126, 60], [30, 150], [132, 104], [56, 38], [104, 40]].map(([x, y]) => reta([x, y - 3.4], [x, y + 3.4]) + reta([x - 3.4, y], [x + 3.4, y])).join('')]];
+    return [d1, d2, d3];
   };
+  const MESA = [3.9049, -0.1348, 0.1296, 3.5056, 102.0003, 173.4018], PONTA = [382.3, 648.4];      /* papel (mm) → cena de 1100 × 1144, e onde a agulha está no render (medidas.json) */
+  const trilha = d => d.map(([c, p]) => `<path class="${c}" d="${p}"/>`).join('');
+  const flash = () => `<div class="gin cena-t">${cam('tatuagem', 'mesa', 1100, 1144)}<i class="tinta t-mes"></i>
+      ${svg(1100, 1144, `<g transform="matrix(${MESA})"><g class="tatu">${trilha(TATUS()[0])}</g><path class="livre"/><text class="dica" x="80" y="219"><tspan class="d-mouse">segure o clique e desenhe</tspan><tspan class="d-dedo">toque para trocar o desenho</tspan></text></g>`)}
+      <div class="maq">${cam('tatuagem', 'maquina', 1100, 1144)}<i class="tinta t-maq"></i></div></div>`;
+  function ligaFlash(el) {
+    const g = el.querySelector('.gin'), tatu = g.querySelector('.tatu'), livre = g.querySelector('.livre'), maq = g.querySelector('.maq'), T = TATUS(), [a, b, c, d, e, f] = MESA, det = a * d - b * c, FIM = [152, 176];
+    const poe = (x, y, alto) => { maq.style.transform = `translate3d(${((a * x + c * y + e - PONTA[0]) / 11).toFixed(3)}%,${((b * x + d * y + f - PONTA[1]) / 11.44 - alto).toFixed(3)}%,0)`; };
+    poe(...FIM, 0); if (calmo()) return;
+    const decalque = tatu.cloneNode(); decalque.setAttribute('class', 'decalque'); tatu.after(decalque);
+    let n = 0, L = [], i = 0, s = 0, fase = 'risca', t0 = 0, ate = 0, x = FIM[0], y = FIM[1], de = null, m = null, preso = false, risco = '', np = 0, tu = 0;
+    /* comeca: quanto do desenho já vem pronto */
+    function comeca(k, pronto) {
+      n = k; tatu.innerHTML = decalque.innerHTML = trilha(T[k]); tatu.style.opacity = decalque.style.opacity = ''; livre.setAttribute('d', risco = ''); np = 0;
+      L = [...tatu.children].map(p => { const pt = p.classList.contains('pt'), q = pt ? p.getAttribute('d').slice(1, -2).split('h0M').map(v => v.split(' ').map(Number)) : 0, l = pt ? 34 : p.getTotalLength(); return { p, pt: q, l }; });
+      i = Math.floor(L.length * pronto); s = 0; L.forEach((o, j) => { (j >= i ? o.p : decalque.children[j]).style.visibility = 'hidden'; }); fase = 'pula'; de = null;
+    }
+    const onde = () => { const o = L[i]; if (!o.pt) { const p = o.p.getPointAtLength(Math.min(s, o.l)); return [p.x, p.y]; } const q = o.pt[Math.min(o.pt.length - 1, Math.floor(s / o.l * 14) * Math.floor(o.pt.length / 14))]; return q; };
+    const mostra = o => { const r = Math.min(1, s / o.l); o.p.style.visibility = ''; if (o.pt) o.p.setAttribute('d', o.pt.slice(0, Math.max(1, Math.ceil(r * o.pt.length))).map(p => `M${p[0]} ${p[1]}h0`).join('')); else { o.p.style.strokeDasharray = r < 1 ? `${s} ${o.l + 9}` : ''; o.p.classList.toggle('indo', r < 1); } };
+    const noPapel = ev => { const r = g.getBoundingClientRect(), X = (ev.clientX - r.left) / r.width * 1100 - e, Y = (ev.clientY - r.top) / r.height * 1144 - f; return [(d * X - c * Y) / det, (a * Y - b * X) / det]; };
+    const dentro = p => p[0] > 1 && p[0] < 159 && p[1] > 1 && p[1] < 225;
+    addEventListener('pointermove', ev => { if (ev.pointerType !== 'mouse') return; const p = noPapel(ev);
+      if (dentro(p)) { m = p; ate = performance.now() + (preso ? 6e4 : 900); if (preso && np < 5000) { np++; livre.setAttribute('d', risco += 'L' + p[0].toFixed(1) + ' ' + p[1].toFixed(1)); } } else if (!preso) ate = 0; }, { passive: true });
+    g.addEventListener('pointerdown', ev => { const p = noPapel(ev); if (!dentro(p)) return;
+      if (ev.pointerType === 'mouse') { if (ev.button) return; ev.preventDefault(); preso = true; m = p; ate = performance.now() + 6e4; livre.setAttribute('d', risco += `M${p[0].toFixed(1)} ${p[1].toFixed(1)}h0`); } });
+    addEventListener('pointerup', () => { if (preso) { preso = false; ate = performance.now() + 2500; } });
+    g.addEventListener('click', ev => { if (ev.pointerType !== 'mouse' && fase !== 'some' && dentro(noPapel(ev))) { fase = 'some'; t0 = performance.now() / 1000; } });
+    comeca(0, .62);
+    roda(g, t => { const dt = Math.min(.034, t - tu || .016); tu = t; let alto = 0, treme = 0;
+      if (performance.now() < ate && m) { const k = preso ? 1 : 1 - Math.exp(-dt * 16); x += (m[0] - x) * k; y += (m[1] - y) * k; alto = preso ? 0 : 1; treme = preso ? 1 : 0; de = null; if (fase === 'risca') fase = 'pula'; }
+      else if (fase === 'pula') { if (!de) { const q = onde(); de = [x, y, q[0], q[1], t, .14 + Math.hypot(q[0] - x, q[1] - y) / 420]; } const u = Math.min(1, (t - de[4]) / de[5]), k = u * u * (3 - 2 * u); x = de[0] + (de[2] - de[0]) * k; y = de[1] + (de[3] - de[1]) * k; alto = Math.sin(u * Math.PI) * 1.2; if (u >= 1) { fase = 'risca'; de = null; } }
+      else if (fase === 'risca') { const o = L[i]; s += dt * (o.pt ? 48 : 118); mostra(o); [x, y] = onde(); treme = 1; if (s >= o.l) { s = 0; decalque.children[i].style.visibility = 'hidden'; if (++i >= L.length) { fase = 'volta'; t0 = t; decalque.style.opacity = 0; } else fase = 'pula'; } }
+      else if (fase === 'volta') { const k = 1 - Math.exp(-dt * 4); x += (FIM[0] - x) * k; y += (FIM[1] - y) * k; if (t - t0 > 5.5) { fase = 'some'; t0 = t; } }
+      else if (fase === 'some') { const k = 1 - Math.exp(-dt * 6); x += (FIM[0] - x) * k; y += (FIM[1] - y) * k; tatu.style.opacity = decalque.style.opacity = 0; if (t - t0 > .7) comeca((n + 1) % T.length, 0); }
+      poe(x + (treme ? Math.sin(t * 190) * .22 : 0), y, alto); });
+  }
 
   /* ---------- escola: teclado que toca ---------- */
   const NOTAS = [262, 294, 330, 349, 392, 440, 494], PRETAS = [277, 311, 0, 370, 415, 466];
@@ -157,6 +240,6 @@
     barbearia: { cls: 'poste', html: poste }, beleza: { cls: 'mechas', html: mechas }, oficina: { cls: 'quadro', html: quadro, liga: ligaQuadro },
     'estetica-automotiva': { cls: 'gotas', html: gotas, liga: ligaGotas }, academia: { cls: 'barra-a', html: barra }, otica: { cls: 'tabela', html: tabela, liga: ligaTabela },
     clinica: { cls: 'pulso', html: pulso }, odonto: { cls: 'sorriso', html: sorriso }, veterinaria: { cls: 'bichos', html: bichos, liga: ligaBichos },
-    petshop: { cls: 'bichos banho', html: banho, liga: ligaBichos }, autoescola: { cls: 'percurso', html: percurso }, tatuagem: { cls: 'flash', html: flash }, escola: { cls: 'teclado', html: teclado, liga: ligaTeclado }
+    petshop: { cls: 'bichos banho', html: banho, liga: ligaBichos }, autoescola: { cls: 'percurso', html: percurso }, tatuagem: { cls: 'flash', html: flash, liga: ligaFlash }, escola: { cls: 'teclado', html: teclado, liga: ligaTeclado }
   };
 })();

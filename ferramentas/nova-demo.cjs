@@ -94,6 +94,7 @@ function servidor() {
 /* Abre a página, deixa o kit montar e grava o HTML pronto: o conteúdo aparece mesmo sem JavaScript
    e o kit, no navegador, só liga o comportamento (body data-pronto="1"). */
 async function preRenderizar(pg, porta, pasta) {
+  await pg.emulateMedia({ reducedMotion: 'reduce' });      // grava a página parada: sem isso o quadro da animação vai junto e o HTML sai diferente a cada vez
   await pg.goto(`http://127.0.0.1:${porta}/demos/${pasta}/`, { waitUntil: 'networkidle' });
   const html = await pg.evaluate(() => {
     document.querySelectorAll('.in').forEach(e => e.classList.remove('in'));

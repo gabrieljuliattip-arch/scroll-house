@@ -330,6 +330,7 @@
       .vidro.ok .espera{display:none}
       .aviso{position:absolute;left:50%;bottom:66px;transform:translateX(-50%);padding:10px 16px;border-radius:11px;background:var(--t);color:#0b0d10;font-weight:600;animation:some .2s both;white-space:nowrap}
 
+      @media (max-width:350px){.barra{gap:8px!important;padding-inline:10px!important}.abrir{font-size:12px;letter-spacing:-.01em;padding:0 5px!important;}.abrir svg{display:none}.quero{font-size:11.5px!important}}
       @media (max-width:760px){
         .barra{gap:0;padding-inline:0 14px}.barra .quero{margin-left:10px}.barra .eu{padding-inline:14px 10px}.barra .eu span{display:none}.barra .eu b{display:none}
         .abrir{margin:0;flex:1;justify-content:center;height:40px}
