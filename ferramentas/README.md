@@ -24,11 +24,13 @@ sem mexer na configuração do Cloudflare. (Não use os nomes barbearia, dikebra
 - O gerador abre a página no Chromium, deixa o kit montar e grava o HTML pronto (abre sem JavaScript, rápido no 4G, prévia certa no WhatsApp).
   No navegador, o kit só liga o comportamento (`body data-pronto="1"`). Mudou o kit? Rode o gerador de novo em todas as demos.
 - Abertura sem foto: cada nicho tem a sua ilustração em `_kit/artes.js` (poste, mechas, quadro de ferramentas, piano que toca...), que acompanha a cor escolhida. Com `"fotos"`, entra a foto do negócio.
-- Cenas 3D (academia e barbearia): renderizadas no Blender em camadas (`_kit/<nicho>/*.webp`, com `-p` para o celular); as máscaras `cor` recebem a cor da marca ao vivo. Pra mudar forma ou material: `pip install bpy pillow numpy` e
+- Cenas 3D (academia, barbearia e ótica): renderizadas no Blender em camadas (`_kit/<nicho>/*.webp`, com `-p` para o celular); as máscaras `cor` recebem a cor da marca ao vivo. Pra mudar forma ou material: `pip install bpy pillow numpy` e
      python ferramentas/arte-academia.py R 1400 110 <fonte.otf> barra0,barra1,labio0,rack0,rack1,forma     (uns 10 min)
      python ferramentas/arte-barbearia.py R/escuro 1180 80 escuro   e   R/claro 1180 80 claro              (uns 5 min cada)
+     python ferramentas/arte-otica.py R 1180 90 mesa,forma   e   R 1180 110 oculos0,oculos1,lente          (uns 5 min)
      python ferramentas/arte-camadas.py R site/demos/_kit/<nicho> <nicho>
   `cena3d.py` tem as peças comuns (materiais, torno, luz, câmera). A barbearia tem dois postes: preto com globo aceso no fundo escuro e cromado no claro; as listras são SVG e giram no site.
+  Em andamento: `arte-estetica.py R 1180 90` (roda e lataria com gotas da estética automotiva) já renderiza, mas ainda não entrou no site.
 - Recursos interativos (`_kit/widgets.js`, campo `widget` do nicho): `agenda` (barbearia, beleza, pet shop; use `"equipe": [...]` e `"fechado": [0,1]`),
   `configurador` com antes/depois no scroll (estética automotiva), `triagem` (clínica, odonto, oficina, veterinária). Os outros nichos usam o formulário simples.
 - Selo fixo "Modelo demonstrativo — Scroll House" em todas (desliga com `"previa": false`).

@@ -31,3 +31,16 @@ if __name__ == '__main__' and N == 'barbearia':       # renders em <E>escuro/ e 
         salva(sombra(k0, f, topo=.62), f'{e}', 82)
         r = np.zeros_like(v); r[..., :3] = 1; r[..., 3] = (v[..., :3].mean(-1) - (k[..., :3].mean(-1) * k[..., 3]) * (1 - c)).clip(0, 1) * t * 1.1; r[..., 3][r[..., 3] < .02] = 0; salva(r, f'{e}-reflexo', 60)
         if e == 'claro': salva(tinta(k, w, f), 'cor', 60); m = np.zeros_like(v); m[..., 3] = c; salva(m, 'vidro', 60)
+if __name__ == '__main__' and N == 'otica':
+    from PIL import ImageFilter
+    borra = lambda a, r: np.asarray(Image.fromarray((a.clip(0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(r))).astype(np.float32) / 255
+    k, f = L('mesa'), L('forma')[..., 3]; salva(sombra(k, f, topo=.74, forca=.55), 'mesa', 82)
+    k, w, l = L('oculos0'), L('oculos1'), L('lente')[..., 3]; t = k.shape[1]
+    liso = lambda a: a * (1 - l) + borra(a * l, 3) / np.maximum(borra(l, 3), .05) * l       # tira o granulado do reflexo na lente
+    c = tinta(k, w, None, 1.3); c[..., 3] *= 1 - l; arm = k[..., 3] * (1 - l); k = k.copy(); al = liso(k[..., 3]); prem = np.stack([liso(k[..., i] * k[..., 3]) for i in range(3)], -1)
+    k[..., :3] = np.where(al[..., None] > .004, prem / np.maximum(al[..., None], .004), 0); k[..., 3] = al
+    m = np.zeros_like(k); m[..., 3] = l; s = np.zeros_like(k); dy = int(t * .030); d = np.zeros_like(arm); d[dy:] = arm[:-dy]; yy = (np.arange(len(d)) / len(d))[:, None]; s[..., 3] = borra(d, t * .014) * .42 * ((1 - yy) / .10).clip(0, 1)
+    def par(a, n, q):
+        im = Image.fromarray((a.clip(0, 1) * 255 + .5).astype(np.uint8), 'RGBA')
+        for z, g in (('', 640), ('-p', 340)): i = im.resize((g, round(im.height * g / im.width)), Image.LANCZOS); i.save(f'{S}/{n}{z}.webp', quality=q, alpha_quality=88, method=6); print(n + z, i.size, os.path.getsize(f'{S}/{n}{z}.webp') // 1024, 'KB')
+    par(k, 'oculos', 84); par(c, 'cor', 60); par(m, 'lente', 60); par(s, 'sombra', 50)

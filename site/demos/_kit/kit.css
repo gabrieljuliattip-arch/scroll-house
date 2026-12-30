@@ -114,11 +114,19 @@ html[data-tema=claro] .quadro .sobre-acc{fill:#fff}
 .t-sup{--m:url(academia/suporte-cor.webp)}.t-bar{--m:url(academia/barra-cor.webp)}
 .barra-sobe{animation:levanta 5.2s cubic-bezier(.5,0,.3,1) infinite;will-change:transform}
 @keyframes levanta{0%,22%,100%{transform:none}50%,62%{transform:translateY(-11%)}}
-/* ótica */
-.tabela text{text-anchor:middle;font-family:'Archivo',Arial,sans-serif;font-weight:700;fill:var(--ink)}
+/* ótica: --x e --y movem os óculos; o papel nítido dentro da lente anda ao contrário e fica parado */
+.cena-o{--ar:.8929;--x:23;--y:24;container-type:inline-size;width:min(112%,calc(min(72svh,700px)*var(--ar)))}
+.quadro-l{position:absolute;left:20.25cqw;top:9.56cqw;width:59.5cqw;height:70.2cqw}
+.borrado{filter:blur(1.1cqw);opacity:.62}
+.papel-l{background:linear-gradient(#f4f5f7,#eceef1)}
+.tabela text{text-anchor:middle;font-family:'Archivo',Arial,sans-serif;font-weight:700;fill:#14181f}
 .tabela .marca{stroke:var(--acc);stroke-width:7}
-.armacao{fill:color-mix(in srgb,var(--acc) 7%,transparent);stroke:var(--acc);stroke-width:10;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 14px 14px color-mix(in srgb,var(--ink) 22%,transparent))}
-.armacao .brilho{stroke:#fff;stroke-width:5;opacity:.8}
+.oculos{position:absolute;left:0;top:0;width:48.8cqw;height:25.4cqw;transform:translate(calc(var(--x)*1cqw),calc(var(--y)*1cqw));isolation:isolate;will-change:transform}
+.o-lente,.o-sombra{position:absolute;inset:0}
+.o-lente{overflow:hidden;-webkit-mask:url(otica/lente.webp) 0 0/100% 100% no-repeat;mask:url(otica/lente.webp) 0 0/100% 100% no-repeat}
+.o-sombra{background:url(otica/sombra-p.webp) 0 0/100% 100% no-repeat}
+.volta{position:absolute;left:0;top:0;transform:translate(calc(var(--x)*-1cqw),calc(var(--y)*-1cqw));will-change:transform}
+.t-ocu{--m:url(otica/cor.webp)}
 /* clínica */
 .pulso .cruz2{fill:color-mix(in srgb,var(--acc2) 30%,transparent)}
 .onda{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.onda.fora{stroke:none}.onda.leve{stroke:#fff;opacity:.25}
@@ -171,6 +179,7 @@ html[data-tema=claro] .quadro .sobre-acc{fill:#fff}
   .hero-arte svg{width:auto;max-width:100%;height:min(40svh,320px)}
   .gin{width:min(100%,calc(min(40svh,330px)*var(--ar)))}
   .t-sup{--m:url(academia/suporte-cor-p.webp)}.t-bar{--m:url(academia/barra-cor-p.webp)}.t-cena{--m:url(barbearia/cor-p.webp)}
+  .cena-o{width:min(108%,calc(min(46svh,390px)*var(--ar)))}.t-ocu{--m:url(otica/cor-p.webp)}
   .cena-b{width:min(116%,calc(min(44svh,370px)*var(--ar)));margin:-14px 0 -10px;--cb:url(barbearia/escuro-p.webp);--cr:url(barbearia/escuro-reflexo-p.webp)}html[data-tema=claro] .cena-b{--cb:url(barbearia/claro-p.webp);--cr:url(barbearia/claro-reflexo-p.webp)}
   .hero-foto{aspect-ratio:4/3}
   .hero-vis:has(.hero-foto){max-width:none;width:100%;order:0}

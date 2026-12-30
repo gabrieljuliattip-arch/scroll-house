@@ -74,23 +74,18 @@
   const barra = () => { const c = n => cam('academia', n, 1100, 1116);
     return `<div class="gin">${c('suporte')}<i class="tinta t-sup"></i><div class="barra-sobe">${c('barra')}<i class="tinta t-bar"></i></div>${c('gancho')}</div>`; };
 
-  /* ---------- ótica: a tabela só fica nítida atrás da lente ---------- */
+  /* ---------- ótica: a tabela só fica nítida atrás da lente; os óculos seguem o mouse ---------- */
   const tabela = () => {
     const linhas = [['V E R', 118, 140], ['B E M', 88, 246], ['D E', 66, 328], ['N O V O', 44, 392], ['D O\u00a0\u00a0\u00a0S E U\u00a0\u00a0\u00a0J E I T O', 24, 436]];
-    const texto = linhas.map(([t, s, y]) => `<text x="220" y="${y}" font-size="${s}">${t}</text>`).join('') + '<path d="M60 462h320" class="marca"/>';
-    const lente = 'M0 26Q0 0 28 0h96q28 0 28 26v40q0 48-60 48H64Q0 114 0 66z';
-    return svg(440, 520, `<defs><filter id="ar-borra" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
-        <clipPath id="ar-lentes"><path class="mv" d="${lente}M192 26Q192 0 220 0h96q28 0 28 26v40q0 48-64 48h-28q-60 0-60-48z"/></clipPath></defs>
-      <rect class="papel borda" x="1" y="1" width="438" height="518" rx="18"/><g class="letras" filter="url(#ar-borra)" opacity=".75">${texto}</g>
-      <g clip-path="url(#ar-lentes)"><rect class="papel" width="440" height="520"/><g class="letras">${texto}</g></g>
-      <g class="mv armacao"><path d="${lente}M192 26Q192 0 220 0h96q28 0 28 26v40q0 48-64 48h-28q-60 0-60-48z"/><path d="M152 34q20-16 40 0M0 22l-18-6M344 22l18-6"/><path d="M22 34l22-18M214 34l22-18" class="brilho"/></g>`);
+    const letras = svg(440, 519, linhas.map(([t, s, y]) => `<text x="220" y="${y}" font-size="${s}">${t}</text>`).join('') + '<path d="M60 462h320" class="marca"/>');
+    return `<div class="gin cena-o">${cam('otica', 'mesa', 1100, 1232)}<div class="quadro-l borrado">${letras}</div>
+      <div class="oculos"><i class="o-sombra"></i><div class="o-lente"><div class="volta"><div class="quadro-l papel-l">${letras}</div></div></div>${cam('otica', 'oculos', 640, 333)}<i class="tinta t-ocu"></i></div></div>`;
   };
   function ligaTabela(el) {
-    const m = el.querySelectorAll('.mv'); let x = 48, y = 175, ax = null, ay = null, ate = 0;
-    const poe = () => m.forEach(e => e.setAttribute('transform', `translate(${n1(x)} ${n1(y)})`));
-    poe(); if (calmo()) return;
-    mouse(el, (px, py) => { if (px > -.15 && px < 1.15 && py > -.1 && py < 1.1) { ax = Math.min(84, Math.max(12, px * 440 - 172)); ay = Math.min(385, Math.max(20, py * 520 - 57)); ate = performance.now() / 1000 + 2.5; } });
-    roda(el, t => { const livre = t > ate; x += ((livre ? 48 + Math.sin(t * .7) * 26 : ax) - x) * .07; y += ((livre ? 215 - Math.cos(t * .45) * 165 : ay) - y) * .07; poe(); });
+    const g = el.querySelector('.gin'); let x = 23, y = 24, ax = 0, ay = 0, ate = 0;      /* em % da largura da cena */
+    if (calmo()) return;
+    mouse(g, (px, py) => { if (px > -.15 && px < 1.15 && py > -.1 && py < 1.1) { ax = Math.min(38, Math.max(13, px * 100 - 24.4)); ay = Math.min(54, Math.max(5, py * 112 - 14.5)); ate = performance.now() / 1000 + 2.5; } });
+    roda(g, t => { const livre = t > ate; x += ((livre ? 25.6 + Math.sin(t * .7) * 5 : ax) - x) * .07; y += ((livre ? 30 - Math.cos(t * .45) * 22 : ay) - y) * .07; g.style.setProperty('--x', x.toFixed(2)); g.style.setProperty('--y', y.toFixed(2)); });
   }
 
   /* ---------- clínica: o pulso atravessando a cruz ---------- */
