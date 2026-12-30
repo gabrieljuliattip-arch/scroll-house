@@ -257,7 +257,7 @@
       [hidden]{display:none!important}
 
       .barra{position:absolute;inset:auto 0 0;height:54px;display:flex;align-items:center;gap:16px;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));background:#0b0d10;border-top:1px solid #20262d;pointer-events:auto}
-      .barra .eu{display:flex;align-items:center;gap:10px;color:var(--m);font-size:13px;white-space:nowrap}
+      .barra .eu{display:flex;align-items:center;gap:10px;height:44px;color:var(--m);font-size:13px;white-space:nowrap;text-decoration:none;-webkit-tap-highlight-color:transparent}
       .barra .eu b{color:var(--t);font-weight:600}
       .abrir{display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 16px 0 13px;border-radius:10px;background:var(--v);color:#04130d;font-weight:650;margin-inline:auto;white-space:nowrap;transition:background .2s,transform .2s}
       .abrir:hover{background:#34d399}.abrir:active{transform:scale(.97)}
@@ -331,7 +331,7 @@
       .aviso{position:absolute;left:50%;bottom:66px;transform:translateX(-50%);padding:10px 16px;border-radius:11px;background:var(--t);color:#0b0d10;font-weight:600;animation:some .2s both;white-space:nowrap}
 
       @media (max-width:760px){
-        .barra{gap:10px;padding-inline:14px}.barra .eu span{display:none}.barra .eu b{display:none}
+        .barra{gap:0;padding-inline:0 14px}.barra .quero{margin-left:10px}.barra .eu{padding-inline:14px 10px}.barra .eu span{display:none}.barra .eu b{display:none}
         .abrir{margin:0;flex:1;justify-content:center;height:40px}
         .painel{inset:auto 0 0;width:auto;max-height:none;margin:0;border-radius:18px 18px 0 0;border-width:1px 0 0;padding-bottom:env(safe-area-inset-bottom)}
         .painel.fora{transform:translateY(105%);opacity:1}
@@ -356,7 +356,7 @@
     <div class="raiz">
       <div class="previa" hidden><div class="moldura"><div class="vidro"><div class="espera">Montando a tela…</div></div></div></div>
       <div class="barra" role="region" aria-label="Modelo demonstrativo da Scroll House">
-        <span class="eu">${marca}<span><b>Modelo demonstrativo</b> · Scroll House</span></span>
+        <a class="eu" href="/" aria-label="Scroll House, ir para a página inicial">${marca}<span><b>Modelo demonstrativo</b> · Scroll House</span></a>
         <button type="button" class="abrir" aria-expanded="false">${ic('pincel')}<span>Personalizar este site</span></button>
         <a class="quero" target="_blank" rel="noopener">Quero um assim</a>
       </div>
