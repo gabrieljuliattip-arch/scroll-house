@@ -41,34 +41,31 @@
       <path fill="url(#ar-seda)" class="seda" d="M0 0h420v540H0z"/></g>`);
   };
 
-  /* ---------- oficina: o quadro de ferramentas ---------- */
-  const quadro = () => {
-    const chave = (x, y, h, k, cls) => { const w = 15 * k, r = 27 * k, b = y + h;
-      return `<g class="${cls}" style="transform-origin:${x}px ${y}px"><path fill-rule="evenodd" d="M${n1(x - w / 2)} ${n1(y + r * .86)}
-        A${n1(r)} ${n1(r)} 0 0 1 ${n1(x - r * .62)} ${n1(y - r * .78)}L${n1(x - r * .42)} ${n1(y + r * .06)}L${n1(x)} ${n1(y + r * .3)}L${n1(x + r * .42)} ${n1(y + r * .06)}L${n1(x + r * .62)} ${n1(y - r * .78)}
-        A${n1(r)} ${n1(r)} 0 0 1 ${n1(x + w / 2)} ${n1(y + r * .86)}L${n1(x + w / 2)} ${n1(b - r * .7)}A${n1(r * .84)} ${n1(r * .84)} 0 1 1 ${n1(x - w / 2)} ${n1(b - r * .7)}Z
-        M${n1(x)} ${n1(b - r * .46)}l${n1(r * .4)} ${n1(r * .23)}v${n1(r * .46)}l${n1(-r * .4)} ${n1(r * .23)}l${n1(-r * .4)} ${n1(-r * .23)}v${n1(-r * .46)}z"/></g>`; };
-    const pecas = [[70, 96, 340, 1.35], [158, 96, 296, 1.18], [238, 96, 252, 1.02], [310, 96, 210, .88], [372, 96, 172, .76]];
-    return svg(440, 520, `<path class="fc borda" d="M16 1h408a15 15 0 0 1 15 15v488a15 15 0 0 1-15 15H16a15 15 0 0 1-15-15V16A15 15 0 0 1 16 1z"/>
-      ${vezes(12, l => vezes(11, c => `<circle class="furo" cx="${30 + c * 38}" cy="${30 + l * 42}" r="2.6"/>`))}
-      ${pecas.map(([x, y, h, k], i) => i === 2 ? chave(x, y, h, k, 'vaga') : chave(x + 5, y + 8, h, k, 'fs') + chave(x, y, h, k, 'metal chave c' + i)).join('')}
-      <path class="f1" d="M214 392h196v84H214z"/><g class="sobre-acc"><path d="M232 412h84v8h-84zM232 430h144v6H232zM232 444h120v6H232z"/></g>`);
-  };
+  /* ---------- oficina: painel de ferramentas; as chaves balançam no pino quando o mouse passa e o manômetro responde ---------- */
+  const PINOS = [20.05, 35.96, 50.12, 62.18, 72.58], CORTES = [11, 29.5, 44.5, 57, 68.3, 80];      /* em % da largura: centro de cada pino e divisas entre as chaves */
+  const quadro = () => `<div class="gin cena-f">${cam('oficina', 'painel', 1100, 1298)}<i class="tinta t-ofi"></i>
+      ${PINOS.map((x, i) => { const e = CORTES[i], l = CORTES[i + 1] - e; return `<i class="chave" style="left:${e}%;width:${n1(l)}%;background-size:${n1(1e4 / l)}% 156.25%;background-position:${n1(e / (100 - l) * 100)}% 33.33%;transform-origin:${n1((x - e) / l * 100)}% 6.1%"></i>`; }).join('')}<i class="ponteiro"></i></div>`;
+  function ligaQuadro(el) {
+    const g = el.querySelector('.gin'), ch = [...g.querySelectorAll('.chave')], pt = g.querySelector('.ponteiro'), P = ch.map((_, i) => ({ a: 0, v: 0, w: 5.2 + i * .75 }));
+    let ux = null, ut = 0, t0 = 0, prox = 1.5, bar = 2.3, alvo = 2.3;
+    if (calmo()) return;
+    const bate = (i, f) => { P[i].v += Math.max(-60, Math.min(60, f)); };
+    mouse(g, (px, py) => { const t = performance.now(); if (ux !== null && t - ut < 120 && py > .1 && py < .75) PINOS.forEach((x, i) => { if ((ux * 100 - x) * (px * 100 - x) <= 0 && ux !== px) bate(i, (ux - px) / Math.max(8, t - ut) * 9000); }); ux = px; ut = t; });
+    g.addEventListener('pointerdown', e => { const r = g.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height; if (y > .56 && x > 60) { alvo = 6.8; return; } const i = CORTES.findIndex((c, k) => x >= c && x < CORTES[k + 1]); if (i >= 0) bate(i, 55); });
+    roda(g, t => { const d = Math.min(.034, t - t0 || .016); t0 = t;
+      if (t > prox) { bate(Math.random() * 5 | 0, Math.random() < .5 ? 14 : -14); prox = t + 2.2 + Math.random() * 2; }
+      P.forEach((p, i) => { p.v += (-p.w * p.w * p.a - 1.1 * p.v) * d; p.a = Math.max(-9, Math.min(9, p.a + p.v * d)); ch[i].style.transform = `rotate(${p.a.toFixed(2)}deg)`; });
+      alvo += (2.3 - alvo) * d * .9; bar += (alvo + Math.sin(t * 2.1) * .12 - bar) * d * 7; pt.style.transform = `rotate(${(-135 + bar * 33.75).toFixed(1)}deg)`; });
+  }
 
   /* ---------- estética automotiva: água na pintura vitrificada ---------- */
-  const gotas = () => {
-    const r = sorte(29), g = [];
-    for (let i = 0; i < 900 && g.length < 92; i++) { const t = r() < .16 ? 13 + r() * 12 : 3 + r() * 7, x = r() * 440, y = r() * 520; if (g.every(o => Math.hypot(o[0] - x, o[1] - y) > o[2] + t + 3)) g.push([x, y, t]); }
-    const gota = ([x, y, t], c) => `<g class="${c || ''}"><ellipse cx="${n1(x)}" cy="${n1(y + t * .35)}" rx="${n1(t * .98)}" ry="${n1(t * 1.08)}" fill="#000" opacity=".28"/><ellipse cx="${n1(x)}" cy="${n1(y)}" rx="${n1(t)}" ry="${n1(t * 1.08)}" fill="url(#ar-gota)"/><ellipse cx="${n1(x - t * .3)}" cy="${n1(y - t * .42)}" rx="${n1(t * .26)}" ry="${n1(t * .17)}" fill="#fff" opacity=".95"/></g>`;
-    return svg(440, 520, `<defs><clipPath id="ar-capo"><rect width="440" height="520" rx="26"/></clipPath>
-        <linearGradient id="ar-pint" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" class="p1"/><stop offset=".45" class="p2"/><stop offset="1" class="p3"/></linearGradient>
-        <linearGradient id="ar-gota" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".6" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".72"/></linearGradient>
-        <linearGradient id="ar-luz"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-      <g clip-path="url(#ar-capo)"><rect width="440" height="520" fill="url(#ar-pint)"/>
-        <path d="M-10 330C120 250 300 210 460 220V-10H-10z" fill="#fff" opacity=".09"/><path d="M-10 332C120 252 300 212 460 222" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/>
-        <rect class="reflexo" x="-240" y="-40" width="170" height="620" fill="url(#ar-luz)"/>
-        ${g.map(o => gota(o)).join('')}${[[86, 0, 11], [212, 0, 14], [351, 0, 10]].map((o, i) => gota(o, 'escorre e' + i)).join('')}</g>`);
-  };
+  const gotas = () => `<div class="gin cena-e">${cam('estetica', 'carro', 1100, 1240)}<i class="tinta t-car"></i><i class="luz-e"></i><i class="gota-e"></i><i class="gota-e g2"></i><i class="gota-e g3"></i></div>`;
+  function ligaGotas(el) {
+    const g = el.querySelector('.gin'); let x = -30, ax = 0, ate = 0;      /* a faixa de luz acompanha o mouse; sozinha, passeia pela lataria */
+    if (calmo()) return;
+    mouse(g, (px, py) => { if (px > -.15 && px < 1.15 && py > -.1 && py < 1.1) { ax = px * 100; ate = performance.now() / 1000 + 2.5; } });
+    roda(g, t => { x += ((t > ate ? 50 - Math.cos(t * .55) * 90 : ax) - x) * .06; g.style.setProperty('--x', x.toFixed(2)); });
+  }
 
   /* ---------- academia: a barra sobe no suporte ---------- */
   const barra = () => { const c = n => cam('academia', n, 1100, 1116);
@@ -157,8 +154,8 @@
   }
 
   window.ARTES = {
-    barbearia: { cls: 'poste', html: poste }, beleza: { cls: 'mechas', html: mechas }, oficina: { cls: 'quadro', html: quadro },
-    'estetica-automotiva': { cls: 'gotas', html: gotas }, academia: { cls: 'barra-a', html: barra }, otica: { cls: 'tabela', html: tabela, liga: ligaTabela },
+    barbearia: { cls: 'poste', html: poste }, beleza: { cls: 'mechas', html: mechas }, oficina: { cls: 'quadro', html: quadro, liga: ligaQuadro },
+    'estetica-automotiva': { cls: 'gotas', html: gotas, liga: ligaGotas }, academia: { cls: 'barra-a', html: barra }, otica: { cls: 'tabela', html: tabela, liga: ligaTabela },
     clinica: { cls: 'pulso', html: pulso }, odonto: { cls: 'sorriso', html: sorriso }, veterinaria: { cls: 'bichos', html: bichos, liga: ligaBichos },
     petshop: { cls: 'bichos banho', html: banho, liga: ligaBichos }, autoescola: { cls: 'percurso', html: percurso }, tatuagem: { cls: 'flash', html: flash }, escola: { cls: 'teclado', html: teclado, liga: ligaTeclado }
   };

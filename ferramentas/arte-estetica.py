@@ -5,7 +5,7 @@ from cena3d import *
 import numpy as np
 SAIDA, LX, AM = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); SO = sys.argv[4].split(',') if len(sys.argv) > 4 else None
 FONTE = '/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf'
-pintura = mat('pintura', (0, 0, 0), .34, metal=.45, coat=1, bevel=0, bump=[(2600, .05, .0002)]); pintura.node_tree.nodes['Principled BSDF'].inputs['Coat Roughness'].default_value = .015
+pintura = mat('pintura', (0, 0, 0), .36, metal=.82, coat=1, bevel=0, bump=[(2600, .05, .0002)]); pintura.node_tree.nodes['Principled BSDF'].inputs['Coat Roughness'].default_value = .015
 pinca = mat('pinca', (0, 0, 0), .28, coat=.8)
 liga = mat('liga', (.50, .51, .53), .22, metal=1, bevel=.0015); escuro = mat('escuro', (.05, .052, .056), .35, metal=.8)
 pneu = mat('pneu', (.016, .016, .017), .55, spec=.45, bump=[(500, .15, .0008)], bevel=0); preto = mat('preto', (.004, .004, .004), .8, bevel=0)
@@ -46,7 +46,7 @@ W = vazio((0, .012, 0), (math.pi / 2, 0, 0))
 torno(arco([(.244, -.016), (.250, -.006), (.262, .000), (.266, .0025), (.270, .000), (.288, .005), (.304, .003), (.318, -.008), (.327, -.026), (.3305, -.050), (.331, -.20), (.24, -.21)], .006), pneu, 256, pai=W)
 for r, z in ((.2795, .0032), (.3115, -.0025)): torno([(r - .0012, z - .002), (r - .0008, z + .0012), (r + .0008, z + .0010), (r + .0012, z - .003)], pneu, 256, pai=W)
 for r in range(90):      # sulcos da banda
-    a = 2 * math.pi * r / 90; caixa((.3285 * math.cos(a), .3285 * math.sin(a), -.030), (.010, .0032, .030), preto, 0, (0, 0, a), W)
+    a = 2 * math.pi * r / 90; caixa((.3268 * math.cos(a), .3268 * math.sin(a), -.032), (.010, .0030, .030), preto, 0, (0, 0, a), W)
 torno(arco([(.222, -.20), (.222, -.105), (.229, -.055), (.2325, -.018), (.2345, -.006), (.240, -.001), (.2465, -.002), (.2485, -.008), (.246, -.018)], .0025), liga, 256, pai=W)
 f_ = D.fonts.load(FONTE)
 def escreve(t_, meio, raio, tam):
@@ -84,11 +84,12 @@ def cabe(x, s, r):
     for i in (-1, 0, 1):
         for j in (-1, 0, 1):
             for X, S_, R_ in grade.get((k[0] + i, k[1] + j), ()):
-                if math.hypot(X - x, S_ - s) < (R_ + r) * 1.12: return False
+                if math.hypot(X - x, S_ - s) < (R_ + r) * 1.16: return False
     grade.setdefault(k, []).append((x, s, r)); return True
 t = 0
-while len(G) < 1900 and t < 60000:
-    t += 1; x, s = rnd.uniform(-.50, .56), rnd.uniform(-.14, .92); q = rnd.random(); r = rnd.uniform(.0052, .0088) if q < .10 else rnd.uniform(.0028, .0050) if q < .42 else rnd.uniform(.0011, .0025)
+while len(G) < 5200 and t < 110000:
+    t += 1; x, s = rnd.uniform(-.80, .74), rnd.uniform(-.15, 1.14); q = rnd.random(); r = rnd.uniform(.0070, .0115) if t < 1300 else rnd.uniform(.0038, .0066) if t < 14000 else rnd.uniform(.0014, .0030)
+    if s > .56 and rnd.random() < .45 + .5 * (s - .56): continue      # capô mais limpo
     if math.hypot(x, s) < RA + .008 + r or abs(x - (.395 + .06 * (s - .2) ** 2)) < r + .004 or abs(s - OMB - RO * .95) < r + .004: continue
     if cabe(x, s, r): G.append((x, s, r))
 ico = bmesh.new(); bmesh.ops.create_uvsphere(ico, u_segments=20, v_segments=12, radius=1); base = [q.co.copy() for q in ico.verts]; faces = [[q.index for q in f.verts] for f in ico.faces]; ico.free()
@@ -99,14 +100,14 @@ for x, s, r in G:
     for q in base:
         h = q.z * .74 + .20; V.append(p + tx * q.x * r + ty * (q.y * r * al + desce * r * .12 * (1 - q.z)) + n_ * max(h, -.12) * r * .78)
     F += [[k0 + i for i in f] for f in faces]
-me = D.meshes.new('gotas'); me.from_pydata(V, [], F); me.update(); poe(D.objects.new('gotas', me), agua, 180)
+me = D.meshes.new('gotas'); me.from_pydata(V, [], F); me.update(); og = poe(D.objects.new('gotas', me), agua, 180); og.visible_shadow = False       # sem sombra: a luz chega na pintura por baixo da água
 
 # ---------- estúdio ----------
 piso = mat('piso', (.018, .019, .021), .16, bump=[(9, .10, .004), (160, .12, .0006)], bevel=0, var=.07)
 o = malha('piso', [(-9, -9, -.330), (9, -9, -.330), (9, 9, -.330), (-9, 9, -.330)], [(0, 1, 2, 3)]); poe(o, piso)
 par = mat('parede', (.020, .021, .024), .9, bevel=0); poe(malha('par', [(-9, 3.2, -1), (9, 3.2, -1), (9, 3.2, 6), (-9, 3.2, 6)], [(0, 1, 2, 3)]), par)
 luz((.1, -.9, 2.3), (0, .2, .5), (2.6, .28), 46); luz((.2, .9, 2.2), (0, .3, .5), (2.8, .22), 40, (.95, .98, 1))
-luz((-2.3, -1.3, .9), (0, 0, .15), (.35, 1.5), 34, (1, .985, .96)); luz((2.2, -1.9, .75), (.1, 0, .1), (.16, 1.4), 16, (.93, .97, 1)); luz((-.2, -2.6, .12), (0, 0, 0), (1.6, .10), 5)
+luz((-2.3, -1.3, .9), (0, 0, .15), (.35, 1.5), 25, (1, .985, .96)); luz((2.2, -1.9, .75), (.1, 0, .1), (.16, 1.4), 16, (.93, .97, 1))
 luz((0, 2.6, .6), (0, 3.2, .7), (3.2, .5), 10, (.85, .92, 1))
 mundo(((0, .004), (.46, .012), (.5, .004), (.62, .03), (.8, .015), (1, .05)), .8)
 LY = round(LX * 1.18); camera((.02, 0, .135), 21, 12, 3.6, 142, LX, LY, AM); S.render.film_transparent = False
