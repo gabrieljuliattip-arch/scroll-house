@@ -2,6 +2,7 @@
 (function () {
   // ===== WhatsApp =====
   const WA = '5511994200693';
+  const EMAIL = 'gabrieljuliattip@gmail.com'; // e-mail de contato; vazio, a opção de e-mail não aparece
   const ROOT = new URL('.', document.currentScript.src).href; // pasta do site, para funcionar também em /projetos/
   const waLink = msg => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
 
@@ -66,6 +67,25 @@
     a.target = '_blank';
     a.rel = 'noopener';
   });
+
+  // e-mail de contato
+  if (EMAIL) {
+    document.querySelectorAll('[data-mail]').forEach(a => {
+      a.href = `mailto:${EMAIL}?subject=${encodeURIComponent(a.dataset.mail)}`;
+      a.hidden = false;
+    });
+    document.querySelectorAll('[data-mail-txt]').forEach(el => { el.textContent = EMAIL; });
+    // para quem não tem programa de e-mail no computador
+    document.querySelectorAll('[data-mail-copia]').forEach(b => {
+      if (!navigator.clipboard) return;
+      const txt = b.textContent;
+      b.hidden = false;
+      b.addEventListener('click', () => navigator.clipboard.writeText(EMAIL).then(() => {
+        b.textContent = 'E-mail copiado';
+        setTimeout(() => { b.textContent = txt; }, 2000);
+      }, () => { b.textContent = EMAIL; }));
+    });
+  }
 
   // ===== Aparecer ao rolar =====
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
