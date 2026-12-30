@@ -2,7 +2,7 @@
    Vira um mapa de reflexo (PMREM) — é ele que faz o cromado parecer cromado. */
 import * as THREE from 'three';
 
-export function createStudioEnv(renderer) {
+export function createStudioEnv(renderer, rebatedor = '#ff3326') {
   const s = new THREE.Scene();
   s.add(new THREE.Mesh(
     new THREE.BoxGeometry(40, 40, 40),
@@ -23,7 +23,7 @@ export function createStudioEnv(renderer) {
   panel(2.5, 12, '#ffffff', 5, [-10, 1, 4]);     // faixa esquerda
   panel(2.5, 12, '#ffffff', 3.5, [10, 0, -1]);   // faixa direita
   panel(14, 1.2, '#ffffff', 3, [0, -1.5, 11]);   // faixa baixa na frente (linha de horizonte no metal)
-  panel(6, 6, '#ff3326', 2.2, [-6, -7, -8]);     // rebatedor vermelho (cor da marca)
+  panel(6, 6, rebatedor, 2.2, [-6, -7, -8]);     // rebatedor na cor da marca
   panel(7, 5, '#ffd9a8', 1.6, [8, 6, -10]);      // luz quente de fundo
   panel(3, 3, '#ffffff', 9, [4, 4, 9]);          // ponto de brilho forte
   // Painel grande atrás da câmera com faixas de luz em degradê:

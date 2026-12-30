@@ -11,13 +11,30 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const isMobile = () => window.innerWidth < 768;
+
+/* ---------- Desempenho ----------
+   largura(): o painel "Personalizar" pode ocupar a lateral. A cena para enquanto a prévia do celular está aberta
+   e baixa a resolução aos poucos se o aparelho não acompanhar. */
+const largura = () => window.innerWidth - (window.ESTUDIO_DOCK || 0);
+let dpr = Math.min(window.devicePixelRatio, isMobile() ? 1.5 : 2);
+let pausada = false, soma = 0, quadros = 0, antes = 0, dprAntes = dpr, acertado = false;
+function ritmo(dt) {
+  soma += dt; quadros += 1;
+  if (quadros < 45) return;
+  const media = soma / quadros; soma = 0; quadros = 0;
+  if (acertado || media < 0.024) return;
+  if (antes && media > antes * 0.93) { dpr = dprAntes; acertado = true; }   // baixar não ajudou (tela de 30 Hz, economia de bateria): volta e para
+  else if (dpr > 0.8) { antes = media; dprAntes = dpr; dpr = Math.max(0.8, dpr * 0.8); }
+  else return;
+  renderer.setPixelRatio(dpr);
+}
 const COLORS = { red: '#c4372d', blue: '#2a56a8', bone: '#f3ece0', brass: 0xc9a35c };
 
 /* ---------- Renderer, cena, câmera ---------- */
 const canvas = document.querySelector('#webgl');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(dpr);
+renderer.setSize(largura(), window.innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
@@ -26,7 +43,7 @@ const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
-const camera = new THREE.PerspectiveCamera(30, window.innerWidth / window.innerHeight, 0.1, 100);
+const camera = new THREE.PerspectiveCamera(30, largura() / window.innerHeight, 0.1, 100);
 camera.position.set(0, 0, 14);
 
 // Luz quente de cima (como a luminária da barbearia) + contraluz fria
@@ -42,12 +59,12 @@ scene.add(warm);
 scene.add(new THREE.AmbientLight(0xffffff, 0.2));
 
 /* ---------- Listras do poste (canvas que repete) ---------- */
-function makeStripes() {
+const LISTRA = document.createElement('canvas');
+LISTRA.width = LISTRA.height = 512;
+function pintaListras(a, b) {
   const S = 512, w = 64; // período de 4 faixas = 256px, encaixa no tile de 512
-  const c = document.createElement('canvas');
-  c.width = c.height = S;
-  const ctx = c.getContext('2d');
-  const seq = [COLORS.red, COLORS.bone, COLORS.blue, COLORS.bone];
+  const ctx = LISTRA.getContext('2d');
+  const seq = [a, COLORS.bone, b, COLORS.bone];
   for (let k = -16; k < 16; k++) {
     ctx.fillStyle = seq[((k % 4) + 4) % 4];
     ctx.beginPath();
@@ -58,7 +75,10 @@ function makeStripes() {
     ctx.closePath();
     ctx.fill();
   }
-  const tex = new THREE.CanvasTexture(c);
+}
+function makeStripes() {
+  pintaListras(COLORS.red, COLORS.blue);
+  const tex = new THREE.CanvasTexture(LISTRA);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
   tex.repeat.set(2, 2.4);
@@ -154,13 +174,15 @@ const sx = () => {
   return isMobile() ? 0 : Math.min(halfW * 0.48, 3.4);
 };
 const m = isMobile;
+let proposta = '';
+const HERO_X = { agenda: 0, vitrine: 0 };   // com o cartão na abertura, o poste fica no meio
 
 const POSES = {
-  hero:     () => ({ x: m() ? 0 : sx() * 0.18, y: m() ? 1.7 : -0.15, z: 0, rz: 0, ry: 0, s: m() ? 0.55 : 1 }),
+  hero:     () => proposta === 'premium' ? { x: 0, y: m() ? 1.75 : 1.5, z: 0, rz: Math.PI / 2, ry: 0, s: m() ? 0.44 : 0.72 } : ({ x: m() ? 0 : sx() * (HERO_X[proposta] ?? 0.18), y: m() ? 1.7 : -0.15, z: 0, rz: 0, ry: 0, s: m() ? 0.55 : 1 }),
   casa:     () => ({ x: sx(),   y: m() ? 1.7 : 0,     z: 0, rz: m() ? 0 : -0.16, ry: 1.2,  s: m() ? 0.5 : 1 }),
   servicos: () => ({ x: sx(),   y: m() ? 1.9 : 0,     z: 0, rz: m() ? 0 : 0.14,  ry: 2.4,  s: m() ? 0.45 : 1 }),
   equipe:   () => ({ x: -sx(),  y: m() ? 1.9 : 0,     z: 0, rz: m() ? 0 : -0.14, ry: 3.6,  s: m() ? 0.45 : 1 }),
-  agendar:  () => ({ x: 0,      y: m() ? 2.85 : 1.85, z: 0, rz: Math.PI / 2,     ry: 4.8,  s: m() ? 0.42 : 0.85 }),
+  agendar:  () => ({ x: sx() * 0.95, y: m() ? 2.85 : 1.85, z: 0, rz: Math.PI / 2,  ry: 4.8,  s: m() ? 0.42 : Math.min(0.8, camera.aspect * 0.42) }),
 };
 
 function applyPose(p) {
@@ -205,8 +227,11 @@ let introDone = false;
 let lastY = window.scrollY;
 let boost = 0; // listras aceleram quando a pessoa rola
 
+let rodando = false;
 function tick() {
+  rodando = true;
   const dt = Math.min(clock.getDelta(), 0.1);
+  if (dt < 0.1) ritmo(dt);
   const t = clock.elapsedTime;
 
   if (introDone) {
@@ -237,13 +262,13 @@ function tick() {
   dust.rotation.y = window.scrollY * 0.0003;
 
   renderer.render(scene, camera);
-  requestAnimationFrame(tick);
+  if (!pausada) requestAnimationFrame(tick);
 }
 
 window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.aspect = largura() / window.innerHeight;
   camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setSize(largura(), window.innerHeight);
   ScrollTrigger.refresh();
 });
 
@@ -312,3 +337,29 @@ document.body.classList.add('is-loading');
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 window.scrollTo(0, 0);
 init();
+
+/* Cor da marca nas listras; metal vira cromado; no fundo claro a poeira troca de mistura pra aparecer */
+function tinge({ cores: c, prop }) {
+  pintaListras(c ? c.tom : COLORS.red, c ? c.acc2 : COLORS.blue);
+  stripes.needsUpdate = true;
+  brass.color.set(c ? (c.modo === 'claro' ? 0xc9ced6 : 0xb9bfc8) : COLORS.brass);
+  const claro = !!c && c.modo === 'claro';
+  dust.material.color.set(c ? c.acc : 0xffd9a8);
+  dust.material.blending = claro ? THREE.NormalBlending : THREE.AdditiveBlending;
+  dust.material.needsUpdate = true;
+  proposta = prop;
+  updateTarget();
+}
+
+/* ---------- Personalização ao vivo (painel do Estúdio) ---------- */
+window.addEventListener('estudio:pausa', (e) => {
+  if (pausada === e.detail) return;
+  pausada = e.detail;
+  if (!pausada && rodando) { clock.getDelta(); requestAnimationFrame(tick); }
+});
+let refaz = 0;
+window.addEventListener('estudio:muda', (e) => {
+  tinge(e.detail);
+  clearTimeout(refaz); refaz = setTimeout(() => ScrollTrigger.refresh(), 60);  // letra e texto novos mudam as alturas
+});
+if (window.ESTUDIO) tinge(window.ESTUDIO.estado);

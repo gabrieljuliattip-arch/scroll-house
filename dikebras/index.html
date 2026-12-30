@@ -8,12 +8,13 @@
   <meta name="robots" content="noindex" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
         "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
         "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
         "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js",
@@ -21,6 +22,18 @@
       }
     }
   </script>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/gsap@3.12.5/gsap-core.js" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/gsap@3.12.5/CSSPlugin.js" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/gsap@3.12.5/Observer.js" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.mjs" crossorigin />
+  <link rel="modulepreload" href="main.js" />
+  <link rel="modulepreload" href="js/env.js" />
+  <link rel="modulepreload" href="js/tools.js" />
+  <link rel="modulepreload" href="js/pool.js" />
+  <link rel="modulepreload" href="js/drink.js" />
 </head>
 <body>
   <div class="loader" id="loader">
@@ -194,8 +207,10 @@
     <p><strong>Modelo de proposta.</strong> Site não oficial, criado pela <a href="https://github.com/gabrieljuliattip-arch/scroll-house" target="_blank" rel="noopener">Scroll House</a> para apresentação à Dikebras.</p>
   </footer>
 
-  <div class="proposal-tag">Proposta · Scroll House</div>
-
+  <!-- painel "Personalizar" (sem ele, o site funciona igual) -->
+  <script src="../_kit/estudio-cena.js" defer></script>
+  <script src="personaliza.js" defer></script>
+  <script src="../_kit/estudio.js" defer></script>
   <script type="module" src="main.js"></script>
 </body>
 </html>

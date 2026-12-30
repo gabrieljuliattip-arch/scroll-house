@@ -175,12 +175,13 @@ export function createDrink() {
   const colTop = new THREE.Color('#a8061f'), colMid = new THREE.Color('#e8201f'), colBot = new THREE.Color('#ff7a0a'), tmp = new THREE.Color();
   const lp = liqGeo.attributes.position;
   const colors = new Float32Array(lp.count * 3);
-  for (let i = 0; i < lp.count; i++) {
+  const pintaLiquido = () => { for (let i = 0; i < lp.count; i++) {
     const k = THREE.MathUtils.clamp((lp.getY(i) - Y0) / (LIQ - Y0), 0, 1);
     if (k < 0.45) tmp.copy(colBot).lerp(colMid, THREE.MathUtils.smoothstep(k, 0.05, 0.45));
     else tmp.copy(colMid).lerp(colTop, THREE.MathUtils.smoothstep(k, 0.45, 0.95));
     colors.set([tmp.r, tmp.g, tmp.b], i * 3);
-  }
+  } };
+  pintaLiquido();
   liqGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
   const liquid = new THREE.Mesh(liqGeo, fresnel(new THREE.MeshPhysicalMaterial({
     vertexColors: true, transparent: true, opacity: 0.93, roughness: 0.05, clearcoat: 1,
@@ -327,5 +328,15 @@ export function createDrink() {
     drops.instanceMatrix.needsUpdate = true;
   }
 
-  return { group, cup, update };
+  /** cores = [principal, segunda] ou null pro vermelho original */
+  function tinge(cores) {
+    const [a, b] = cores || [];
+    colTop.set(a || '#a8061f'); if (a) colTop.multiplyScalar(0.5);
+    colMid.set(a || '#e8201f'); colBot.set(b || '#ff7a0a');
+    pintaLiquido(); liqGeo.attributes.color.needsUpdate = true;
+    liquid.material.emissive.set(a || 0x7a0a08); if (a) liquid.material.emissive.multiplyScalar(0.25);
+    surface.material.color.set(a || 0xb80a26); surface.material.emissive.set(a || 0x4a0010); if (a) surface.material.emissive.multiplyScalar(0.15);
+    meniscus.material.color.set(a || 0xff5a4a); meniscus.material.emissive.set(a || 0x500010); if (a) meniscus.material.emissive.multiplyScalar(0.15);
+  }
+  return { group, cup, update, tinge };
 }

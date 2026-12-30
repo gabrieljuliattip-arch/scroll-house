@@ -376,5 +376,6 @@ export function createPool() {
   lamp.target = lampTarget;
   update(0);
 
-  return { group, table, update, lamp, lampTarget };
+  const tinge = (cor) => inlayMat.color.set(cor);
+  return { group, table, update, lamp, lampTarget, tinge };
 }
