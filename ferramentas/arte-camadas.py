@@ -46,3 +46,8 @@ if __name__ == '__main__' and N == 'otica':
     par(k, 'oculos', 84); par(c, 'cor', 60); par(m, 'lente', 60); par(s, 'sombra', 50)
 if __name__ == '__main__' and N == 'estetica':
     k, w = L('carro0'), L('carro1'); c = (0, 0, k.shape[1], round(k.shape[1] * 1240 / 1100)); salva(k, 'carro', 80, c); salva(tinta(k, w, None, 1.15), 'cor', 50, c, 900, 80)
+if __name__ == '__main__' and N == 'oficina':
+    k, w = L('painel0'), L('painel1'); salva(k, 'painel', 80); salva(tinta(k, w, None, 1.15), 'cor', 50, None, 900, 80); 
+    from PIL import ImageFilter
+    c = L('chaves'); t = c.shape[1]; dx, dy = round(t * .007), round(t * .012); s = np.zeros_like(c[..., 3]); s[dy:, dx:] = c[:-dy, :-dx, 3]      # sombra das chaves já no arquivo: filtro ao vivo pesa no celular
+    s = np.asarray(Image.fromarray((s.clip(0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(t * .006))) / 255 * .6; a = c[..., 3]; f = a + s * (1 - a); c = c.copy(); c[..., :3] *= (a / np.maximum(f, .001))[..., None]; c[..., 3] = f; salva(c, 'chaves', 84)
