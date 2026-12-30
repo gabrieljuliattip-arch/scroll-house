@@ -51,3 +51,7 @@ if __name__ == '__main__' and N == 'oficina':
     from PIL import ImageFilter
     c = L('chaves'); t = c.shape[1]; dx, dy = round(t * .007), round(t * .012); s = np.zeros_like(c[..., 3]); s[dy:, dx:] = c[:-dy, :-dx, 3]      # sombra das chaves já no arquivo: filtro ao vivo pesa no celular
     s = np.asarray(Image.fromarray((s.clip(0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(t * .006))) / 255 * .6; a = c[..., 3]; f = a + s * (1 - a); c = c.copy(); c[..., :3] *= (a / np.maximum(f, .001))[..., None]; c[..., 3] = f; salva(c, 'chaves', 84)
+if __name__ == '__main__' and N == 'tatuagem':
+    k, w = L('mesa0'), L('mesa1'); salva(k, 'mesa', 80); salva(tinta(k, w, None, 1.15), 'mesa-cor', 50, None, 900, 80)
+    k, w = L('maquina0'), L('maquina1'); h, l = k.shape[:2]; yy, xx = np.mgrid[0:h, 0:l].astype(np.float32); f = np.minimum.reduce([xx / l, 1 - xx / l, 1 - yy / h, yy / h]) / .16; f = f.clip(0, 1); f = f * f * (3 - 2 * f)
+    so = (k[..., :3].max(-1) < .02) & (k[..., 3] < .97); k = k.copy(); a = k[..., 3]; k[..., 3] = np.where(so, (a * f - .012).clip(0, 1), a); salva(k, 'maquina', 82); salva(tinta(k, w, None, 1.15), 'maquina-cor', 50, None, 900, 80)      # a sombra some antes da beirada da camada
